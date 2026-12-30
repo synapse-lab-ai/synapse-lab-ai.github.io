@@ -3,260 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How AI works · Synapse Lab</title>
+<title>How AI works | Synapse Lab</title>
 <meta name="description" content="Module 1 of Synapse Lab: what artificial intelligence is, how machines learn from data, and how chatbots predict the next word.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body data-module="fundamentals">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 16 16 25 9M16 16v9" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="fundamentals.html" aria-current="page">How AI works</a></li>
       <li><a href="tools.html">AI tools</a></li>
       <li><a href="ethics.html">Responsible AI</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="references.html">Sources</a></li>
+      <li><a href="references.html">References</a></li>
     </ul>
-    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="bar"><span></span></span><span class="xp-num">0 XP</span></a>
   </nav>
 </header>
 
-<main id="main" class="wrap">
-  <section class="module-hero">
-    <p class="crumbs"><a href="index.html">Home</a> / Module 1 of 3</p>
-    <h1>How AI works</h1>
-    <p class="intro">What people mean by "AI," how a computer learns from examples, and why a chatbot is really a very good next-word guesser.</p>
-    <div class="stats" data-module-stats>
-      <span class="pct">0% complete</span>
-      <div class="progress-line" aria-hidden="true"><span></span></div>
-      <span class="lessons">0 of 3 lessons</span>
-      <span class="quiz-best">Quiz not taken</span>
+<main id="main">
+  <header class="wrap page-head has-illo">
+    <div>
+      <p class="crumbs"><a href="index.html">Home</a> / Module 1 of 3</p>
+      <h1>How AI works</h1>
+      <p class="lede">What people mean by AI, how a computer learns from examples, and why a chatbot writes by guessing the next word.</p>
+      <div class="module-stats" data-module="fundamentals"><span class="bar"><span></span></span><span class="pct">Not started</span></div>
+      <noscript><p class="small">Activities, quizzes and progress need JavaScript.</p></noscript>
     </div>
-  </section>
+    <svg class="illo" viewBox="0 0 320 180" aria-hidden="true"><path fill="none" stroke="#9AA6C2" stroke-width="1.5" d="M84 40 160 30M84 40 160 66M84 40 160 114M84 40 160 150M84 90 160 30M84 90 160 66M84 90 160 114M84 90 160 150M84 140 160 30M84 140 160 66M84 140 160 114M84 140 160 150M160 30 238 40M160 30 238 90M160 30 238 140M160 66 238 40M160 66 238 90M160 66 238 140M160 114 238 40M160 114 238 90M160 114 238 140M160 150 238 40M160 150 238 90M160 150 238 140"/><path fill="none" stroke="#2A4BD7" stroke-width="3" d="M84 90 160 66 238 40"/><rect x="2" y="24" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="46" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">A</text><rect x="2" y="74" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="96" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">model</text><rect x="2" y="124" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="146" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">predicts</text><circle cx="160" cy="30" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="66" r="13" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="114" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="150" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><rect x="238" y="24" width="80" height="32" rx="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="46" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">words</text><rect x="238" y="74" width="80" height="32" rx="5" fill="#FBF2A6" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="96" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">text</text><rect x="238" y="124" width="80" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="146" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">art</text></svg>
+  </header>
+<nav class="lesson-nav" aria-label="Steps in this module">
+  <div class="wrap"><ol>
+    <li><a href="#f1" data-step="f1"><span class="tick" aria-hidden="true"></span><span>What AI is</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#f2" data-step="f2"><span class="tick" aria-hidden="true"></span><span>How machines learn</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#f3" data-step="f3"><span class="tick" aria-hidden="true"></span><span>Neural networks</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#bigram" data-step="act-bigram"><span class="tick" aria-hidden="true"></span><span>Activity: tiny model</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#quiz" data-step="q-fundamentals"><span class="tick" aria-hidden="true"></span><span>Quiz</span><span class="row-note sr-only"></span></a></li>
+  </ol></div>
+</nav>
+  <div class="wrap sheets">
 
-  <nav class="lesson-nav" aria-label="Lessons in this module">
-    <a href="#f1" data-lesson-link="f1"><span class="tick" aria-hidden="true"></span>1. What AI is</a>
-    <a href="#f2" data-lesson-link="f2"><span class="tick" aria-hidden="true"></span>2. How machines learn</a>
-    <a href="#f3" data-lesson-link="f3"><span class="tick" aria-hidden="true"></span>3. Neural networks</a>
-    <a href="#quiz"><span class="tick" aria-hidden="true"></span>Quiz</a>
-  </nav>
+    <!-- Lesson 1 -->
+    <section class="sheet" id="f1" data-lesson="f1" aria-labelledby="f1-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>1</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
+      <h2 id="f1-h">What AI is</h2>
 
-  <!-- Lesson 1 -->
-  <section class="page" id="f1" data-lesson="f1" aria-labelledby="f1-h">
-    <aside class="margin">
-      <span class="lesson-no">1</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">5 min read</span>
-    </aside>
-    <div class="page-body">
-      <h2 id="f1-h">What AI is, and isn't</h2>
-      <p><strong>Artificial intelligence</strong> is the field of building computer systems that do tasks we usually connect with human thinking: recognizing speech, spotting patterns in photos, translating languages, recommending a song or writing a paragraph.</p>
-      <p>Every AI you will use today is <strong>narrow AI</strong>. It is built for a specific kind of task. A chess engine can beat a world champion and still has no idea what a chair is. A system that is as flexible as a person across any task, often called <strong>artificial general intelligence</strong>, does not exist yet, and experts disagree about when, or whether, it will.</p>
+      <p><strong>Artificial intelligence</strong> (AI) is the field of building computer systems that do tasks we connect with human thinking: recognizing speech, spotting patterns in photos, translating languages, recommending a song or writing a paragraph.<sup class="cite"><a href="references.html#r1" aria-label="Source 1">1</a></sup></p>
+      <p>The AI you can use today is <strong>narrow AI</strong>. Each system is built for certain kinds of tasks. A chess engine can beat a world champion and still has no idea what a chair is. A system as flexible as a person at any task, often called <strong>artificial general intelligence</strong>, does not exist yet, and experts disagree about when, or whether, it will.<sup class="cite"><a href="references.html#r4" aria-label="Source 4">4</a></sup></p>
 
-      <figure class="figure">
-        <svg viewBox="0 0 520 300" role="img" aria-labelledby="nest-t">
-          <title id="nest-t">Nested circles: artificial intelligence contains machine learning, which contains deep learning, which contains generative AI.</title>
-          <ellipse cx="260" cy="150" rx="250" ry="140" fill="#EEF2FF" stroke="#1A2747" stroke-width="2"/>
-          <ellipse cx="290" cy="168" rx="190" ry="108" fill="#DDE5FF" stroke="#1A2747" stroke-width="2"/>
-          <ellipse cx="318" cy="186" rx="130" ry="76" fill="#B9C7FA" stroke="#1A2747" stroke-width="2"/>
-          <ellipse cx="342" cy="202" rx="74" ry="44" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/>
-          <text x="60" y="80" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="20" fill="#1A2747">Artificial intelligence</text>
-          <text x="132" y="122" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="18" fill="#1A2747">Machine learning</text>
-          <text x="214" y="156" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="17" fill="#1A2747">Deep learning</text>
-          <text x="342" y="207" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="15" fill="#1A2747">Generative AI</text>
-        </svg>
-        <figcaption>Each idea sits inside the one before it. Chatbots and image generators live in the yellow center.</figcaption>
+      <figure>
+        <div class="nest">
+          <p><strong>Artificial intelligence</strong> The whole field, including older systems where people wrote every rule by hand.</p>
+          <div class="nest">
+            <p><strong>Machine learning</strong> AI that learns patterns from examples, called data.</p>
+            <div class="nest">
+              <p><strong>Deep learning</strong> Machine learning that uses neural networks with many layers.</p>
+              <div class="nest">
+                <p><strong>Generative AI</strong> Deep learning models that create new text, images, audio or code. Chatbots belong here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Each field sits inside the one around it.</figcaption>
       </figure>
 
-      <dl class="def-list">
-        <dt>Artificial intelligence</dt><dd>The whole field, including old rule-based systems where people wrote every instruction by hand.</dd>
-        <dt>Machine learning</dt><dd>AI that learns patterns from examples (data) instead of following hand-written rules.</dd>
-        <dt>Deep learning</dt><dd>Machine learning that uses large neural networks with many layers.</dd>
-        <dt>Generative AI</dt><dd>Deep learning models that create new text, images, audio or code.</dd>
-      </dl>
-
-      <h3>What AI is not</h3>
-      <ul>
-        <li><strong>Not a person.</strong> A chatbot can say "I think," but it has no feelings, goals or memories of you beyond what the app stores.</li>
-        <li><strong>Not a search engine.</strong> Unless it is connected to the web, it answers from patterns it learned during training, which can be out of date or wrong.</li>
-        <li><strong>Not magic.</strong> Everything it does comes from math applied to data that people collected and labeled.</li>
+      <h3>Three facts about chatbots</h3>
+      <ul class="across">
+        <li><strong>They sound human.</strong> A chatbot can write “I’m happy to help” without feeling happy. It knows about you only what you type and what the app has stored.</li>
+        <li><strong>They can be out of date.</strong> Unless it is connected to the web, a chatbot answers from patterns it learned during training.</li>
+        <li><strong>People shaped them.</strong> Everything a chatbot does comes from math applied to data that people collected, chose and labeled.</li>
       </ul>
 
-      <div class="key-idea"><p><strong>Key idea:</strong> AI is a set of tools that find patterns in data. Knowing that helps you judge when to trust it and when to check it.</p></div>
+      <p class="key"><strong>Key idea</strong> AI is a set of tools that find patterns in data. Knowing that helps you judge when to trust it and when to check it.</p>
 
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#f2">Next: How machines learn</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Lesson 2 -->
-  <section class="page" id="f2" data-lesson="f2" aria-labelledby="f2-h">
-    <aside class="margin">
-      <span class="lesson-no">2</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">6 min read</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 2 -->
+    <section class="sheet" id="f2" data-lesson="f2" aria-labelledby="f2-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>2</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="f2-h">How machines learn</h2>
-      <p>Imagine writing rules to decide whether an email is spam. "Contains the word FREE"? Real emails say that too. You would need thousands of rules and still miss tricks. Machine learning flips the approach: show the computer thousands of emails already labeled "spam" or "not spam," and let it find the patterns itself.</p>
+
+      <p>Imagine writing rules to decide whether an email is spam. You could block every email with the word “free,” but real emails use that word too. You would need thousands of rules and still miss tricks.</p>
+      <p><strong>Machine learning</strong> starts from the other end. You show the computer thousands of emails already labeled “spam” or “not spam,” and it finds the patterns.</p>
 
       <h3>The four steps</h3>
-      <ol>
-        <li><strong>Collect data.</strong> Examples of the thing you want to predict, such as labeled emails.</li>
-        <li><strong>Train a model.</strong> The computer adjusts millions of internal numbers until its guesses on the examples are mostly right.</li>
-        <li><strong>Test it.</strong> Check it on examples it has never seen, so you know it learned the pattern and didn't just memorize.</li>
-        <li><strong>Use it.</strong> The trained model makes predictions on new data. This is called <em>inference</em>.</li>
+      <ol class="across">
+        <li><strong>Collect data.</strong> Gather examples of the thing you want to predict, such as labeled emails.</li>
+        <li><strong>Train a model.</strong> The computer adjusts its internal numbers, sometimes billions of them, until its guesses on the examples are mostly right.</li>
+        <li><strong>Test it.</strong> Try it on examples it has never seen, to find out whether it learned the pattern or memorized the examples.<sup class="cite"><a href="references.html#r3" aria-label="Source 3">3</a></sup></li>
+        <li><strong>Use it.</strong> The trained model makes predictions on new data. This is called <strong>inference</strong>.</li>
       </ol>
 
       <h3>Three ways to learn</h3>
-      <dl class="def-list">
-        <dt>Supervised learning</dt><dd>Learns from labeled examples. Spam filters and photo tagging work this way.</dd>
-        <dt>Unsupervised learning</dt><dd>Finds groups in unlabeled data, such as sorting customers by shopping habits.</dd>
-        <dt>Reinforcement learning</dt><dd>Learns by trial and error with rewards, like a game-playing AI that scores points.</dd>
+      <dl class="terms">
+        <div><dt>Supervised learning</dt><dd>Learns from labeled examples. Spam filters and photo tagging work this way.</dd></div>
+        <div><dt>Unsupervised learning</dt><dd>Finds groups in unlabeled data, such as shoppers with similar habits.</dd></div>
+        <div><dt>Reinforcement learning</dt><dd>Learns by trial and error with rewards, like a game-playing AI that scores points.</dd></div>
       </dl>
 
       <div class="compare">
         <div class="bad">
+          <svg viewBox="0 0 204 116" aria-hidden="true"><path d="M8 8v104h192" fill="none" stroke="#6B779A" stroke-width="2"/><path d="M12 108C18 104 20 99 24 96 34 88 38 62 48 70 60 80 62 96 74 82 86 66 88 40 100 52 112 64 114 78 126 62 138 44 140 18 152 30 162 40 168 56 178 40 184 30 188 22 194 12" fill="none" stroke="#B92F27" stroke-width="3"/><circle cx="24" cy="96" r="5" fill="#1A2747"/><circle cx="48" cy="70" r="5" fill="#1A2747"/><circle cx="74" cy="82" r="5" fill="#1A2747"/><circle cx="100" cy="52" r="5" fill="#1A2747"/><circle cx="126" cy="62" r="5" fill="#1A2747"/><circle cx="152" cy="30" r="5" fill="#1A2747"/><circle cx="178" cy="40" r="5" fill="#1A2747"/></svg>
           <h4>Overfitting</h4>
-          <p>The model memorizes the training examples, including their quirks, and fails on anything new. It's like memorizing last year's test answers instead of learning the subject.</p>
+          <p>The model memorizes its training examples, quirks included, and fails on anything new. A student who memorizes last year’s test answers has the same problem.</p>
         </div>
         <div class="good">
+          <svg viewBox="0 0 204 116" aria-hidden="true"><path d="M8 8v104h192" fill="none" stroke="#6B779A" stroke-width="2"/><path d="M12 98C70 78 130 56 194 26" fill="none" stroke="#1F7448" stroke-width="3"/><circle cx="24" cy="96" r="5" fill="#1A2747"/><circle cx="48" cy="70" r="5" fill="#1A2747"/><circle cx="74" cy="82" r="5" fill="#1A2747"/><circle cx="100" cy="52" r="5" fill="#1A2747"/><circle cx="126" cy="62" r="5" fill="#1A2747"/><circle cx="152" cy="30" r="5" fill="#1A2747"/><circle cx="178" cy="40" r="5" fill="#1A2747"/></svg>
           <h4>Generalizing</h4>
-          <p>The model learns the real pattern and does well on examples it has never seen. This is the goal of all training.</p>
+          <p>The model learns the real pattern and does well on examples it has never seen. This is the goal of training.</p>
         </div>
       </div>
 
-      <div class="key-idea"><p><strong>Key idea:</strong> a model is only as good as its data. If the examples are incomplete or unfair, the model will be too. Module 3 comes back to this.</p></div>
+      <p class="key"><strong>Key idea</strong> A model is only as good as its data. If the examples are incomplete or unfair, the model will be too.</p>
 
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#f3">Next: Neural networks and chatbots</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Lesson 3 -->
-  <section class="page" id="f3" data-lesson="f3" aria-labelledby="f3-h">
-    <aside class="margin">
-      <span class="lesson-no">3</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">8 min, with activity</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 3 -->
+    <section class="sheet" id="f3" data-lesson="f3" aria-labelledby="f3-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>3</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="f3-h">Neural networks and chatbots</h2>
-      <p>A <strong>neural network</strong> is loosely inspired by the brain. It is made of simple units ("neurons") arranged in layers. Each unit takes numbers in, multiplies each by a <strong>weight</strong>, adds them up and passes the result on. Training means nudging all those weights, over and over, so the network's output gets closer to the right answer.</p>
 
-      <figure class="figure">
-        <svg viewBox="0 0 520 230" role="img" aria-labelledby="nn-t">
-          <title id="nn-t">A neural network with an input layer of 3 units, two hidden layers of 4 units, and an output layer of 2 units, each unit connected to every unit in the next layer.</title>
-          <g stroke="#9AA6C2" stroke-width="1.2">
-            <!-- input(3) to hidden1(4) -->
+      <p>A <strong>neural network</strong> is loosely inspired by the brain. It is made of simple units arranged in layers. Each unit takes numbers in, multiplies each one by a <strong>weight</strong>, adds them up and passes the result on. Training nudges all those weights, over and over, until the network’s output gets close to the right answer.<sup class="cite"><a href="references.html#r6" aria-label="Source 6">6</a></sup></p>
+
+      <figure class="network">
+        <svg viewBox="54 24 422 182" role="img" aria-labelledby="nn-t">
+          <title id="nn-t">A neural network with an input layer of 3 units, two hidden layers of 4 units each, and an output layer of 2 units. Every unit connects to every unit in the next layer.</title>
+          <g stroke="#9AA6C2" stroke-width="1.3">
             <path d="M70 60L200 40M70 60L200 90M70 60L200 140M70 60L200 190M70 115L200 40M70 115L200 90M70 115L200 140M70 115L200 190M70 170L200 40M70 170L200 90M70 170L200 140M70 170L200 190"/>
             <path d="M200 40L330 40M200 40L330 90M200 40L330 140M200 40L330 190M200 90L330 40M200 90L330 90M200 90L330 140M200 90L330 190M200 140L330 40M200 140L330 90M200 140L330 140M200 140L330 190M200 190L330 40M200 190L330 90M200 190L330 140M200 190L330 190"/>
             <path d="M330 40L460 85M330 90L460 85M330 140L460 85M330 190L460 85M330 40L460 145M330 90L460 145M330 140L460 145M330 190L460 145"/>
           </g>
-          <g fill="#2A4BD7" stroke="#1A2747" stroke-width="2">
-            <circle cx="70" cy="60" r="14"/><circle cx="70" cy="115" r="14"/><circle cx="70" cy="170" r="14"/>
-          </g>
-          <g fill="#FFFFFF" stroke="#1A2747" stroke-width="2">
-            <circle cx="200" cy="40" r="14"/><circle cx="200" cy="90" r="14"/><circle cx="200" cy="140" r="14"/><circle cx="200" cy="190" r="14"/>
-            <circle cx="330" cy="40" r="14"/><circle cx="330" cy="90" r="14"/><circle cx="330" cy="140" r="14"/><circle cx="330" cy="190" r="14"/>
-          </g>
-          <g fill="#F5E04F" stroke="#1A2747" stroke-width="2">
-            <circle cx="460" cy="85" r="14"/><circle cx="460" cy="145" r="14"/>
-          </g>
-          <g font-family="Atkinson Hyperlegible, sans-serif" font-size="14" font-weight="700" fill="#1A2747" text-anchor="middle">
-            <text x="70" y="222">Input</text><text x="265" y="222">Hidden layers</text><text x="460" y="222">Output</text>
-          </g>
+          <g fill="#2A4BD7" stroke="#1A2747" stroke-width="2"><circle cx="70" cy="60" r="13"/><circle cx="70" cy="115" r="13"/><circle cx="70" cy="170" r="13"/></g>
+          <g fill="#FFFFFF" stroke="#1A2747" stroke-width="2"><circle cx="200" cy="40" r="13"/><circle cx="200" cy="90" r="13"/><circle cx="200" cy="140" r="13"/><circle cx="200" cy="190" r="13"/><circle cx="330" cy="40" r="13"/><circle cx="330" cy="90" r="13"/><circle cx="330" cy="140" r="13"/><circle cx="330" cy="190" r="13"/></g>
+          <g fill="#F5E04F" stroke="#1A2747" stroke-width="2"><circle cx="460" cy="85" r="13"/><circle cx="460" cy="145" r="13"/></g>
         </svg>
+        <div class="layers" aria-hidden="true"><span>Input</span><span>Hidden layers</span><span>Output</span></div>
         <figcaption>Every line is a weight. Large models have billions of them.</figcaption>
       </figure>
 
       <h3>How a chatbot writes</h3>
-      <p>Chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong> (whole words or parts of words). It is trained on a huge amount of text to do one job: given the tokens so far, predict which token is most likely to come next. It repeats that guess one token at a time to build a whole answer.</p>
-      <p>Most modern LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017. Its key trick, <em>attention</em>, lets the model weigh which earlier words matter most for the next guess. In "The trophy didn't fit in the suitcase because it was too big," attention helps link "it" to "trophy."</p>
+      <p>Chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong>, which are whole words or parts of words. It trains on a huge amount of text to do one job: given the tokens so far, predict which token is likely to come next. It repeats that guess one token at a time until the answer is complete. Companies then train the model further with feedback from people, so that it follows instructions.</p>
+      <p>Most modern LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017.<sup class="cite"><a href="references.html#r5" aria-label="Source 5">5</a></sup> Its key trick, <strong>attention</strong>, lets the model weigh which earlier words matter most for the next guess. In “The robot dropped the glass because it was slippery,” attention helps link “it” to “glass.”</p>
+      <figure>
+        <p class="attend"><span>The</span> <span class="some">robot</span> <span>dropped</span> <span>the</span> <span class="most">glass</span> <span>because</span> <span class="from">it</span> <span>was</span> <span class="some">slippery.</span></p>
+        <figcaption>To work out what “it” means, the model leans on the darker words. We chose the shades by hand to show the idea.</figcaption>
+      </figure>
 
-      <div class="warn"><p><strong>Why chatbots make things up:</strong> the model is trained to produce text that <em>sounds</em> likely, not text it has checked. When it doesn't know, it can still produce a confident, fluent answer that is false. This is called a <strong>hallucination</strong>.</p></div>
+      <div class="note">
+        <p><strong>Why chatbots make things up.</strong> The model is trained to produce text that sounds likely, and nobody checks that text before you see it. When the model has nothing solid to go on, it can still write a confident, fluent answer that is false. This is called a <strong>hallucination</strong>.</p>
+      </div>
 
       <div class="activity" id="bigram">
-        <h3>Activity: train a tiny language model</h3>
-        <p>This model is far simpler than a real LLM. It only counts which word follows which in the text you give it. But it shows the same core idea: <strong>predict the next word from patterns in training data</strong>.</p>
-        <p class="hint">Try a sample text, or paste your own notes.</p>
-        <div class="chips">
-          <button class="chip" type="button" data-corpus="corpus-school">School day</button>
-          <button class="chip" type="button" data-corpus="corpus-space">Space facts</button>
-        </div>
-        <label for="corpus">Training text</label>
-        <textarea id="corpus">The students walk to class. The students study for the test. The teacher writes on the board. The teacher helps the students. The test is on friday. The students walk to lunch. The class is quiet during the test.</textarea>
-        <div class="row">
-          <button class="btn" type="button" id="train-btn">Train model</button>
-          <p class="hint" id="train-info" aria-live="polite" style="margin:0">Not trained yet.</p>
-        </div>
-        <div class="row">
+        <div class="activity-head"><h3>Activity: train a tiny language model</h3><span class="xp-tag">+15 XP</span></div>
+        <p>This model counts which word follows which in the text you give it. A real LLM is far bigger and looks back at much more than one word. Both do the same job: predict the next word from patterns in training text.</p>
+        <div class="activity-grid">
           <div>
-            <label for="start-word">Start word</label>
-            <input type="text" id="start-word" value="the" autocomplete="off">
+            <div>
+              <label for="corpus">1. Give it some training text</label>
+              <textarea id="corpus" rows="8">The students walk to class. The students study for the test. The teacher writes on the board. The teacher helps the students. The test is on Friday. The students walk to lunch. The class is quiet during the test.</textarea>
+            </div>
+            <div class="samples">
+              <span class="small">Or use a sample:</span>
+              <button class="btn-link" type="button" data-corpus="corpus-school">School day</button>
+              <button class="btn-link" type="button" data-corpus="corpus-space">Space facts</button>
+            </div>
+            <button class="btn" type="button" id="train-btn">Train the model</button>
+            <p class="small" id="train-info" role="status">Not trained yet.</p>
           </div>
-          <button class="btn secondary" type="button" id="gen-btn" disabled>Generate a sentence</button>
+          <div>
+            <div>
+              <label for="start-word">2. Pick a start word</label>
+              <input type="text" id="start-word" value="the" autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div>
+              <p class="small" id="guess-label" aria-live="polite">Train the model to see which words it expects.</p>
+              <ol class="guesses" aria-hidden="true">
+                <li><div class="row"><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></div></li>
+                <li><div class="row"><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></div></li>
+                <li><div class="row"><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></div></li>
+                <li><div class="row"><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></div></li>
+                <li><div class="row"><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></div></li>
+              </ol>
+            </div>
+            <button class="btn secondary" type="button" id="gen-btn" disabled>Write a sentence</button>
+            <p class="sentence" id="gen-out" aria-live="polite"></p>
+          </div>
         </div>
-        <p class="hint">What the model thinks comes next:</p>
-        <ul class="prob-list" id="bigram-probs" aria-live="polite"></ul>
-        <p class="result" id="gen-out" aria-live="polite"></p>
-        <p class="hint">Notice: it can only say things it has seen, and it repeats its training data's habits. Real LLMs look at far more than one previous word, but they share both limits.</p>
+        <p class="small">The model can only use words it has seen, and it repeats the habits of its training text. Real LLMs share both limits.</p>
       </div>
-      <script type="text/plain" id="corpus-school">The students walk to class. The students study for the test. The teacher writes on the board. The teacher helps the students. The test is on friday. The students walk to lunch. The class is quiet during the test.</script>
+      <script type="text/plain" id="corpus-school">The students walk to class. The students study for the test. The teacher writes on the board. The teacher helps the students. The test is on Friday. The students walk to lunch. The class is quiet during the test.</script>
       <script type="text/plain" id="corpus-space">The sun is a star. The moon orbits the earth. The earth orbits the sun. Mars is a cold planet. The moon has no air. A star makes its own light. The earth has one moon. Mars has two small moons.</script>
 
-      <div class="key-idea"><p><strong>Key idea:</strong> a chatbot predicts likely words. It doesn't look facts up unless the app connects it to a search tool. Treat its answers as a draft to check.</p></div>
+      <p class="key"><strong>Key idea</strong> A chatbot predicts likely words. It looks facts up only when the app connects it to a search tool, so treat its answers as a draft to check.</p>
 
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#quiz">Next: Quiz</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Quiz -->
-  <section class="page" id="quiz" aria-labelledby="quiz-h">
-    <aside class="margin">
-      <span class="lesson-no">Quiz</span>
-      <span class="xp-tag">Up to 50 XP</span>
-      <span class="read">Pass with 4 of 5</span>
-    </aside>
-    <div class="page-body">
-      <h2 id="quiz-h">Check your understanding</h2>
-      <p>Each correct answer earns 10 XP. Your best score is saved, so you can retake it.</p>
+    <!-- Quiz. The questions are at the end of this file. -->
+    <section class="sheet" id="quiz" aria-labelledby="quiz-h">
+      <div class="margin">
+        <span class="lesson-no word" aria-hidden="true">Quiz</span>
+        <span class="xp-tag">Up to 50 XP</span>
+        <span>Pass with 4&nbsp;of&nbsp;5</span>
+      </div>
+      <div class="prose">
+      <h2 id="quiz-h">Check what you learned</h2>
+      <p>Five questions, 10 XP for each correct answer. Your best score is saved, so you can retake the quiz.</p>
       <form class="quiz" data-quiz="q-fundamentals" data-title="How AI works" novalidate>
         <div class="questions"></div>
-        <p class="quiz-result" tabindex="-1" aria-live="polite"></p>
-        <button class="btn submit-btn" type="submit">Check answers</button>
-        <button class="btn secondary retry-btn" type="button" hidden>Try again</button>
+        <p class="quiz-result" tabindex="-1"></p>
+        <div>
+          <button class="btn submit-btn" type="submit">Check answers</button>
+          <button class="btn secondary retry-btn" type="button" hidden>Try again</button>
+        </div>
       </form>
+      <noscript><p>The quiz needs JavaScript.</p></noscript>
     </div>
-  </section>
+    </section>
 
-  <div class="next-module">
-    <a class="btn secondary" href="index.html">Back to home</a>
-    <a class="btn" href="tools.html">Next: Using AI tools well</a>
+    <nav class="next-module" aria-label="Modules">
+      <a class="btn-link" href="index.html">Back to home</a>
+      <a class="btn secondary" href="tools.html">Go to module 2: Using AI tools well</a>
+    </nav>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <p>Synapse Lab is an AI learning portal for grades 9 to 12, built for the TSA Webmaster event, <span data-year>2026</span>.</p>
     <ul>
-      <li><a href="dashboard.html">My progress</a></li>
-      <li><a href="references.html">Sources and credits</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
     </ul>
   </div>
 </footer>
@@ -264,59 +288,60 @@
 <script>
 window.QUIZ = [
   {
-    q: "Which statement about today's AI is true?",
+    q: "Which statement about today’s AI is true?",
     options: [
-      "It can do any task a human can do.",
-      "It is narrow: each system is built for specific kinds of tasks.",
-      "It understands the world the same way people do.",
+      "It can do any task a person can do.",
+      "It is narrow: each system is built for certain kinds of tasks.",
+      "It understands the world the way people do.",
       "It always looks up facts before answering."
     ],
     answer: 1,
-    why: "Every AI system in use today is narrow AI. General AI that matches people across all tasks does not exist."
+    why: "Today’s systems are narrow AI. A system as flexible as a person at any task does not exist yet."
   },
   {
     q: "What makes machine learning different from a rule-based program?",
     options: [
-      "It learns patterns from example data instead of hand-written rules.",
+      "It learns patterns from example data.",
       "It never makes mistakes.",
-      "It doesn't need any data.",
+      "It needs no data.",
       "It only works on images."
     ],
     answer: 0,
-    why: "Machine learning finds the rules itself by training on examples."
+    why: "In a rule-based program, people write the rules. A machine learning model finds them by training on examples."
   },
   {
-    q: "A model gets 99% right on its training examples but 60% right on new ones. What's the likely problem?",
-    options: ["Unsupervised learning", "Inference", "Overfitting", "Too few weights"],
-    answer: 2,
-    why: "It memorized the training data instead of learning a pattern that generalizes."
+    q: "A model gets 99% right on its training examples and 60% right on new ones. What is the likely problem?",
+    options: ["Unsupervised learning", "Inference", "Too many labels", "Overfitting"],
+    answer: 3,
+    why: "The model memorized its training examples, so it fails on anything new."
   },
   {
-    q: "At its core, what is a large language model trained to do?",
+    q: "What is a large language model trained to do?",
     options: [
       "Search the internet for answers",
-      "Predict the next token in a sequence of text",
       "Store a copy of every website",
+      "Predict the next token in a piece of text",
       "Understand emotions"
     ],
-    answer: 1,
-    why: "LLMs build answers by predicting likely next tokens, one at a time."
+    answer: 2,
+    why: "An LLM builds an answer by predicting likely tokens, one at a time."
   },
   {
-    q: "Why can a chatbot state a false fact confidently?",
+    q: "Why can a chatbot state a false fact with confidence?",
     options: [
+      "It produces text that sounds likely, whether or not it is true.",
       "It is lying on purpose.",
       "Its internet connection failed.",
-      "It produces text that sounds likely, and that text isn't always checked against facts.",
-      "Chatbots never state false facts."
+      "It never does. Chatbots check every fact."
     ],
-    answer: 2,
-    why: "This is a hallucination: fluent text that isn't grounded in verified facts."
+    answer: 0,
+    why: "This is a hallucination: fluent text that nobody has checked against the facts."
   }
 ];
 </script>
-<script src="js/progress.js?v=6"></script>
-<script src="js/module.js?v=6"></script>
-<script src="js/activities.js?v=6"></script>
+<script src="js/progress.js?v=9"></script>
+<script src="js/model.js?v=9"></script>
+<script src="js/module.js?v=9"></script>
+<script src="js/activities.js?v=9"></script>
 </body>
 </html>

@@ -3,195 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My progress · Synapse Lab</title>
-<meta name="description" content="Your Synapse Lab progress dashboard: level, XP, module completion and badges.">
+<title>Your dashboard | Synapse Lab</title>
+<meta name="description" content="Your level, XP, badges and course progress in Synapse Lab, saved only in your browser.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 16 16 25 9M16 16v9" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="fundamentals.html">How AI works</a></li>
       <li><a href="tools.html">AI tools</a></li>
       <li><a href="ethics.html">Responsible AI</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
       <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
-      <li><a href="references.html">Sources</a></li>
+      <li><a href="references.html">References</a></li>
     </ul>
-    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="bar"><span></span></span><span class="xp-num">0 XP</span></a>
   </nav>
 </header>
 
-<main id="main" class="wrap" style="padding-top:2.5rem">
-  <section class="dash-top" aria-labelledby="dash-h">
-    <div class="level-ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="50" fill="none" stroke="#D9E3F0" stroke-width="12"/>
-        <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#F5E04F" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset .8s ease"/>
-        <circle cx="60" cy="60" r="56.5" fill="none" stroke="#1A2747" stroke-width="1.5"/>
-        <circle cx="60" cy="60" r="43.5" fill="none" stroke="#1A2747" stroke-width="1.5"/>
+<main id="main" class="wrap dash">
+  <section class="panel raised dash-top" aria-labelledby="level">
+    <div class="level-ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#DEE7F3" stroke-width="13"/>
+        <circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#F5E04F" stroke-width="13"/>
+        <circle cx="60" cy="60" r="57.25" fill="none" stroke="#1A2747" stroke-width="2"/>
+        <circle cx="60" cy="60" r="42.75" fill="none" stroke="#1A2747" stroke-width="2"/>
       </svg>
-      <div class="center"><small>Level</small><b id="lvl-num">1</b></div>
+      <p>Level<b id="ring-level">1</b></p>
     </div>
     <div>
-      <h1 id="dash-h">Level <span id="lvl-num2">1</span>: <span id="lvl-title">Curious</span></h1>
-      <p class="sub" id="lvl-sub">100 XP to the next level.</p>
-      <div class="stat-row">
-        <div><b id="s-xp">0</b>XP of <span id="s-max">375</span></div>
-        <div><b id="s-lessons">0/9</b>Lessons</div>
-        <div><b id="s-quizzes">0/3</b>Quizzes passed</div>
-        <div><b id="s-badges">0/9</b>Badges</div>
-      </div>
+      <h1 id="level">Level 1, Curious</h1>
+      <p id="level-note">75 XP to level 2, Explorer.</p>
+      <p class="note" id="no-save" hidden>This browser blocks storage, so your progress can’t be saved between pages. Allow site data for this site to keep it.</p>
+      <noscript><p class="note">The dashboard needs JavaScript to read your saved progress.</p></noscript>
+      <div class="actions"><a class="btn" id="next" href="fundamentals.html#f1">Read: What AI is</a></div>
     </div>
+    <ol class="levels" aria-label="Levels"><li class="reached" aria-current="step"><span class="dot">1</span><strong>Curious</strong><span class="small">0 XP</span></li><li><span class="dot">2</span><strong>Explorer</strong><span class="small">75 XP</span></li><li><span class="dot">3</span><strong>Builder</strong><span class="small">150 XP</span></li><li><span class="dot">4</span><strong>Practitioner</strong><span class="small">225 XP</span></li><li><span class="dot">5</span><strong>AI-literate</strong><span class="small">300 XP</span></li></ol>
+    <dl class="stats">
+      <div><dt>XP</dt><dd id="total-xp">0 of 375</dd></div>
+      <div><dt>Lessons</dt><dd id="total-lessons">0 of 9</dd></div>
+      <div><dt>Activities</dt><dd id="total-activities">0 of 3</dd></div>
+      <div><dt>Quizzes passed</dt><dd id="total-quizzes">0 of 3</dd></div>
+      <div><dt>Badges</dt><dd id="total-badges">0 of 9</dd></div>
+    </dl>
   </section>
 
-  <div class="dash-grid">
-    <section class="panel" aria-labelledby="mods-h">
-      <h2 id="mods-h">Modules</h2>
-      <ul class="mod-progress" id="mod-list"></ul>
-      <div class="next-up" id="next-up"></div>
-    </section>
+  <section class="panel" aria-labelledby="map-h">
+    <h2 id="map-h">Course map</h2>
+    <ol class="course-map">
+      <li data-module="fundamentals">
+        <h3><a href="fundamentals.html">How AI works</a></h3>
+        <span class="bar"><span></span></span>
+        <p class="small pct">Not started</p>
+        <ol class="steps">
+          <li><a href="fundamentals.html#f1" data-step="f1"><span class="tick" aria-hidden="true"></span><span class="row-name">What AI is</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="fundamentals.html#f2" data-step="f2"><span class="tick" aria-hidden="true"></span><span class="row-name">How machines learn</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="fundamentals.html#f3" data-step="f3"><span class="tick" aria-hidden="true"></span><span class="row-name">Neural networks and chatbots</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="fundamentals.html#bigram" data-step="act-bigram"><span class="tick" aria-hidden="true"></span><span class="row-name">Train a tiny language model</span><span class="row-note">15 XP</span></a></li>
+          <li><a href="fundamentals.html#quiz" data-step="q-fundamentals"><span class="tick" aria-hidden="true"></span><span class="row-name">Quiz</span><span class="row-note">50 XP</span></a></li>
+        </ol>
+      </li>
+      <li data-module="tools">
+        <h3><a href="tools.html">Using AI tools well</a></h3>
+        <span class="bar"><span></span></span>
+        <p class="small pct">Not started</p>
+        <ol class="steps">
+          <li><a href="tools.html#t1" data-step="t1"><span class="tick" aria-hidden="true"></span><span class="row-name">The AI toolbox</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="tools.html#t2" data-step="t2"><span class="tick" aria-hidden="true"></span><span class="row-name">Writing prompts that work</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="tools.html#prompt-builder" data-step="act-prompt"><span class="tick" aria-hidden="true"></span><span class="row-name">Build a prompt in five parts</span><span class="row-note">15 XP</span></a></li>
+          <li><a href="tools.html#t3" data-step="t3"><span class="tick" aria-hidden="true"></span><span class="row-name">Studying with AI</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="tools.html#quiz" data-step="q-tools"><span class="tick" aria-hidden="true"></span><span class="row-name">Quiz</span><span class="row-note">50 XP</span></a></li>
+        </ol>
+      </li>
+      <li data-module="ethics">
+        <h3><a href="ethics.html">Using AI responsibly</a></h3>
+        <span class="bar"><span></span></span>
+        <p class="small pct">Not started</p>
+        <ol class="steps">
+          <li><a href="ethics.html#e1" data-step="e1"><span class="tick" aria-hidden="true"></span><span class="row-name">Honesty and schoolwork</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="ethics.html#scenarios" data-step="act-scenarios"><span class="tick" aria-hidden="true"></span><span class="row-name">Make the call: six scenarios</span><span class="row-note">15 XP</span></a></li>
+          <li><a href="ethics.html#e2" data-step="e2"><span class="tick" aria-hidden="true"></span><span class="row-name">Bias and fairness</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="ethics.html#e3" data-step="e3"><span class="tick" aria-hidden="true"></span><span class="row-name">Privacy, accuracy and impact</span><span class="row-note">20 XP</span></a></li>
+          <li><a href="ethics.html#quiz" data-step="q-ethics"><span class="tick" aria-hidden="true"></span><span class="row-name">Quiz</span><span class="row-note">50 XP</span></a></li>
+        </ol>
+      </li>
+    </ol>
+  </section>
+
+  <div class="dash-two needs-js">
     <section class="panel" aria-labelledby="badges-h">
       <h2 id="badges-h">Badges</h2>
-      <div class="badges" id="badges"></div>
+      <ul class="badges" id="badges"></ul>
     </section>
+    <div class="dash-side">
+      <section class="panel" aria-labelledby="log-h">
+        <h2 id="log-h">Recent activity</h2>
+        <ul class="log" id="log"></ul>
+        <p id="log-empty">Nothing yet. Finish <a href="fundamentals.html#f1">your first lesson</a> to earn 20 XP.</p>
+      </section>
+      <section class="panel" aria-labelledby="certificate-h">
+        <h2 id="certificate-h">Certificate</h2>
+        <p id="certificate-note">Finish the course to print a certificate with your name on it.</p>
+        <form id="certificate-form" novalidate hidden>
+          <label for="certificate-name">Name on the certificate</label>
+          <input type="text" id="certificate-name" autocomplete="name" maxlength="60">
+          <p class="missing" id="certificate-missing" role="alert" hidden>Type a name first.</p>
+          <button class="btn" type="submit">Print my certificate</button>
+        </form>
+      </section>
+    </div>
   </div>
 
-  <div class="dash-grid lower">
-    <section class="panel" aria-labelledby="log-h">
-      <h2 id="log-h">Recent activity</h2>
-      <ul class="activity-log" id="log"></ul>
-    </section>
-    <section class="panel" aria-labelledby="reset-h">
+  <section class="panel start-over needs-js" aria-labelledby="reset-h">
+    <div>
       <h2 id="reset-h">Start over</h2>
-      <p>Your progress is stored only in this browser. Clearing it removes all XP, badges and quiz scores, and can't be undone.</p>
-      <button class="btn secondary" type="button" id="reset-btn">Clear my progress</button>
-    </section>
-  </div>
+      <p>Clearing your progress removes your XP, badges and quiz scores, and you can’t get them back.</p>
+    </div>
+    <button class="btn secondary" type="button" id="reset" aria-disabled="true">Clear my progress</button>
+  </section>
 </main>
+
+<!-- Only shows on paper, after "Print my certificate" -->
+<section class="certificate" aria-label="Certificate">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 16 16 25 9M16 16v9" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>
+  <p class="title">Certificate of completion</p>
+  <p class="name" id="print-name"></p>
+  <p>finished the Synapse Lab course on how AI works, how to use AI tools well and how to use them responsibly:<br>nine lessons, three activities and three quizzes.</p>
+  <p id="print-date"></p>
+  <p class="small">Made for personal use. It isn’t a grade or an official credential.</p>
+</section>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <p>Synapse Lab is an AI learning portal for grades 9 to 12, built for the TSA Webmaster event, <span data-year>2026</span>.</p>
     <ul>
-      <li><a href="dashboard.html">My progress</a></li>
-      <li><a href="references.html">Sources and credits</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
     </ul>
   </div>
 </footer>
 
-<script src="js/progress.js?v=6"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const $ = id => document.getElementById(id);
-
-  function paint() {
-    const s = SL.state;
-    const xp = SL.totalXP();
-    const lv = SL.levelInfo(xp);
-
-    $("lvl-num").textContent = lv.level;
-    $("lvl-num2").textContent = lv.level;
-    $("lvl-title").textContent = lv.title;
-    $("lvl-sub").textContent = lv.isMax
-      ? "Top level reached. Retake quizzes for perfect scores to collect every badge."
-      : `${lv.needed - lv.into} XP to level ${lv.level + 1}.`;
-    $("ring").style.strokeDashoffset = 314.16 * (1 - lv.into / lv.needed);
-
-    const totalLessons = SL.MODULES.reduce((n, m) => n + m.lessons.length, 0);
-    const statuses = SL.MODULES.map(m => SL.moduleStatus(m));
-    $("s-xp").textContent = xp;
-    $("s-max").textContent = SL.maxXP();
-    $("s-lessons").textContent = `${Object.keys(s.lessons).length}/${totalLessons}`;
-    $("s-quizzes").textContent = `${statuses.filter(x => x.quizPassed).length}/${SL.MODULES.length}`;
-    $("s-badges").textContent = `${Object.keys(s.badges).length}/${SL.BADGES.length}`;
-
-    // Modules
-    const list = $("mod-list");
-    list.innerHTML = "";
-    let nextStep = null;
-    SL.MODULES.forEach((m, i) => {
-      const st = statuses[i];
-      const li = document.createElement("li");
-      li.innerHTML = `<div class="top"><a></a><span></span></div><div class="progress-line" aria-hidden="true"><span></span></div><p class="detail"></p>`;
-      li.querySelector("a").textContent = `${i + 1}. ${m.title}`;
-      li.querySelector("a").href = m.href;
-      li.querySelector(".top span").textContent = st.complete ? "Complete" : `${st.pct}%`;
-      li.querySelector(".progress-line span").style.width = st.pct + "%";
-      li.querySelector(".detail").textContent =
-        `${st.lessonsDone}/${st.lessonsTotal} lessons, activity ${st.activityDone ? "done" : "not done"}, ` +
-        (st.quizScore === undefined ? "quiz not taken" : `best quiz ${st.quizScore}/5${st.quizPassed ? "" : " (4 needed to pass)"}`);
-      list.appendChild(li);
-
-      if (!nextStep) {
-        const lesson = m.lessons.find(l => !s.lessons[l.id]);
-        if (lesson) nextStep = { text: `Lesson: ${lesson.title}`, href: `${m.href}#${lesson.id}` };
-        else if (!st.activityDone) nextStep = { text: `Activity: ${m.activity.title}`, href: m.href };
-        else if (!st.quizPassed) nextStep = { text: `Quiz: ${m.title}`, href: `${m.href}#quiz` };
-      }
-    });
-
-    const nu = $("next-up");
-    nu.innerHTML = "<p></p><a class='btn'></a>";
-    if (nextStep) {
-      nu.querySelector("p").textContent = `Next up: ${nextStep.text}`;
-      nu.querySelector("a").textContent = "Go to it";
-      nu.querySelector("a").href = nextStep.href;
-    } else {
-      nu.querySelector("p").textContent = "Every module is complete. Try for a perfect score on each quiz.";
-      nu.querySelector("a").textContent = "Retake a quiz";
-      nu.querySelector("a").href = "fundamentals.html#quiz";
-    }
-
-    // Badges
-    const grid = $("badges");
-    grid.innerHTML = "";
-    SL.BADGES.forEach(b => {
-      const got = !!s.badges[b.id];
-      const d = document.createElement("div");
-      d.className = "badge" + (got ? "" : " locked");
-      d.innerHTML = SL.badgeSVG(b) + "<b></b><small></small>";
-      d.querySelector("b").textContent = b.name;
-      d.querySelector("small").textContent = got
-        ? `Earned ${new Date(s.badges[b.id]).toLocaleDateString()}`
-        : b.desc;
-      d.setAttribute("aria-label", `${b.name}: ${got ? "earned" : "locked. " + b.desc}`);
-      grid.appendChild(d);
-    });
-
-    // Log
-    const log = $("log");
-    log.innerHTML = "";
-    if (!s.log.length) {
-      log.innerHTML = `<li class="empty">Nothing yet. Finish your first lesson in <a href="fundamentals.html">How AI works</a> to earn 20 XP.</li>`;
-    } else {
-      s.log.slice(0, 8).forEach(e => {
-        const li = document.createElement("li");
-        li.innerHTML = "<span></span><span></span>";
-        li.children[0].textContent = e.label;
-        li.children[1].textContent = `+${e.xp} XP`;
-        log.appendChild(li);
-      });
-    }
-  }
-
-  $("reset-btn").addEventListener("click", () => {
-    if (confirm("Clear all your XP, badges and quiz scores? This can't be undone.")) {
-      SL.reset();
-      SL.toast("Cleared", "Your progress was reset");
-    }
-  });
-
-  paint();
-  document.addEventListener("sl:update", paint);
-});
-</script>
+<script src="js/progress.js?v=9"></script>
+<script src="js/dashboard.js?v=9"></script>
 </body>
 </html>

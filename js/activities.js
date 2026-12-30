@@ -1,273 +1,195 @@
-/* Interactive activities. Each one only runs if its container is on the page. */
+/* The three module activities, plus the AI use note in Module 3. Each one runs only if its container is on the page. */
 
-/* Shared tokenizer: lowercase words, keep sentence-ending periods as their own token */
-function tokenize(text) {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9'.\s]/g, " ")
-    .replace(/\./g, " . ")
-    .split(/\s+/)
-    .filter(Boolean);
-}
+document.addEventListener("DOMContentLoaded", () => {
+  initTinyModel(document.getElementById("bigram"));
+  initPromptBuilder(document.getElementById("prompt-builder"));
+  initScenarios(document.getElementById("scenarios"));
+  initUseNote(document.getElementById("use-note"));
+});
 
-/* Count which word follows which (a "bigram" model) */
-function trainBigrams(tokens) {
-  const counts = {};
-  for (let i = 0; i < tokens.length - 1; i++) {
-    const a = tokens[i], b = tokens[i + 1];
-    counts[a] = counts[a] || {};
-    counts[a][b] = (counts[a][b] || 0) + 1;
+/* Copy an element's text. If the browser says no, select it so the visitor can copy it. */
+async function copyText(el, advice) {
+  try {
+    await navigator.clipboard.writeText(el.textContent);
+    SL.toast("Copied", advice);
+  } catch {
+    getSelection().selectAllChildren(el);
+    SL.toast("Press Ctrl or Cmd + C", "The text is selected and ready to copy");
   }
-  return counts;
 }
 
-function nextWordProbs(model, word) {
-  const row = model[word];
-  if (!row) return [];
-  const total = Object.values(row).reduce((s, n) => s + n, 0);
-  return Object.entries(row)
-    .map(([w, n]) => ({ word: w, p: n / total }))
-    .sort((a, b) => b.p - a.p);
-}
+/* ---------- Module 1: train a tiny language model ---------- */
 
-function renderProbRows(ul, probs, chosen) {
-  ul.innerHTML = "";
-  probs.slice(0, 5).forEach(({ word, p }) => {
-    const li = document.createElement("li");
-    li.className = "prob-row" + (word === chosen ? " chosen" : "");
-    li.innerHTML = `<span class="word"></span><span class="track"><span class="fill"></span></span><span class="pct"></span>`;
-    li.querySelector(".word").textContent = word === "." ? "(end)" : word;
-    li.querySelector(".pct").textContent = Math.round(p * 100) + "%";
-    ul.appendChild(li);
-    requestAnimationFrame(() => { li.querySelector(".fill").style.width = (p * 100) + "%"; });
-  });
-}
-
-/* ---------- Activity 1: tiny language model ---------- */
-function initBigram() {
-  const root = document.getElementById("bigram");
+function initTinyModel(root) {
   if (!root) return;
-  const corpus = root.querySelector("#corpus");
-  const trainBtn = root.querySelector("#train-btn");
-  const startIn = root.querySelector("#start-word");
-  const genBtn = root.querySelector("#gen-btn");
-  const out = root.querySelector("#gen-out");
-  const probs = root.querySelector("#bigram-probs");
-  const info = root.querySelector("#train-info");
+  const MIN_WORDS = 10, MAX_LENGTH = 15;
+  const $ = id => root.querySelector(`#${id}`);
+  const corpus = $("corpus"), start = $("start-word"), info = $("train-info"),
+        guessLabel = $("guess-label"), write = $("gen-btn"), out = $("gen-out");
+  const list = root.querySelector(".guesses"), rows = [...list.querySelectorAll(".row")];
   let model = null;
-  let generated = false;
 
-  trainBtn.addEventListener("click", () => {
-    const tokens = tokenize(corpus.value);
-    if (tokens.length < 10) {
-      info.textContent = "Add more text first. The model needs at least 10 words to find any patterns.";
+  // The start word exactly as the model would read it
+  const startWord = () => TinyModel.tokenize(start.value).find(t => t !== TinyModel.END);
+
+  function train() {
+    const trained = TinyModel.train(corpus.value);
+    if (trained.words < MIN_WORDS) {
       model = null;
-      genBtn.disabled = true;
-      return;
+      info.textContent = `Add more text first. The model needs at least ${MIN_WORDS} words to find any patterns.`;
+    } else {
+      model = trained;
+      info.textContent = `Trained on ${model.words} words, ${model.vocabulary} of them different.`;
     }
-    model = trainBigrams(tokens);
-    const vocab = Object.keys(model).length;
-    info.textContent = `Trained on ${tokens.length} words with ${vocab} different words in its vocabulary. Now pick a start word.`;
-    genBtn.disabled = false;
-    showProbs();
-  });
-
-  function showProbs() {
-    if (!model) return;
-    const w = tokenize(startIn.value)[0];
-    const p = w ? nextWordProbs(model, w) : [];
-    if (!w) { probs.innerHTML = ""; return; }
-    if (!p.length) {
-      probs.innerHTML = "";
-      out.textContent = `The model never saw "${w}" followed by anything, so it has no guess. A real model has the same blind spot for things missing from its training data.`;
-      return;
-    }
-    renderProbRows(probs, p);
+    out.textContent = "";
+    paint();
   }
-  startIn.addEventListener("input", showProbs);
 
-  genBtn.addEventListener("click", () => {
-    if (!model) return;
-    let w = tokenize(startIn.value)[0];
-    if (!w || !model[w]) {
-      out.textContent = "Pick a start word that appears in your training text.";
-      return;
+  function paint() {
+    const word = startWord();
+    const guesses = model && word ? TinyModel.guesses(model, word) : null;
+    TinyModel.paintGuesses(rows, guesses);
+    list.setAttribute("aria-hidden", !guesses?.length); // blank lines mean nothing when read aloud
+    write.disabled = !guesses?.length;
+    SL.write(guessLabel,
+      !model ? "Train the model to see which words it expects."
+      : !word ? "Type a start word."
+      : !guesses.length ? `The model never saw “${word}” in its training text, so it has no guess. Try a word from the text.`
+      : `After “${word}”, the model expects`);
+  }
+
+  root.querySelector("#train-btn").addEventListener("click", train);
+  start.addEventListener("input", paint);
+  corpus.addEventListener("input", () => {
+    if (model) SL.write(info, "The text has changed. Train the model again to use it.");
+  });
+  root.querySelectorAll("[data-corpus]").forEach(btn => btn.addEventListener("click", () => {
+    corpus.value = document.getElementById(btn.dataset.corpus).textContent.trim();
+    train();
+  }));
+
+  write.addEventListener("click", () => {
+    const words = [{ word: startWord() }];
+    while (words.length < MAX_LENGTH && words.at(-1).word !== TinyModel.END) {
+      const guesses = TinyModel.guesses(model, words.at(-1).word);
+      if (!guesses.length) break;
+      words.push(TinyModel.sample(guesses));
     }
-    const words = [w];
-    for (let i = 0; i < 14; i++) {
-      const p = nextWordProbs(model, w);
-      if (!p.length) break;
-      // Sample by probability, like a chatbot with some "temperature"
-      let r = Math.random(), pick = p[p.length - 1].word;
-      for (const { word, p: pr } of p) { if ((r -= pr) <= 0) { pick = word; break; } }
-      words.push(pick);
-      if (pick === ".") break;
-      w = pick;
-    }
-    out.textContent = words.join(" ").replace(/ \./g, ".");
-    if (!generated) {
-      generated = true;
-      SL.completeActivity("act-bigram", "Train a tiny language model");
-    }
+    TinyModel.paintSentence(out, words);
+    SL.completeActivity("act-bigram");
   });
 
-  root.querySelectorAll("[data-corpus]").forEach(chip => {
-    chip.addEventListener("click", () => {
-      corpus.value = document.getElementById(chip.dataset.corpus).textContent.trim();
-      info.textContent = "New text loaded. Select Train model to learn from it.";
-      model = null;
-      genBtn.disabled = true;
-      probs.innerHTML = "";
-    });
-  });
+  paint();
 }
 
-/* ---------- Activity 2: prompt builder ---------- */
-function initPromptBuilder() {
-  const root = document.getElementById("prompt-builder");
-  if (!root) return;
-  const parts = ["role", "context", "task", "format", "constraints"];
-  const labels = {
-    role: "a role for the AI",
-    context: "context about you",
-    task: "a clear task",
-    format: "the output format",
-    constraints: "limits or rules",
-  };
-  const fields = Object.fromEntries(parts.map(p => [p, root.querySelector(`#pb-${p}`)]));
-  const out = root.querySelector("#pb-out");
-  const meter = root.querySelectorAll(".meter span");
-  const tip = root.querySelector("#pb-tip");
-  const copyBtn = root.querySelector("#pb-copy");
-  let awarded = false;
+/* ---------- Module 2: build a prompt in five parts ---------- */
 
+function initPromptBuilder(root) {
+  if (!root) return;
+  const MIN_WORDS = 3;
+  const parts = ["role", "context", "task", "format", "constraints"];
   const examples = {
     biology: {
       role: "Act as a patient biology tutor.",
-      context: "I'm a 10th grader studying for a test on cell respiration. I understand glycolysis but get lost after that.",
+      context: "I’m a 10th grader studying for a test on cell respiration. I understand glycolysis but get lost after that.",
       task: "Explain the Krebs cycle step by step, then ask me 3 questions to check I understood.",
-      format: "Use short numbered steps and one everyday analogy.",
-      constraints: "Don't give me the answers to your questions until I reply. Keep it under 250 words.",
+      format: "Use short numbered steps and one everyday analogy. Keep it under 250 words.",
+      constraints: "Wait for my replies before you give me the answers.",
     },
     essay: {
-      role: "Act as a writing coach who gives feedback but never rewrites my work.",
-      context: "This is my draft introduction for an English essay on The Great Gatsby. My teacher allows AI feedback but not AI writing.",
+      role: "Act as a writing coach who gives feedback and never rewrites my work.",
+      context: "I’ll paste my draft introduction for an English essay on The Great Gatsby. My teacher allows AI feedback but no AI writing.",
       task: "Point out where my thesis is unclear and what evidence would strengthen it.",
       format: "Give 3 bullet points, most important first.",
-      constraints: "Don't write any sentences for me. Quote my own words when you point to a problem.",
+      constraints: "Don’t write any sentences for me. Quote my own words when you point to a problem.",
     },
   };
 
-  function update() {
-    const filled = parts.filter(p => fields[p].value.trim().split(/\s+/).filter(Boolean).length >= 3);
-    meter.forEach((m, i) => m.classList.toggle("on", i < filled.length));
-    const text = parts.map(p => fields[p].value.trim()).filter(Boolean).join("\n\n");
-    out.textContent = text || "Your prompt will appear here as you fill in the parts.";
-    const missing = parts.filter(p => !filled.includes(p));
-    if (missing.length === 0) {
-      tip.textContent = "All five parts are in. This prompt tells the AI who to be, who you are, what to do, how to answer and what to avoid.";
-      if (!awarded) { awarded = true; SL.completeActivity("act-prompt", "Build a five-part prompt"); }
-    } else {
-      tip.textContent = `Strength ${filled.length}/5. Still missing: ${missing.map(m => labels[m]).join(", ")}. Each part needs at least three words.`;
-    }
+  const fields = Object.fromEntries(parts.map(p => [p, root.querySelector(`#pb-${p}`)]));
+  const out = root.querySelector("#pb-out"), tip = root.querySelector("#pb-tip"),
+        bar = root.querySelector("#pb-bar"), copy = root.querySelector("#pb-copy"), clear = root.querySelector("#pb-clear");
+  const text = p => fields[p].value.trim();
+
+  function paint() {
+    const missing = parts.filter(p => text(p).split(/\s+/).filter(Boolean).length < MIN_WORDS);
+    const written = parts.filter(text);
+    const filled = parts.length - missing.length;
+
+    out.textContent = written.length ? "" : "Your prompt appears here as you fill in the parts.";
+    written.forEach((p, i) => {
+      const mark = document.createElement("mark"); // each part keeps its color from the lesson
+      mark.className = `p-${p}`;
+      mark.textContent = text(p);
+      out.append(i ? "\n\n" : "", mark);
+    });
+    out.classList.toggle("is-empty", !written.length);
+    copy.disabled = clear.disabled = !written.length;
+    bar.style.setProperty("--fill", filled / parts.length);
+    SL.write(tip, missing.length
+      ? `${filled} of ${parts.length} parts. Still to add: ${missing.join(", ")}.`
+      : "All five parts are in. The AI knows who to be, who you are, what to do, how to answer and what to avoid.");
+    if (!missing.length) SL.completeActivity("act-prompt");
   }
-  parts.forEach(p => fields[p].addEventListener("input", update));
 
-  root.querySelectorAll("[data-example]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const ex = examples[btn.dataset.example];
-      parts.forEach(p => (fields[p].value = ex[p]));
-      update();
-    });
+  function fill(values) {
+    parts.forEach(p => { fields[p].value = values[p] || ""; });
+    paint();
+  }
+
+  // Ask before wiping the visitor's own words. Empty fields and untouched examples are fine to replace.
+  async function mayReplace(question, detail, yes) {
+    const untouched = [{}, ...Object.values(examples)].some(ex => parts.every(p => text(p) === (ex[p] || "")));
+    return untouched || SL.ask({ question, detail, yes, no: "Keep my prompt" });
+  }
+
+  parts.forEach(p => fields[p].addEventListener("input", paint));
+  root.querySelectorAll("[data-example]").forEach(btn => btn.addEventListener("click", async () => {
+    if (await mayReplace("Use this example?", "It replaces everything you typed.", "Use the example")) fill(examples[btn.dataset.example]);
+  }));
+  clear.addEventListener("click", async () => {
+    if (!await mayReplace("Clear your prompt?", "Everything you typed will be gone.", "Clear my prompt")) return;
+    fill({});
+    fields.role.focus();
   });
-  root.querySelector("#pb-clear").addEventListener("click", () => {
-    parts.forEach(p => (fields[p].value = ""));
-    update();
-  });
-  copyBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(out.textContent);
-      copyBtn.textContent = "Copied";
-    } catch (e) {
-      copyBtn.textContent = "Copy failed. Select the text instead.";
-    }
-    setTimeout(() => (copyBtn.textContent = "Copy prompt"), 2000);
-  });
-  update();
+  copy.addEventListener("click", () => copyText(out, "Paste it into a chatbot to try it"));
+
+  paint();
 }
 
-/* ---------- Activity 3: ethics scenarios ---------- */
-function initScenarios() {
-  const root = document.getElementById("scenarios");
+/* ---------- Module 3: make the call ---------- */
+
+function initScenarios(root) {
   if (!root) return;
-  const choices = { ok: "Fine to do", ask: "Check the rules first", no: "Crosses the line" };
-  const items = [
-    {
-      text: "You paste your finished history essay into an AI tool and ask it to list grammar mistakes. You fix them yourself.",
-      answer: "ok",
-      why: "This is like using a spell checker. The ideas and writing are still yours. If your teacher's policy says no AI at all, it would still need permission.",
-    },
-    {
-      text: "Your take-home quiz says \"no outside help.\" You ask a chatbot to solve question 4.",
-      answer: "no",
-      why: "The rules for this task were already stated. Using AI here is the same as asking another person for the answer.",
-    },
-    {
-      text: "You ask an AI to write your college application essay, then change a few words so it sounds like you.",
-      answer: "no",
-      why: "The essay is meant to show who you are. Presenting AI writing as your own story is dishonest, even with edits. Always read each college's rules on AI before you apply.",
-    },
-    {
-      text: "You use an AI image generator to make a poster image for a class project and don't mention it.",
-      answer: "ask",
-      why: "Some teachers allow AI images; some don't. Either way, say that the image was AI-generated, the same way you'd credit a photo you found.",
-    },
-    {
-      text: "Before a chemistry test, you ask an AI to quiz you with practice questions on balancing equations.",
-      answer: "ok",
-      why: "Using AI as a study partner builds your own understanding. Double-check any answer key it gives you, because it can make arithmetic mistakes.",
-    },
-    {
-      text: "To get better feedback, you paste a group chat with your friends' names and messages into an AI tool.",
-      answer: "no",
-      why: "Those messages belong to your friends too. Don't share other people's personal information with an AI service without their permission.",
-    },
-  ];
+  const count = root.querySelector(".count");
+  const decided = new Set();
+  const total = Scenarios.ITEMS.length;
 
-  const answered = new Set();
-  items.forEach((it, i) => {
-    const div = document.createElement("div");
-    div.className = "scenario";
-    div.innerHTML = `<p><strong>Scenario ${i + 1}.</strong> <span class="txt"></span></p><div class="choices" role="group" aria-label="Your decision for scenario ${i + 1}"></div><p class="feedback" aria-live="polite"></p>`;
-    div.querySelector(".txt").textContent = it.text;
-    const group = div.querySelector(".choices");
-    Object.entries(choices).forEach(([key, label]) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip choice-btn";
-      b.textContent = label;
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", () => {
-        group.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
-        b.setAttribute("aria-pressed", "true");
-        div.classList.add("answered");
-        const fb = div.querySelector(".feedback");
-        const right = key === it.answer;
-        fb.innerHTML = `<strong class="${right ? "right" : "wrong"}"></strong> `;
-        fb.firstChild.textContent = right ? "Good call." : `Most schools would say: ${choices[it.answer].toLowerCase()}.`;
-        fb.append(it.why);
-        answered.add(i);
-        root.querySelector("#scen-count").textContent = `${answered.size} of ${items.length} decided`;
-        if (answered.size === items.length) SL.completeActivity("act-scenarios", "Make the call: six scenarios");
-      });
-      group.appendChild(b);
-    });
-    root.querySelector(".scenario-list").appendChild(div);
-  });
+  Scenarios.ITEMS.forEach(item => Scenarios.build(root.querySelector(".scenarios"), item, () => {
+    decided.add(item);
+    count.textContent = `${decided.size} of ${total} decided`;
+    if (decided.size === total) SL.completeActivity("act-scenarios");
+  }));
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  initBigram();
-  initPromptBuilder();
-  initScenarios();
-});
+/* ---------- Module 3: a note that says how you used AI ---------- */
+
+function initUseNote(root) {
+  if (!root) return;
+  const tool = root.querySelector("#note-tool"), out = root.querySelector("#note-out"), copy = root.querySelector("#note-copy");
+  const boxes = [...root.querySelectorAll("input[type=checkbox]")];
+  const list = items => items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+
+  function paint() {
+    const uses = boxes.filter(b => b.checked).map(b => b.value);
+    const ready = tool.value.trim() && uses.length;
+    out.textContent = ready
+      ? `I used ${tool.value.trim()} to ${list(uses)}. I checked what it gave me, and the final work is my own.`
+      : "Name the tool and tick at least one use. Your note appears here.";
+    out.classList.toggle("is-empty", !ready);
+    copy.disabled = !ready;
+  }
+
+  root.addEventListener("input", paint);
+  copy.addEventListener("click", () => copyText(out, "Add it to your assignment if every word is true"));
+  paint();
+}

@@ -1,119 +1,120 @@
-/* Shared behaviour for the three module pages:
-   lesson completion, quiz grading, and the module progress bar. */
+/* The three module pages share this: finishing lessons, reading times and the quiz. */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const moduleId = document.body.dataset.module;
-  const mod = SL.MODULES.find(m => m.id === moduleId);
-  if (!mod) return;
+  document.querySelectorAll("[data-lesson]").forEach(initLesson);
+  initQuiz(document.querySelector("form.quiz"), window.QUIZ);
+  followReading(document.querySelector(".lesson-nav"));
+});
 
-  /* ---------- Lessons ---------- */
-  document.querySelectorAll("[data-lesson]").forEach(section => {
-    const id = section.dataset.lesson;
-    const title = mod.lessons.find(l => l.id === id).title;
-    const btn = section.querySelector(".complete-btn");
-    const status = section.querySelector(".complete-row .status");
+// Darken the pill of the part you are reading
+function followReading(nav) {
+  const links = [...nav.querySelectorAll("a")];
+  const parts = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    const line = innerHeight * 0.4;
+    let now = -1;
+    parts.forEach((part, i) => { if (part.getBoundingClientRect().top <= line) now = i; });
+    links.forEach((a, i) => { i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+}
 
-    btn.addEventListener("click", () => {
-      SL.completeLesson(id, title);
-      const next = section.nextElementSibling && section.nextElementSibling.closest("[data-lesson]");
-      if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+function initLesson(section) {
+  const id = section.dataset.lesson;
+  const { title } = SL.STEPS.find(s => s.id === id);
+  const btn = section.querySelector(".complete-btn");
+  const status = section.querySelector(".status");
+  const stamp = section.querySelector(".stamp");
 
-    const paint = () => {
-      const done = !!SL.state.lessons[id];
-      btn.disabled = done;
-      btn.classList.toggle("done", done);
-      btn.textContent = done ? "Lesson complete" : `Mark lesson complete (+${SL.XP.lesson} XP)`;
-      status.textContent = done ? "Saved to your dashboard." : "";
-    };
-    paint();
-    document.addEventListener("sl:update", paint);
-  });
+  // Reading time at 200 words a minute, without the activity and the buttons
+  const words = [...section.querySelectorAll("p, li, dt, dd, th, td, h3, h4")]
+    .filter(el => !el.closest(".activity, .finish"))
+    .reduce((sum, el) => sum + el.textContent.trim().split(/\s+/).length, 0);
+  const minutes = Math.ceil(words / 200);
+  section.querySelector("[data-minutes]").textContent = `About ${minutes} minute${minutes === 1 ? "" : "s"}`;
 
-  /* ---------- Lesson pills + module progress ---------- */
-  function paintProgress() {
-    document.querySelectorAll("[data-lesson-link]").forEach(a => {
-      a.classList.toggle("done", !!SL.state.lessons[a.dataset.lessonLink]);
-    });
-    const st = SL.moduleStatus(mod);
-    const quizPill = document.querySelector('.lesson-nav a[href="#quiz"]');
-    if (quizPill) quizPill.classList.toggle("done", st.quizPassed);
-    const box = document.querySelector("[data-module-stats]");
-    if (box) {
-      box.querySelector(".progress-line span").style.width = st.pct + "%";
-      box.querySelector(".pct").textContent = `${st.pct}% complete`;
-      box.querySelector(".lessons").textContent = `${st.lessonsDone} of ${st.lessonsTotal} lessons`;
-      box.querySelector(".quiz-best").textContent =
-        st.quizScore === undefined ? "Quiz not taken" : `Best quiz score ${st.quizScore}/5`;
-    }
-  }
-  paintProgress();
-  document.addEventListener("sl:update", paintProgress);
+  // aria-disabled keeps the keyboard focus on the button after it is pressed
+  btn.addEventListener("click", () => SL.completeLesson(id, title));
 
-  /* ---------- Quiz ---------- */
-  const form = document.querySelector("form.quiz");
-  if (!form) return;
-  const qid = form.dataset.quiz;
-  const questions = window.QUIZ || [];
+  const paint = () => {
+    const done = Boolean(SL.state.lessons[id]);
+    btn.setAttribute("aria-disabled", done);
+    btn.classList.toggle("is-done", done);
+    stamp.hidden = !done;
+    btn.textContent = done ? "Lesson complete" : `Mark lesson complete, +${SL.XP.lesson} XP`;
+    SL.write(status, !done ? "" : SL.canSave ? "Saved in this browser." : "Your browser blocks storage, so this won’t be saved.");
+  };
+  paint();
+  document.addEventListener("sl:update", paint);
+}
+
+function initQuiz(form, questions) {
   const list = form.querySelector(".questions");
+  const result = form.querySelector(".quiz-result");
+  const submit = form.querySelector(".submit-btn");
+  const retry = form.querySelector(".retry-btn");
+
+  const make = (tag, className, text = "") => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    el.textContent = text;
+    return el;
+  };
 
   questions.forEach((q, i) => {
-    const fs = document.createElement("fieldset");
-    const lg = document.createElement("legend");
-    lg.textContent = `${i + 1}. ${q.q}`;
-    fs.appendChild(lg);
-    q.options.forEach((opt, j) => {
-      const label = document.createElement("label");
-      label.className = "opt";
-      const input = document.createElement("input");
-      input.type = "radio";
-      input.name = `q${i}`;
-      input.value = j;
-      const span = document.createElement("span");
-      span.textContent = opt;
-      label.append(input, span);
-      fs.appendChild(label);
+    const set = make("fieldset");
+    const legend = make("legend", "", `${i + 1}. ${q.q}`);
+    const missing = make("span", "missing", "Choose an answer.");
+    missing.hidden = true;
+    legend.append(missing);
+    set.append(legend);
+    q.options.forEach((text, j) => {
+      const input = make("input");
+      Object.assign(input, { type: "radio", name: `q${i}`, value: j });
+      const label = make("label", "opt");
+      label.append(input, make("span", "", text), make("span", "tag"));
+      set.append(label);
     });
-    const ex = document.createElement("p");
-    ex.className = "explain";
-    ex.textContent = q.why;
-    fs.appendChild(ex);
-    list.appendChild(fs);
+    set.append(make("p", "explain", q.why));
+    list.append(set);
   });
 
-  const result = form.querySelector(".quiz-result");
-  const retry = form.querySelector(".retry-btn");
-  const submit = form.querySelector(".submit-btn");
+  form.addEventListener("change", e => {
+    e.target.closest("fieldset").querySelector(".missing").hidden = true;
+  });
 
   form.addEventListener("submit", e => {
     e.preventDefault();
     const answers = questions.map((_, i) => form.querySelector(`input[name="q${i}"]:checked`));
-    const missing = answers.findIndex(a => !a);
-    if (missing !== -1) {
-      result.className = "quiz-result quiz-error";
-      result.textContent = `Answer question ${missing + 1} before checking.`;
-      list.children[missing].querySelector("input").focus();
+    answers.forEach((answer, i) => { list.children[i].querySelector(".missing").hidden = Boolean(answer); });
+    const skipped = answers.findIndex(answer => !answer);
+    if (skipped !== -1) {
+      form.querySelector(`input[name="q${skipped}"]`).focus();
       return;
     }
+
     let score = 0;
     questions.forEach((q, i) => {
-      const fs = list.children[i];
-      fs.querySelectorAll(".opt").forEach((lab, j) => {
-        lab.classList.remove("correct", "incorrect");
-        if (j === q.answer) lab.classList.add("correct");
-        else if (lab.querySelector("input").checked) lab.classList.add("incorrect");
+      const chosen = Number(answers[i].value);
+      if (chosen === q.answer) score++;
+      list.children[i].querySelectorAll(".opt").forEach((label, j) => {
+        const right = j === q.answer, picked = j === chosen;
+        label.classList.toggle("correct", right);
+        label.classList.toggle("incorrect", picked && !right);
+        label.querySelector(".tag").textContent = right ? (picked ? "Your answer, correct" : "Correct answer") : picked ? "Your answer" : "";
+        label.querySelector("input").disabled = true;
       });
-      fs.querySelectorAll("input").forEach(inp => (inp.disabled = true));
-      if (Number(answers[i].value) === q.answer) score++;
     });
     form.classList.add("graded");
-    const gained = SL.recordQuiz(qid, score, form.dataset.title);
-    const passed = score >= SL.PASS_SCORE;
-    result.className = "quiz-result";
-    result.textContent =
-      `You scored ${score}/5. ` +
-      (passed ? "Quiz passed. " : `You need ${SL.PASS_SCORE}/5 to pass, so read the explanations and try again. `) +
-      (gained > 0 ? `+${gained} XP.` : "Your best score is kept.");
+
+    SL.recordQuiz(form.dataset.quiz, score, form.dataset.title);
+    const best = SL.state.quizzes[form.dataset.quiz];
+    result.textContent = [
+      `${score} of ${questions.length} correct.`,
+      score >= SL.PASS_SCORE ? "You passed." : `You need ${SL.PASS_SCORE} to pass. Read the notes under each question, then try again.`,
+      score < best ? `Your best score is still ${best} of ${questions.length}.` : "",
+    ].join(" ").trim();
     submit.hidden = true;
     retry.hidden = false;
     result.focus();
@@ -122,11 +123,14 @@ document.addEventListener("DOMContentLoaded", () => {
   retry.addEventListener("click", () => {
     form.reset();
     form.classList.remove("graded");
-    form.querySelectorAll(".opt").forEach(l => l.classList.remove("correct", "incorrect"));
-    form.querySelectorAll("input").forEach(inp => (inp.disabled = false));
+    form.querySelectorAll(".opt").forEach(label => {
+      label.classList.remove("correct", "incorrect");
+      label.querySelector(".tag").textContent = "";
+      label.querySelector("input").disabled = false;
+    });
     result.textContent = "";
     submit.hidden = false;
     retry.hidden = true;
-    list.firstElementChild.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.querySelector("input").focus();
   });
-});
+}

@@ -3,215 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Using AI tools well · Synapse Lab</title>
-<meta name="description" content="Module 2 of Synapse Lab: the main kinds of AI tools, how to write prompts that work, and how to study with AI without letting it think for you.">
+<title>Using AI tools well | Synapse Lab</title>
+<meta name="description" content="Module 2 of Synapse Lab: the main kinds of AI tools, how to write prompts that work, and how to study with AI while you do the thinking.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body data-module="tools">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 16 16 25 9M16 16v9" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="fundamentals.html">How AI works</a></li>
       <li><a href="tools.html" aria-current="page">AI tools</a></li>
       <li><a href="ethics.html">Responsible AI</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="references.html">Sources</a></li>
+      <li><a href="references.html">References</a></li>
     </ul>
-    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="bar"><span></span></span><span class="xp-num">0 XP</span></a>
   </nav>
 </header>
 
-<main id="main" class="wrap">
-  <section class="module-hero">
-    <p class="crumbs"><a href="index.html">Home</a> / Module 2 of 3</p>
-    <h1>Using AI tools well</h1>
-    <p class="intro">Which kind of tool fits which job, how to ask for exactly what you need, and how to use AI to learn faster instead of skipping the learning.</p>
-    <div class="stats" data-module-stats>
-      <span class="pct">0% complete</span>
-      <div class="progress-line" aria-hidden="true"><span></span></div>
-      <span class="lessons">0 of 3 lessons</span>
-      <span class="quiz-best">Quiz not taken</span>
+<main id="main">
+  <header class="wrap page-head has-illo">
+    <div>
+      <p class="crumbs"><a href="index.html">Home</a> / Module 2 of 3</p>
+      <h1>Using AI tools well</h1>
+      <p class="lede">Which kind of tool fits which job, how to ask for exactly what you need, and how to study with AI while you do the thinking.</p>
+      <div class="module-stats" data-module="tools"><span class="bar"><span></span></span><span class="pct">Not started</span></div>
+      <noscript><p class="small">Activities, quizzes and progress need JavaScript.</p></noscript>
     </div>
-  </section>
+    <svg class="illo" viewBox="0 0 320 180" aria-hidden="true"><rect x="2" y="8" width="176" height="164" rx="8" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><rect x="16" y="24" width="58" height="18" rx="4" fill="#D5DFFF" stroke="#1A2747" stroke-width="1.5"/><path d="M84 33h64" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="52" width="44" height="18" rx="4" fill="#CFEEDB" stroke="#1A2747" stroke-width="1.5"/><path d="M70 61h82" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="80" width="66" height="18" rx="4" fill="#FBEE8A" stroke="#1A2747" stroke-width="1.5"/><path d="M92 89h58" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="108" width="50" height="18" rx="4" fill="#FFD9CC" stroke="#1A2747" stroke-width="1.5"/><path d="M76 117h72" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="136" width="60" height="18" rx="4" fill="#DDE2EC" stroke="#1A2747" stroke-width="1.5"/><path d="M86 145h46" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><path d="M190 90h20m-8-8 8 8-8 8" fill="none" stroke="#1A2747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 42h80a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8h-50l-20 20v-20h-10a8 8 0 0 1-8-8V50a8 8 0 0 1 8-8z" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><path d="m236 64 5 5 9-10M236 84l5 5 9-10M236 104l5 5 9-10" fill="none" stroke="#F5E04F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 65h42M260 85h34M260 105h38" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>
+  </header>
+<nav class="lesson-nav" aria-label="Steps in this module">
+  <div class="wrap"><ol>
+    <li><a href="#t1" data-step="t1"><span class="tick" aria-hidden="true"></span><span>The AI toolbox</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#t2" data-step="t2"><span class="tick" aria-hidden="true"></span><span>Writing prompts</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#prompt-builder" data-step="act-prompt"><span class="tick" aria-hidden="true"></span><span>Activity: prompt</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#t3" data-step="t3"><span class="tick" aria-hidden="true"></span><span>Studying with AI</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#quiz" data-step="q-tools"><span class="tick" aria-hidden="true"></span><span>Quiz</span><span class="row-note sr-only"></span></a></li>
+  </ol></div>
+</nav>
+  <div class="wrap sheets">
 
-  <nav class="lesson-nav" aria-label="Lessons in this module">
-    <a href="#t1" data-lesson-link="t1"><span class="tick" aria-hidden="true"></span>1. The AI toolbox</a>
-    <a href="#t2" data-lesson-link="t2"><span class="tick" aria-hidden="true"></span>2. Writing prompts</a>
-    <a href="#t3" data-lesson-link="t3"><span class="tick" aria-hidden="true"></span>3. Studying with AI</a>
-    <a href="#quiz"><span class="tick" aria-hidden="true"></span>Quiz</a>
-  </nav>
-
-  <!-- Lesson 1 -->
-  <section class="page" id="t1" data-lesson="t1" aria-labelledby="t1-h">
-    <aside class="margin">
-      <span class="lesson-no">1</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">5 min read</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 1 -->
+    <section class="sheet" id="t1" data-lesson="t1" aria-labelledby="t1-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>1</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="t1-h">The AI toolbox</h2>
-      <p>"AI tool" covers very different products. Picking the right type matters more than picking a brand. Brand names change often; the categories below are more stable.</p>
-      <div class="table-wrap">
-        <table class="tools">
-          <thead>
-            <tr><th scope="col">Type of tool</th><th scope="col">Good for</th><th scope="col">Examples</th><th scope="col">Watch out for</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Chat assistants</strong></td><td>Explaining ideas, brainstorming, giving feedback on drafts</td><td>ChatGPT, Claude, Gemini, Microsoft Copilot</td><td>Confident mistakes; may not know recent events</td></tr>
-            <tr><td><strong>AI search</strong></td><td>Finding current information with links to sources</td><td>Perplexity, Google AI Overviews</td><td>Summaries can misread the source, so open the links</td></tr>
-            <tr><td><strong>Writing aids</strong></td><td>Grammar, clarity and tone suggestions</td><td>Grammarly, built-in editor tools</td><td>Can flatten your voice if you accept every change</td></tr>
-            <tr><td><strong>AI tutors</strong></td><td>Guided practice that asks you questions back</td><td>Khanmigo (Khan Academy)</td><td>Still needs you to do the thinking</td></tr>
-            <tr><td><strong>Image generators</strong></td><td>Concept art, visual brainstorming, diagrams</td><td>Adobe Firefly, DALL·E</td><td>Copyright questions; must be labeled as AI-made</td></tr>
-            <tr><td><strong>Coding assistants</strong></td><td>Explaining code, finding bugs, suggesting fixes</td><td>GitHub Copilot</td><td>Code that runs but has hidden bugs or security holes</td></tr>
-          </tbody>
-        </table>
+
+      <p>“AI tool” covers very different products. Choose the type of tool first and the brand second. Brand names change often, and the types below stay useful.</p>
+
+      <div class="table-fit">
+      <table class="tools-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Type of tool</th><th scope="col" role="columnheader">Good for</th><th scope="col" role="columnheader">Examples</th><th scope="col" role="columnheader">Watch out for</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><span class="tool"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1A2747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#B9C7FA" d="M4 6h26v18H17l-7 6v-6H4z"/><path d="M10 13h14M10 18h9"/></g></svg>Chat assistants</span></th><td role="cell" data-label="Good for">Explaining ideas, brainstorming, giving feedback on drafts</td><td role="cell" data-label="Examples">ChatGPT, Claude, Gemini, Microsoft Copilot</td><td role="cell" data-label="Watch out for">Confident mistakes, and gaps about recent events</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="tool"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1A2747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="15" cy="15" r="10" fill="#B9C7FA"/><path stroke-width="3.5" d="m23 23 7 7"/><path d="M10 15h10M15 10v10"/></g></svg>AI search</span></th><td role="cell" data-label="Good for">Finding current information with links to sources</td><td role="cell" data-label="Examples">Perplexity, Google AI Overviews</td><td role="cell" data-label="Watch out for">Summaries that misread a source, so open the links</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="tool"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1A2747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#F5E04F" d="m6 28 2-8L23 5l6 6-15 15z"/><path d="m19 9 6 6M6 28l5-1.5"/></g></svg>Writing aids</span></th><td role="cell" data-label="Good for">Grammar, clarity and tone suggestions</td><td role="cell" data-label="Examples">Grammarly, built-in editor tools</td><td role="cell" data-label="Watch out for">Losing your own voice if you accept every change</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="tool"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1A2747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#B9C7FA" d="M17 7 2 14l15 7 15-7z"/><path d="M8 17v7c5 5 13 5 18 0v-7M31 15v9"/></g></svg>AI tutors</span></th><td role="cell" data-label="Good for">Guided practice that asks you questions back</td><td role="cell" data-label="Examples">Khanmigo from Khan Academy<sup class="cite"><a href="references.html#r8" aria-label="Source 8">8</a></sup></td><td role="cell" data-label="Watch out for">Clicking through without doing the thinking</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="tool"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1A2747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="4" y="6" width="26" height="22" rx="2" fill="#FFFFFF"/><circle cx="12" cy="13" r="3" fill="#F5E04F"/><path fill="#B9C7FA" d="m4 26 9-8 5 5 5-6 7 8v3H4z"/></g></svg>Image generators</span></th><td role="cell" data-label="Good for">Concept art, visual brainstorming, posters</td><td role="cell" data-label="Examples">Adobe Firefly, Canva’s image generator</td><td role="cell" data-label="Watch out for">Copyright questions, and images with no AI label</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><span class="tool"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1A2747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="3" y="6" width="28" height="22" rx="2" fill="#B9C7FA"/><path stroke-width="2.5" d="m12 12-5 5 5 5M22 12l5 5-5 5M19 11l-4 12"/></g></svg>Coding assistants</span></th><td role="cell" data-label="Good for">Explaining code, finding bugs, suggesting fixes</td><td role="cell" data-label="Examples">GitHub Copilot</td><td role="cell" data-label="Watch out for">Code that runs and still hides bugs or security holes</td></tr>
+        </tbody>
+      </table>
       </div>
-      <div class="warn"><p><strong>Check before you sign up:</strong> many AI services have minimum age rules, and some need a parent's permission for users under 18. Your school may also have a list of approved tools. Read both before creating an account.</p></div>
-      <div class="key-idea"><p><strong>Key idea:</strong> match the tool to the job. Use AI search when you need current facts with sources, and a chat assistant when you need an explanation or feedback.</p></div>
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+
+      <div class="note">
+        <p><strong>Check before you sign up.</strong> Many AI services have a minimum age, and some need a parent’s permission if you are under 18. Your school may also keep a list of approved tools. Read both before you create an account.<sup class="cite"><a href="references.html#r9" aria-label="Source 9">9</a></sup></p>
+      </div>
+
+      <p class="key"><strong>Key idea</strong> Match the tool to the job. Use AI search when you need current facts with sources, and a chat assistant when you need an explanation or feedback.</p>
+
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#t2">Next: Writing prompts that work</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Lesson 2 -->
-  <section class="page" id="t2" data-lesson="t2" aria-labelledby="t2-h">
-    <aside class="margin">
-      <span class="lesson-no">2</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">8 min, with activity</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 2 -->
+    <section class="sheet" id="t2" data-lesson="t2" aria-labelledby="t2-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>2</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="t2-h">Writing prompts that work</h2>
-      <p>A <strong>prompt</strong> is what you type to an AI. The model only knows what you tell it, so vague prompts get generic answers. Strong prompts usually have five parts:</p>
-      <dl class="def-list">
-        <dt>Role</dt><dd>Who the AI should act as: "Act as a patient chemistry tutor."</dd>
-        <dt>Context</dt><dd>Who you are and what you already know: "I'm in 11th grade and I get confused by moles."</dd>
-        <dt>Task</dt><dd>Exactly what you want done, using a clear verb: explain, compare, quiz, critique.</dd>
-        <dt>Format</dt><dd>How the answer should look: bullet points, a table, three examples, under 200 words.</dd>
-        <dt>Constraints</dt><dd>Rules and limits: "Don't give the final answer," "Use only the text I pasted."</dd>
+
+      <p>A <strong>prompt</strong> is what you type to an AI. The model can’t see your class, your notes or your goal unless you put them in, so a vague prompt gets a generic answer. Strong prompts usually have five parts:</p>
+      <dl class="terms">
+        <div><dt><span class="part-name p-role">Role</span></dt><dd>Who the AI should act as: “Act as a patient chemistry tutor.”</dd></div>
+        <div><dt><span class="part-name p-context">Context</span></dt><dd>Who you are and what you already know: “I’m in 11th grade and I get confused by moles.”</dd></div>
+        <div><dt><span class="part-name p-task">Task</span></dt><dd>Exactly what you want done, with a clear verb: explain, compare, quiz, critique.</dd></div>
+        <div><dt><span class="part-name p-format">Format</span></dt><dd>How the answer should look: bullet points, a table, three examples, under 200 words.</dd></div>
+        <div><dt><span class="part-name p-constraints">Constraints</span></dt><dd>Rules and limits: “Don’t give the final answer” or “Use only the text I pasted.”</dd></div>
       </dl>
+
       <div class="compare">
         <div class="bad">
-          <h4>Weak prompt</h4>
-          <p>"Explain photosynthesis."</p>
+          <h3>Weak prompt</h3>
+          <p>“Explain photosynthesis.”</p>
         </div>
         <div class="good">
-          <h4>Strong prompt</h4>
-          <p>"Act as a biology tutor. I'm a 9th grader who knows plants need sunlight but not why. Explain photosynthesis in 5 short steps with one analogy, then ask me 2 questions to check I understood."</p>
+          <h3>Strong prompt</h3>
+          <p>“<mark class="p-role">Act as a biology tutor.</mark> <mark class="p-context">I’m a 9th grader who knows plants need sunlight but not why.</mark> <mark class="p-task">Explain photosynthesis, then ask me 2 questions to check I understood.</mark> <mark class="p-format">Use 5 short steps and one analogy.</mark> <mark class="p-constraints">Don’t answer the questions for me.</mark>”</p>
         </div>
       </div>
-      <h3>Treat it as a conversation</h3>
-      <p>Your first prompt rarely gets the perfect answer. Follow up: "Make it simpler," "Give me a real-world example," "What's a common mistake students make here?" Improving the answer step by step is called <strong>iterating</strong>.</p>
+
+      <h3>Keep the conversation going</h3>
+      <p>Your first prompt rarely gets the perfect answer. Follow up with “Make it simpler,” “Give me a real-world example” or “What mistake do students often make here?” Improving an answer step by step is called <strong>iterating</strong>.</p>
 
       <div class="activity" id="prompt-builder">
-        <h3>Activity: build a five-part prompt</h3>
-        <p>Fill in each part for something you're actually studying. The meter fills as each part gets at least three words. Stuck? Load an example and change it.</p>
-        <div class="chips">
-          <button class="chip" type="button" data-example="biology">Example: biology tutor</button>
-          <button class="chip" type="button" data-example="essay">Example: essay feedback</button>
+        <div class="activity-head"><h3>Activity: build a prompt in five parts</h3><span class="xp-tag">+15 XP</span></div>
+        <p>Fill in each part for something you are studying. A part counts once it has three words.</p>
+        <div class="samples">
+          <span class="small">Or start from an example:</span>
+          <button class="btn-link" type="button" data-example="biology">Biology tutor</button>
+          <button class="btn-link" type="button" data-example="essay">Essay feedback</button>
         </div>
-        <div class="prompt-grid">
-          <div><label for="pb-role">Role</label><input type="text" id="pb-role" placeholder="Act as a..."></div>
-          <div><label for="pb-format">Format</label><input type="text" id="pb-format" placeholder="Bullet points, a table, under 200 words..."></div>
-          <div class="full"><label for="pb-context">Context</label><input type="text" id="pb-context" placeholder="I'm a ... student and I already know..."></div>
-          <div class="full"><label for="pb-task">Task</label><input type="text" id="pb-task" placeholder="Explain / quiz me on / give feedback on..."></div>
-          <div class="full"><label for="pb-constraints">Constraints</label><input type="text" id="pb-constraints" placeholder="Don't..., only use..., keep it..."></div>
-        </div>
-        <p class="hint" style="margin-top:1rem">Prompt strength</p>
-        <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-        <p id="pb-tip" aria-live="polite"></p>
-        <pre class="prompt-out" id="pb-out"></pre>
-        <div class="row" style="margin:0">
-          <button class="btn secondary" type="button" id="pb-copy">Copy prompt</button>
-          <button class="btn secondary" type="button" id="pb-clear">Clear all</button>
+        <div class="activity-grid">
+          <div>
+            <div><label for="pb-role"><span class="part-name p-role">Role</span></label><span class="hint" id="pb-role-hint">Who should the AI act as?</span><textarea id="pb-role" rows="2" aria-describedby="pb-role-hint"></textarea></div>
+            <div><label for="pb-context"><span class="part-name p-context">Context</span></label><span class="hint" id="pb-context-hint">Who are you, and what do you already know?</span><textarea id="pb-context" rows="3" aria-describedby="pb-context-hint"></textarea></div>
+            <div><label for="pb-task"><span class="part-name p-task">Task</span></label><span class="hint" id="pb-task-hint">What do you want done? Start with a verb.</span><textarea id="pb-task" rows="2" aria-describedby="pb-task-hint"></textarea></div>
+            <div><label for="pb-format"><span class="part-name p-format">Format</span></label><span class="hint" id="pb-format-hint">How should the answer look, and how long should it be?</span><textarea id="pb-format" rows="2" aria-describedby="pb-format-hint"></textarea></div>
+            <div><label for="pb-constraints"><span class="part-name p-constraints">Constraints</span></label><span class="hint" id="pb-constraints-hint">What should the AI avoid?</span><textarea id="pb-constraints" rows="2" aria-describedby="pb-constraints-hint"></textarea></div>
+          </div>
+          <div class="preview">
+            <h4>Your prompt</h4>
+            <p class="prompt-out" id="pb-out">Your prompt appears here as you fill in the parts.</p>
+            <span class="bar"><span id="pb-bar"></span></span>
+            <p class="small" id="pb-tip" aria-live="polite"></p>
+            <div class="actions">
+              <button class="btn" type="button" id="pb-copy" disabled>Copy prompt</button>
+              <button class="btn-link" type="button" id="pb-clear" disabled>Clear all parts</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="key-idea"><p><strong>Key idea:</strong> the more specific you are about who you are and what you need, the more useful the answer.</p></div>
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+      <p class="key"><strong>Key idea</strong> The more you say about who you are and what you need, the more useful the answer.</p>
+
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#t3">Next: Studying with AI</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Lesson 3 -->
-  <section class="page" id="t3" data-lesson="t3" aria-labelledby="t3-h">
-    <aside class="margin">
-      <span class="lesson-no">3</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">6 min read</span>
-    </aside>
-    <div class="page-body">
-      <h2 id="t3-h">Study with AI, not instead of it</h2>
-      <p>If AI does your thinking, you get the grade but not the skill, and the test or the job later will show it. Used well, AI can be a patient tutor that's there at midnight before an exam. These techniques keep you doing the learning.</p>
+    <!-- Lesson 3 -->
+    <section class="sheet" id="t3" data-lesson="t3" aria-labelledby="t3-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>3</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
+      <h2 id="t3-h">Studying with AI</h2>
+
+      <p>If AI does your thinking, you get the grade and miss the skill, and the next test will show it. Used well, AI can be a patient tutor that is awake at midnight before an exam. These techniques keep you doing the learning.</p>
+
       <h3>Five study techniques</h3>
-      <dl class="def-list">
-        <dt>Ask it to quiz you</dt><dd>"Give me 5 practice questions on the causes of World War I. Wait for my answers before grading them."</dd>
-        <dt>Change the level</dt><dd>"Explain this like I'm 12, then explain it again at a college level."</dd>
-        <dt>Make it ask questions</dt><dd>"Don't explain. Ask me questions one at a time until I figure out why this proof works."</dd>
-        <dt>Get feedback, not rewrites</dt><dd>"Point out the weakest paragraph in my essay and say why. Don't rewrite it."</dd>
-        <dt>Find your mistake</dt><dd>"Here's my solution to this math problem. Where did I go wrong? Give a hint, not the answer."</dd>
+      <dl class="terms">
+        <div><dt>Ask it to quiz you</dt><dd>“Give me 5 practice questions on the causes of World War I. Wait for my answers before grading them.”</dd></div>
+        <div><dt>Change the level</dt><dd>“Explain this like I’m 12, then explain it again at a college level.”</dd></div>
+        <div><dt>Make it ask the questions</dt><dd>“Don’t explain. Ask me questions one at a time until I can say why this proof works.”</dd></div>
+        <div><dt>Ask for feedback only</dt><dd>“Point out the weakest paragraph in my essay and say why. Don’t rewrite it.”</dd></div>
+        <div><dt>Find your mistake</dt><dd>“Here’s my solution to this math problem. Where did I go wrong? Give me a hint and let me fix it.”</dd></div>
       </dl>
 
       <h3>Check what it tells you</h3>
-      <p>Because chatbots can hallucinate, verify anything you'll hand in or rely on. Fact-checkers use a method called <strong>SIFT</strong>, created by researcher Mike Caulfield:</p>
-      <ol>
-        <li><strong>Stop.</strong> Notice when a claim is surprising or important.</li>
-        <li><strong>Investigate the source.</strong> Who is behind it, and do they know the topic?</li>
-        <li><strong>Find better coverage.</strong> Do trusted sources say the same thing?</li>
-        <li><strong>Trace claims to the original.</strong> Find the actual study, quote or data.</li>
+      <p>Chatbots can hallucinate, so verify anything you will hand in or rely on. <strong>SIFT</strong>, created by digital literacy researcher Mike Caulfield, is a quick method with four steps:<sup class="cite"><a href="references.html#r7" aria-label="Source 7">7</a></sup></p>
+      <ol class="letters">
+        <li><b aria-hidden="true">S</b><span><strong>Stop.</strong> Notice when a claim is surprising or important.</span></li>
+        <li><b aria-hidden="true">I</b><span><strong>Investigate the source.</strong> Find out who is behind it and whether they know the topic.</span></li>
+        <li><b aria-hidden="true">F</b><span><strong>Find better coverage.</strong> See whether trusted sources say the same thing.</span></li>
+        <li><b aria-hidden="true">T</b><span><strong>Trace claims to the original.</strong> Find the actual study, quote or data.</span></li>
       </ol>
-      <div class="warn"><p><strong>Fake citations are common.</strong> A chatbot may list books or articles that don't exist. Search for every source it gives you before you cite it.</p></div>
-      <div class="key-idea"><p><strong>Key idea:</strong> let AI ask you questions and check your work. Do the thinking and the writing yourself.</p></div>
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+
+      <div class="note">
+        <p><strong>Fake citations are common.</strong> A chatbot may list books or articles that don’t exist. Search for every source it gives you before you cite it.</p>
+      </div>
+
+      <p class="key"><strong>Key idea</strong> Let AI ask you questions and check your work. Do the thinking and the writing yourself.</p>
+
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#quiz">Next: Quiz</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Quiz -->
-  <section class="page" id="quiz" aria-labelledby="quiz-h">
-    <aside class="margin">
-      <span class="lesson-no">Quiz</span>
-      <span class="xp-tag">Up to 50 XP</span>
-      <span class="read">Pass with 4 of 5</span>
-    </aside>
-    <div class="page-body">
-      <h2 id="quiz-h">Check your understanding</h2>
-      <p>Each correct answer earns 10 XP. Your best score is saved, so you can retake it.</p>
+    <!-- Quiz. The questions are at the end of this file. -->
+    <section class="sheet" id="quiz" aria-labelledby="quiz-h">
+      <div class="margin">
+        <span class="lesson-no word" aria-hidden="true">Quiz</span>
+        <span class="xp-tag">Up to 50 XP</span>
+        <span>Pass with 4&nbsp;of&nbsp;5</span>
+      </div>
+      <div class="prose">
+      <h2 id="quiz-h">Check what you learned</h2>
+      <p>Five questions, 10 XP for each correct answer. Your best score is saved, so you can retake the quiz.</p>
       <form class="quiz" data-quiz="q-tools" data-title="Using AI tools well" novalidate>
         <div class="questions"></div>
-        <p class="quiz-result" tabindex="-1" aria-live="polite"></p>
-        <button class="btn submit-btn" type="submit">Check answers</button>
-        <button class="btn secondary retry-btn" type="button" hidden>Try again</button>
+        <p class="quiz-result" tabindex="-1"></p>
+        <div>
+          <button class="btn submit-btn" type="submit">Check answers</button>
+          <button class="btn secondary retry-btn" type="button" hidden>Try again</button>
+        </div>
       </form>
+      <noscript><p>The quiz needs JavaScript.</p></noscript>
     </div>
-  </section>
+    </section>
 
-  <div class="next-module">
-    <a class="btn secondary" href="fundamentals.html">Back: How AI works</a>
-    <a class="btn" href="ethics.html">Next: Using AI responsibly</a>
+    <nav class="next-module" aria-label="Modules">
+      <a class="btn-link" href="fundamentals.html">Back to module 1: How AI works</a>
+      <a class="btn secondary" href="ethics.html">Go to module 3: Using AI responsibly</a>
+    </nav>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <p>Synapse Lab is an AI learning portal for grades 9 to 12, built for the TSA Webmaster event, <span data-year>2026</span>.</p>
     <ul>
-      <li><a href="dashboard.html">My progress</a></li>
-      <li><a href="references.html">Sources and credits</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
     </ul>
   </div>
 </footer>
@@ -219,45 +258,45 @@
 <script>
 window.QUIZ = [
   {
-    q: "You need this week's news about a science discovery, with links. Which type of tool fits best?",
+    q: "You need this week’s news about a science discovery, with links. Which type of tool fits best?",
     options: ["An image generator", "AI search that shows its sources", "A coding assistant", "A grammar checker"],
     answer: 1,
-    why: "AI search tools can pull current information and link to sources you can open and check."
+    why: "AI search can pull current information and link to sources you can open and check."
   },
   {
-    q: "Which part of a prompt is \"I'm a 10th grader who already understands fractions\"?",
+    q: "Which part of a prompt is “I’m a 10th grader who already understands fractions”?",
     options: ["Role", "Format", "Context", "Constraints"],
     answer: 2,
-    why: "Context tells the AI about you and what you already know."
+    why: "Context tells the AI who you are and what you already know."
   },
   {
-    q: "Which prompt is most likely to help you learn rather than skip learning?",
+    q: "Which prompt will help you learn the most?",
     options: [
-      "Write my lab report on enzymes.",
       "Ask me questions one at a time about enzymes until I can explain how they work.",
+      "Write my lab report on enzymes.",
       "Give me the answers to this worksheet.",
-      "Summarize the chapter so I don't have to read it."
+      "Summarize the chapter so I can skip it."
     ],
-    answer: 1,
-    why: "Having the AI question you makes you do the thinking, which is how learning sticks."
+    answer: 0,
+    why: "When the AI asks the questions, you do the thinking."
   },
   {
     q: "A chatbot gives you three sources for your essay. What should you do first?",
     options: [
       "Cite them right away.",
-      "Search for each one to confirm it exists and says what the AI claims.",
-      "Ask the chatbot if the sources are real.",
-      "Use them only if they sound official."
+      "Ask the chatbot whether the sources are real.",
+      "Use them only if they sound official.",
+      "Search for each one to confirm it exists and says what the AI claims."
     ],
-    answer: 1,
-    why: "Chatbots can invent citations. Asking the chatbot again doesn't verify anything, so find each source yourself."
+    answer: 3,
+    why: "Chatbots can invent citations, and asking again proves nothing. Find each source yourself."
   },
   {
-    q: "What does the \"T\" in the SIFT method stand for?",
+    q: "What does the T in SIFT stand for?",
     options: [
       "Trust the first result",
       "Type a better prompt",
-      "Trace claims to the original source",
+      "Trace claims to the original",
       "Translate the text"
     ],
     answer: 2,
@@ -265,8 +304,8 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=6"></script>
-<script src="js/module.js?v=6"></script>
-<script src="js/activities.js?v=6"></script>
+<script src="js/progress.js?v=9"></script>
+<script src="js/module.js?v=9"></script>
+<script src="js/activities.js?v=9"></script>
 </body>
 </html>

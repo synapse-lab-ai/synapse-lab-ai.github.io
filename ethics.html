@@ -3,190 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Using AI responsibly · Synapse Lab</title>
-<meta name="description" content="Module 3 of Synapse Lab: academic honesty with AI, bias and fairness in AI systems, and protecting privacy and accuracy.">
+<title>Using AI responsibly | Synapse Lab</title>
+<meta name="description" content="Module 3 of Synapse Lab: honesty with AI in schoolwork, bias and fairness in AI systems, and protecting privacy and accuracy.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body data-module="ethics">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 16 16 25 9M16 16v9" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="fundamentals.html">How AI works</a></li>
       <li><a href="tools.html">AI tools</a></li>
       <li><a href="ethics.html" aria-current="page">Responsible AI</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="references.html">Sources</a></li>
+      <li><a href="references.html">References</a></li>
     </ul>
-    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="bar"><span></span></span><span class="xp-num">0 XP</span></a>
   </nav>
 </header>
 
-<main id="main" class="wrap">
-  <section class="module-hero">
-    <p class="crumbs"><a href="index.html">Home</a> / Module 3 of 3</p>
-    <h1>Using AI responsibly</h1>
-    <p class="intro">How to stay honest in your schoolwork, why AI can treat people unfairly, and how to protect your privacy and avoid spreading mistakes.</p>
-    <div class="stats" data-module-stats>
-      <span class="pct">0% complete</span>
-      <div class="progress-line" aria-hidden="true"><span></span></div>
-      <span class="lessons">0 of 3 lessons</span>
-      <span class="quiz-best">Quiz not taken</span>
+<main id="main">
+  <header class="wrap page-head has-illo">
+    <div>
+      <p class="crumbs"><a href="index.html">Home</a> / Module 3 of 3</p>
+      <h1>Using AI responsibly</h1>
+      <p class="lede">How to stay honest in your schoolwork, why AI can treat people unfairly, and how to protect your privacy and stop mistakes from spreading.</p>
+      <div class="module-stats" data-module="ethics"><span class="bar"><span></span></span><span class="pct">Not started</span></div>
+      <noscript><p class="small">Activities, quizzes and progress need JavaScript.</p></noscript>
     </div>
-  </section>
+    <svg class="illo" viewBox="0 0 320 180" aria-hidden="true"><path d="M160 26v132M116 162h88" stroke="#1A2747" stroke-width="7" stroke-linecap="round"/><path d="M58 42h204" stroke="#1A2747" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="42" r="11" fill="#F5E04F" stroke="#1A2747" stroke-width="2.5"/><path d="M58 42 20 118M58 42l38 76M262 42l-38 76M262 42l38 76" stroke="#1A2747" stroke-width="2"/><rect x="38" y="80" width="40" height="38" rx="6" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><text x="58" y="106" text-anchor="middle" font-size="19" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#FFFFFF">AI</text><circle cx="262" cy="82" r="11" fill="#CFEEDB" stroke="#1A2747" stroke-width="2"/><path d="M240 118c0-14 8-22 22-22s22 8 22 22z" fill="#1F7448" stroke="#1A2747" stroke-width="2"/><path d="M14 118h88c-4 20-20 28-44 28s-40-8-44-28zM218 118h88c-4 20-20 28-44 28s-40-8-44-28z" fill="#FFFFFF" stroke="#1A2747" stroke-width="2.5" stroke-linejoin="round"/></svg>
+  </header>
+<nav class="lesson-nav" aria-label="Steps in this module">
+  <div class="wrap"><ol>
+    <li><a href="#e1" data-step="e1"><span class="tick" aria-hidden="true"></span><span>Honesty</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#scenarios" data-step="act-scenarios"><span class="tick" aria-hidden="true"></span><span>Activity: make the call</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#e2" data-step="e2"><span class="tick" aria-hidden="true"></span><span>Bias</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#e3" data-step="e3"><span class="tick" aria-hidden="true"></span><span>Privacy and impact</span><span class="row-note sr-only"></span></a></li>
+    <li><a href="#quiz" data-step="q-ethics"><span class="tick" aria-hidden="true"></span><span>Quiz</span><span class="row-note sr-only"></span></a></li>
+  </ol></div>
+</nav>
+  <div class="wrap sheets">
 
-  <nav class="lesson-nav" aria-label="Lessons in this module">
-    <a href="#e1" data-lesson-link="e1"><span class="tick" aria-hidden="true"></span>1. Honesty and schoolwork</a>
-    <a href="#e2" data-lesson-link="e2"><span class="tick" aria-hidden="true"></span>2. Bias and fairness</a>
-    <a href="#e3" data-lesson-link="e3"><span class="tick" aria-hidden="true"></span>3. Privacy and accuracy</a>
-    <a href="#quiz"><span class="tick" aria-hidden="true"></span>Quiz</a>
-  </nav>
-
-  <!-- Lesson 1 -->
-  <section class="page" id="e1" data-lesson="e1" aria-labelledby="e1-h">
-    <aside class="margin">
-      <span class="lesson-no">1</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">8 min, with activity</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 1 -->
+    <section class="sheet" id="e1" data-lesson="e1" aria-labelledby="e1-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>1</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="e1-h">Honesty and schoolwork</h2>
-      <p>There's no single rule for AI in school. One teacher may encourage AI feedback on drafts while another bans AI completely for the same kind of assignment. Your job is to know the rule for each task and to be open about what you did.</p>
+
+      <p>There is no single rule for AI in school. One teacher may encourage AI feedback on drafts while another bans AI for the same kind of assignment. Your job is to know the rule for each task and to be open about what you did.</p>
+
       <h3>Three questions before you use AI on an assignment</h3>
-      <ol>
-        <li><strong>Is it allowed?</strong> Check the assignment, the syllabus and your school's policy. If it's unclear, ask your teacher before you start.</li>
-        <li><strong>Am I still learning?</strong> If AI is doing the part the assignment is meant to teach you, you're skipping the point.</li>
-        <li><strong>Would I be comfortable showing my teacher exactly how I used it?</strong> If not, don't do it.</li>
+      <ol class="gates">
+        <li><strong>Is it allowed?</strong> Check the assignment, the syllabus and your school’s policy. <span class="no">No: don’t use it. Not sure: ask your teacher before you start.</span></li>
+        <li><strong>Am I still learning?</strong> If AI does the part the assignment is meant to teach, you skip the point of doing it. <span class="no">No: do that part yourself.</span></li>
+        <li><strong>Would I show my teacher exactly how I used it?</strong> Picture them reading your whole chat. <span class="no">No: don’t do it.</span></li>
+        <li class="go"><strong>Go ahead,</strong> and say how you used it.</li>
       </ol>
+
       <h3>Say how you used it</h3>
       <p>When AI is allowed, a short note is usually enough. For example:</p>
-      <div class="key-idea"><p>"I used ChatGPT to quiz me on the causes of the Civil War while studying, and Grammarly to check spelling. All ideas and writing in this essay are my own."</p></div>
-      <div class="warn"><p><strong>AI detectors aren't reliable.</strong> In 2023 OpenAI shut down its own AI-writing classifier because of its low accuracy, and Stanford researchers found that popular detectors often flagged writing by non-native English speakers as AI-generated. Keep your drafts and notes. They're the best proof that your work is yours.</p></div>
+      <blockquote><p>“I used ChatGPT to quiz me on the causes of the Civil War while studying, and Grammarly to check spelling. All ideas and writing in this essay are my own.”</p></blockquote>
+      <div class="activity" id="use-note">
+        <h3>Try it: write your own AI use note</h3>
+        <div class="activity-grid">
+          <div>
+            <div><label for="note-tool">Which tool did you use?</label><input type="text" id="note-tool" autocomplete="off"></div>
+            <fieldset>
+              <legend><strong>What did you use it for?</strong></legend>
+              <div class="checks">
+                <label><input type="checkbox" value="quiz myself">Quiz myself</label>
+                <label><input type="checkbox" value="explain an idea">Explain an idea</label>
+                <label><input type="checkbox" value="brainstorm topics">Brainstorm topics</label>
+                <label><input type="checkbox" value="get feedback on my draft">Feedback on a draft</label>
+                <label><input type="checkbox" value="check grammar and spelling">Grammar and spelling</label>
+                <label><input type="checkbox" value="find sources to read">Find sources</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="preview">
+            <h4>Your note</h4>
+            <p class="prompt-out is-empty" id="note-out" aria-live="polite"></p>
+            <button class="btn" type="button" id="note-copy" disabled>Copy note</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>AI detectors make mistakes.</strong> In 2023 OpenAI withdrew its own tool for spotting AI writing because of its low accuracy.<sup class="cite"><a href="references.html#r14" aria-label="Source 14">14</a></sup> The same year, a Stanford study of seven detectors found that they wrongly flagged more than half of a set of essays by non-native English writers.<sup class="cite"><a href="references.html#r13" aria-label="Source 13">13</a></sup> Keep your drafts and notes. They are the best proof that your work is yours.</p>
+      </div>
 
       <div class="activity" id="scenarios">
-        <h3>Activity: make the call</h3>
-        <p>Decide each scenario. Policies differ between schools, so the feedback says what most schools would expect.</p>
-        <p class="hint" id="scen-count" aria-live="polite">0 of 6 decided</p>
-        <div class="scenario-list"></div>
+        <div class="activity-head"><h3>Activity: make the call</h3><span class="xp-tag">+15 XP</span></div>
+        <p>Decide each scenario to see our answer and the reason. Schools set different rules, so yours come first.</p>
+        <p class="small count" aria-live="polite">0 of 6 decided</p>
+        <ol class="scenarios"></ol>
       </div>
 
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+      <p class="key"><strong>Key idea</strong> Know the rule for each assignment, do the learning yourself, and say how you used AI.</p>
+
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#e2">Next: Bias and fairness</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Lesson 2 -->
-  <section class="page" id="e2" data-lesson="e2" aria-labelledby="e2-h">
-    <aside class="margin">
-      <span class="lesson-no">2</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">6 min read</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 2 -->
+    <section class="sheet" id="e2" data-lesson="e2" aria-labelledby="e2-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>2</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="e2-h">Bias and fairness</h2>
-      <p>AI learns from data that people created, so it can pick up the unfairness already in that data. It can then repeat that unfairness quickly and at huge scale. This is called <strong>algorithmic bias</strong>.</p>
+
+      <p>AI learns from data that people created, so it can pick up the unfairness already in that data and repeat it quickly, at huge scale. This is called <strong>algorithmic bias</strong>.</p>
+
       <h3>Two real cases</h3>
-      <dl class="def-list">
-        <dt>Face analysis</dt><dd>The 2018 <em>Gender Shades</em> study by Joy Buolamwini and Timnit Gebru tested commercial face-analysis systems. They were most accurate for lighter-skinned men and least accurate for darker-skinned women, with error rates up to 34.7% versus 0.8%. The training data hadn't included enough faces like theirs.</dd>
-        <dt>Hiring</dt><dd>Reuters reported in 2018 that Amazon dropped an experimental résumé-screening tool. Trained on past hires, who were mostly men, it learned to rank résumés lower if they included the word "women's," as in "women's chess club."</dd>
+      <dl class="terms">
+        <div><dt>Face analysis</dt><dd>In 2018 the <em>Gender Shades</em> study by Joy Buolamwini and Timnit Gebru tested three commercial systems that guess gender from a photo of a face. Error rates reached 34.7% for darker-skinned women and never passed 0.8% for lighter-skinned men. Two standard sets of test photos were about 80% and 86% lighter-skinned faces, so a gap like this was easy to miss.<sup class="cite"><a href="references.html#r11" aria-label="Source 11">11</a></sup></dd></div>
+        <div><dt>Hiring</dt><dd>Reuters reported in 2018 that Amazon had dropped an experimental tool for rating résumés. It had learned from past résumés, most of them from men, and it marked down résumés that included the word “women’s,” for example in the name of a women’s club.<sup class="cite"><a href="references.html#r12" aria-label="Source 12">12</a></sup></dd></div>
       </dl>
+
+      <figure>
+        <dl class="chart">
+          <div><dt>Darker-skinned women</dt><dd><span class="track"><span style="--size:86.75%"></span></span><b>34.7%</b></dd></div>
+          <div><dt>Lighter-skinned men</dt><dd><span class="track"><span style="--size:2%"></span></span><b>0.8%</b></dd></div>
+        </dl>
+        <figcaption>The highest error rate for each group among the three systems in the <em>Gender Shades</em> study. Both bars start at zero and use the same scale.</figcaption>
+      </figure>
+
       <h3>Where bias comes from</h3>
-      <ul>
-        <li><strong>The data:</strong> some groups are missing or underrepresented.</li>
-        <li><strong>The labels:</strong> human labelers bring their own assumptions.</li>
-        <li><strong>The goal:</strong> copying "what happened before" copies past unfairness too.</li>
-        <li><strong>The use:</strong> a tool built for one setting gets used on people it was never tested on.</li>
-      </ul>
+      <dl class="terms">
+        <div><dt>The data</dt><dd>Some groups are missing or underrepresented.</dd></div>
+        <div><dt>The labels</dt><dd>The people who label the examples bring their own assumptions.</dd></div>
+        <div><dt>The goal</dt><dd>Copying what happened before copies past unfairness too.</dd></div>
+        <div><dt>The use</dt><dd>A tool built for one setting is used on people it was never tested on.<sup class="cite"><a href="references.html#r18" aria-label="Source 18">18</a></sup></dd></div>
+      </dl>
+
       <h3>What you can do</h3>
-      <p>Notice who an AI answer leaves out. Try the same request with different names or backgrounds and compare the answers. Ask, "Whose point of view is missing here?" Don't use AI output to make decisions about people without a human checking it.</p>
-      <div class="key-idea"><p><strong>Key idea:</strong> AI isn't neutral just because it's math. It reflects its data and the choices of the people who built it.</p></div>
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+      <p>Notice who an AI answer leaves out. Try the same request with different names or backgrounds and compare the answers. Ask whose point of view is missing. When a decision affects people, make sure a person checks what the AI said.<sup class="cite"><a href="references.html#r10" aria-label="Source 10">10</a></sup></p>
+
+      <p class="key"><strong>Key idea</strong> Math can carry bias. An AI system reflects its data and the choices of the people who built it.</p>
+
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#e3">Next: Privacy, accuracy and impact</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Lesson 3 -->
-  <section class="page" id="e3" data-lesson="e3" aria-labelledby="e3-h">
-    <aside class="margin">
-      <span class="lesson-no">3</span>
-      <span class="xp-tag">+20 XP</span>
-      <span class="read">6 min read</span>
-    </aside>
-    <div class="page-body">
+    <!-- Lesson 3 -->
+    <section class="sheet" id="e3" data-lesson="e3" aria-labelledby="e3-h">
+      <div class="margin">
+        <span class="lesson-no"><span class="sr-only">Lesson </span>3</span>
+        <span class="xp-tag">+20 XP</span>
+        <span data-minutes></span>
+        <span class="stamp" hidden>Done</span>
+      </div>
+      <div class="prose">
       <h2 id="e3-h">Privacy, accuracy and impact</h2>
+
       <h3>Protect your information</h3>
-      <p>What you type into an AI tool is sent to the company that runs it. Depending on the tool and its settings, your chats may be stored, reviewed by people or used to train future models. Read the privacy settings, and never paste in:</p>
+      <p>What you type into an AI tool usually goes to the company that runs it. Depending on the tool and its settings, your chats may be stored, reviewed by people or used to train future models. Read the privacy settings, and never paste in:</p>
       <ul>
         <li>Passwords, your home address, phone number or student ID number</li>
         <li>Medical, financial or family information</li>
-        <li>Other people's personal messages, photos or details</li>
+        <li>Other people’s private messages, photos or details</li>
       </ul>
-      <h3>Don't spread mistakes</h3>
-      <p>In 2023, a federal judge in New York fined two lawyers in the case <em>Mata v. Avianca</em> after they filed a legal brief citing court cases that ChatGPT had made up. They hadn't checked. If professionals can get caught by hallucinations, students can too. Verify before you share or submit.</p>
+
+      <div class="compare">
+        <div class="bad">
+          <h4>Shares too much</h4>
+          <p>“I’m <span class="gone" style="--w:5.5em" role="img" aria-label="a full name"></span> at <span class="gone" style="--w:7em" role="img" aria-label="a school name"></span>, ID <span class="gone" style="--w:4em" role="img" aria-label="an ID number"></span>. Help me ask my teacher for more time on my essay.”</p>
+        </div>
+        <div class="good">
+          <h4>Works just as well</h4>
+          <p>“Help me write a short, polite email that asks a teacher for two more days on an essay.”</p>
+        </div>
+      </div>
+
+      <h3>Check before you share</h3>
+      <p>In 2023 a federal judge in New York fined two lawyers and their firm $5,000 in the case <em>Mata v. Avianca</em>. They had filed a legal brief citing court cases that ChatGPT had made up.<sup class="cite"><a href="references.html#r15" aria-label="Source 15">15</a></sup> If hallucinations can catch professionals, they can catch students too. Verify before you share or submit.</p>
+
       <h3>Deepfakes and fake media</h3>
-      <p>AI can create realistic fake images, voices and videos of real people. Making or sharing one of someone without consent can hurt them badly, and in many places it is illegal. Before reacting to shocking media, check where it came from.</p>
+      <p>AI can create realistic fake images, voices and videos of real people. Before you react to shocking media, check where it came from.</p>
+      <p>Making or sharing a fake of someone without their consent can hurt them badly. In the United States, posting a fake intimate image of a person can be a federal crime under the TAKE IT DOWN Act of 2025, and platforms covered by the law must remove it within 48 hours of a valid request.<sup class="cite"><a href="references.html#r16" aria-label="Source 16">16</a></sup> If it happens to you or a friend, report it to the platform and tell an adult you trust.</p>
+
       <h3>The bigger picture</h3>
-      <p>Training and running large AI models takes a lot of electricity and water to power and cool data centers. AI is also changing which jobs exist and what skills they need. Thinking about who benefits and who pays the cost is part of using AI responsibly.</p>
+      <p>AI runs in data centers, which used about 1.5% of the world’s electricity in 2024. The International Energy Agency expects their use to roughly double by 2030, with AI as the main driver.<sup class="cite"><a href="references.html#r17" aria-label="Source 17">17</a></sup> Many data centers also use water for cooling. AI is changing which jobs exist and what skills they need, too. Ask who benefits and who pays the cost.</p>
+
       <div class="compare">
         <div class="good">
-          <h4>Before you use AI, check</h4>
-          <p>The rules allow it. I'm not sharing private info. I'll verify the facts. I'll say how I used it.</p>
+          <h4>Before you use AI</h4>
+          <p>Check that the rules allow it, that you are sharing nothing private, that you will verify the facts, and that you will say how you used it.</p>
         </div>
         <div class="bad">
           <h4>Stop if</h4>
-          <p>It's replacing the skill I'm meant to learn, involves someone else's private data, or could deceive or hurt someone.</p>
+          <p>It replaces the skill you are meant to learn, involves someone else’s private data, or could deceive or hurt someone.</p>
         </div>
       </div>
-      <div class="key-idea"><p><strong>Key idea:</strong> responsible AI use means protecting people, including yourself, and taking responsibility for whatever you publish or hand in.</p></div>
-      <div class="complete-row">
-        <button class="btn complete-btn" type="button">Mark lesson complete (+20 XP)</button>
-        <span class="status" aria-live="polite"></span>
+
+      <p class="key"><strong>Key idea</strong> Responsible AI use means protecting people, including yourself, and standing behind whatever you publish or hand in.</p>
+
+      <div class="finish">
+        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <a class="btn-link" href="#quiz">Next: Quiz</a>
+        <span class="small status" role="status"></span>
       </div>
     </div>
-  </section>
+    </section>
 
-  <!-- Quiz -->
-  <section class="page" id="quiz" aria-labelledby="quiz-h">
-    <aside class="margin">
-      <span class="lesson-no">Quiz</span>
-      <span class="xp-tag">Up to 50 XP</span>
-      <span class="read">Pass with 4 of 5</span>
-    </aside>
-    <div class="page-body">
-      <h2 id="quiz-h">Check your understanding</h2>
-      <p>Each correct answer earns 10 XP. Your best score is saved, so you can retake it.</p>
+    <!-- Quiz. The questions are at the end of this file. -->
+    <section class="sheet" id="quiz" aria-labelledby="quiz-h">
+      <div class="margin">
+        <span class="lesson-no word" aria-hidden="true">Quiz</span>
+        <span class="xp-tag">Up to 50 XP</span>
+        <span>Pass with 4&nbsp;of&nbsp;5</span>
+      </div>
+      <div class="prose">
+      <h2 id="quiz-h">Check what you learned</h2>
+      <p>Five questions, 10 XP for each correct answer. Your best score is saved, so you can retake the quiz.</p>
       <form class="quiz" data-quiz="q-ethics" data-title="Using AI responsibly" novalidate>
         <div class="questions"></div>
-        <p class="quiz-result" tabindex="-1" aria-live="polite"></p>
-        <button class="btn submit-btn" type="submit">Check answers</button>
-        <button class="btn secondary retry-btn" type="button" hidden>Try again</button>
+        <p class="quiz-result" tabindex="-1"></p>
+        <div>
+          <button class="btn submit-btn" type="submit">Check answers</button>
+          <button class="btn secondary retry-btn" type="button" hidden>Try again</button>
+        </div>
       </form>
+      <noscript><p>The quiz needs JavaScript.</p></noscript>
     </div>
-  </section>
+    </section>
 
-  <div class="next-module">
-    <a class="btn secondary" href="tools.html">Back: Using AI tools well</a>
-    <a class="btn" href="dashboard.html">See your progress</a>
+    <nav class="next-module" aria-label="Modules">
+      <a class="btn-link" href="tools.html">Back to module 2: Using AI tools well</a>
+      <a class="btn secondary" href="dashboard.html">Open your dashboard</a>
+    </nav>
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <p>Synapse Lab is an AI learning portal for grades 9 to 12, built for the TSA Webmaster event, <span data-year>2026</span>.</p>
     <ul>
-      <li><a href="dashboard.html">My progress</a></li>
-      <li><a href="references.html">Sources and credits</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
     </ul>
   </div>
 </footer>
@@ -194,64 +276,65 @@
 <script>
 window.QUIZ = [
   {
-    q: "Your teacher's AI policy for an assignment is unclear. What's the best move?",
+    q: "Your teacher’s AI policy for an assignment is unclear. What should you do?",
     options: [
-      "Use AI and hope it's fine.",
+      "Use AI and hope it’s fine.",
       "Ask your teacher before you start.",
-      "Use AI but don't mention it.",
+      "Use AI and don’t mention it.",
       "Check whether an AI detector can catch you."
     ],
     answer: 1,
-    why: "When the rule is unclear, ask first. Policies vary by teacher and assignment."
+    why: "Policies vary by teacher and assignment. When the rule is unclear, ask first."
   },
   {
-    q: "Why did the face-analysis systems in the Gender Shades study perform worst for darker-skinned women?",
+    q: "What did the Gender Shades study find?",
     options: [
-      "The cameras were broken.",
-      "The training data didn't include enough faces like theirs.",
-      "AI can't recognize faces at all.",
-      "The researchers made an error."
+      "The systems worked equally well for everyone.",
+      "The systems could not recognize faces at all.",
+      "The systems failed most often on lighter-skinned men.",
+      "The systems made the most mistakes on darker-skinned women."
     ],
-    answer: 1,
-    why: "Underrepresentation in training data is one of the most common sources of bias."
+    answer: 3,
+    why: "Error rates reached 34.7% for darker-skinned women and never passed 0.8% for lighter-skinned men."
   },
   {
     q: "Which is safest to paste into an AI chatbot?",
     options: [
-      "Your friend's private messages",
-      "Your student ID number and address",
       "A paragraph you wrote, to get grammar feedback",
+      "Your friend’s private messages",
+      "Your student ID number and address",
       "Your password, so it can help you log in"
     ],
-    answer: 2,
-    why: "Your own writing, with nothing personal in it, is low risk. Never share passwords or other people's private information."
+    answer: 0,
+    why: "Your own writing with nothing personal in it is low risk. Never share passwords or other people’s private information."
   },
   {
     q: "What does the Mata v. Avianca case show?",
     options: [
-      "AI is never useful for professionals.",
-      "AI-generated citations must be verified before you rely on them.",
+      "Professionals should never use AI.",
       "Judges use AI to write rulings.",
+      "Check every citation an AI gives you before you rely on it.",
       "Chatbots are always right about the law."
     ],
-    answer: 1,
-    why: "The lawyers were fined for filing fake cases invented by a chatbot that they never checked."
+    answer: 2,
+    why: "Two lawyers and their firm were fined after they filed made-up court cases from ChatGPT without checking them."
   },
   {
-    q: "Why are AI-writing detectors a poor way to judge whether work is honest?",
+    q: "Why shouldn’t an AI detector decide whether work is honest?",
     options: [
-      "They are always 100% accurate.",
-      "They can wrongly flag human writing, especially by non-native English speakers.",
-      "Teachers aren't allowed to use them.",
-      "They only work in English class."
+      "Detectors are always right.",
+      "Detectors can wrongly flag human writing, especially by non-native English writers.",
+      "Teachers aren’t allowed to use them.",
+      "Detectors only work in English class."
     ],
     answer: 1,
-    why: "Detectors make false accusations. Keeping drafts and being open about your process is a better safeguard."
+    why: "Detectors can accuse honest writers. Drafts, notes and honesty about your process are better evidence."
   }
 ];
 </script>
-<script src="js/progress.js?v=6"></script>
-<script src="js/module.js?v=6"></script>
-<script src="js/activities.js?v=6"></script>
+<script src="js/progress.js?v=9"></script>
+<script src="js/scenarios.js?v=9"></script>
+<script src="js/module.js?v=9"></script>
+<script src="js/activities.js?v=9"></script>
 </body>
 </html>

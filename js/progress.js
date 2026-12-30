@@ -1,22 +1,22 @@
-/* Synapse Lab progress engine.
-   All progress lives in localStorage on the student's own device:
-   no accounts, no server, nothing personal collected. */
+/* Synapse Lab progress engine. Every page loads this file.
+   All progress lives in this browser's localStorage: no accounts, no server.
+   It also runs the menu, the header, the badges and every list of course steps. */
 
 const SL = (() => {
   const KEY = "synapseLab.v1";
-
   const XP = { lesson: 20, activity: 15, perCorrect: 10 };
-  const PASS_SCORE = 4; // out of 5 questions
+  const QUESTIONS = 5;  // in every quiz
+  const PASS_SCORE = 4; // correct answers needed to pass
 
   const MODULES = [
     {
       id: "fundamentals", title: "How AI works", href: "fundamentals.html",
       lessons: [
-        { id: "f1", title: "What AI is, and isn't" },
+        { id: "f1", title: "What AI is" },
         { id: "f2", title: "How machines learn" },
         { id: "f3", title: "Neural networks and chatbots" },
       ],
-      activity: { id: "act-bigram", title: "Train a tiny language model" },
+      activity: { id: "act-bigram", title: "Train a tiny language model", anchor: "bigram", lesson: "f3" },
       quiz: "q-fundamentals",
     },
     {
@@ -24,9 +24,9 @@ const SL = (() => {
       lessons: [
         { id: "t1", title: "The AI toolbox" },
         { id: "t2", title: "Writing prompts that work" },
-        { id: "t3", title: "Study with AI, not instead of it" },
+        { id: "t3", title: "Studying with AI" },
       ],
-      activity: { id: "act-prompt", title: "Build a five-part prompt" },
+      activity: { id: "act-prompt", title: "Build a prompt in five parts", anchor: "prompt-builder", lesson: "t2" },
       quiz: "q-tools",
     },
     {
@@ -36,223 +36,285 @@ const SL = (() => {
         { id: "e2", title: "Bias and fairness" },
         { id: "e3", title: "Privacy, accuracy and impact" },
       ],
-      activity: { id: "act-scenarios", title: "Make the call: six scenarios" },
+      activity: { id: "act-scenarios", title: "Make the call: six scenarios", anchor: "scenarios", lesson: "e1" },
       quiz: "q-ethics",
     },
   ];
 
-  // Level titles. Each level needs 100 XP.
-  const LEVELS = ["Curious", "Explorer", "Builder", "Practitioner", "AI-literate"];
-  const XP_PER_LEVEL = 100;
+  // The 15 steps in the order they appear on the pages. Each activity follows the lesson it belongs to.
+  const STEPS = MODULES.flatMap((m, i) => {
+    const step = (type, id, title, anchor) => ({ type, id, title, href: `${m.href}#${anchor}`, moduleId: m.id, module: i + 1 });
+    const activity = step("activity", m.activity.id, m.activity.title, m.activity.anchor);
+    return [
+      ...m.lessons.flatMap(l => {
+        const lesson = step("lesson", l.id, l.title, l.id);
+        return l.id === m.activity.lesson ? [lesson, activity] : [lesson];
+      }),
+      step("quiz", m.quiz, m.title, "quiz"),
+    ];
+  });
 
+  // Five levels of 75 XP make 375, exactly what the whole course is worth
+  const LEVELS = ["Curious", "Explorer", "Builder", "Practitioner", "AI-literate"];
+  const XP_PER_LEVEL = 75;
+
+  /* A badge is a colored shape with a small drawing inside.
+     Hexagon: finish an activity. Shield: complete a module. The rest are milestones. */
+  const bars = (...list) => list.map(([x, y, w, h]) => `<path d="M${x} ${y}h${w}v${h}h-${w}z"/>`).join("");
+  const SHAPES = {
+    circle: `<circle cx="32" cy="32" r="28"/>`,
+    hex: `<path d="M32 2.5 57.5 17.2v29.6L32 61.5 6.5 46.8V17.2z"/>`,
+    shield: `<path d="M32 2.5 57 11v19c0 17-11 26.5-25 31.5C18 56.5 7 47 7 30V11z"/>`,
+    star: `<path d="m32 2 8.2 7.7 11.1-1.7 2 11 9.9 5.3L58.3 34l4.9 10-9.9 5.2-2 11-11.1-1.6L32 66l-8.2-7.4-11.1 1.6-2-11L.8 44l4.9-10L.8 24.3 10.7 19l2-11 11.1 1.7z" transform="translate(1.3 1) scale(.96 .91)"/>`,
+  };
+  const BLUE = "#2A4BD7", GREEN = "#1F7448", RED = "#B92F27", INK = "#1A2747";
   const BADGES = [
-    { id: "first-step", name: "First step", desc: "Finish any lesson", color: "#2A4BD7", shape: "circle" },
-    { id: "model-trainer", name: "Model trainer", desc: "Train the tiny language model", color: "#2A4BD7", shape: "hex" },
-    { id: "pattern-spotter", name: "Pattern spotter", desc: "Complete How AI works", color: "#23804F", shape: "shield" },
-    { id: "prompt-engineer", name: "Prompt engineer", desc: "Build a prompt with all five parts", color: "#2A4BD7", shape: "hex" },
-    { id: "tool-smith", name: "Tool smith", desc: "Complete Using AI tools well", color: "#23804F", shape: "shield" },
-    { id: "judgment-call", name: "Judgment call", desc: "Decide all six ethics scenarios", color: "#2A4BD7", shape: "hex" },
-    { id: "ethics-guardian", name: "Ethics guardian", desc: "Complete Using AI responsibly", color: "#23804F", shape: "shield" },
-    { id: "perfect-score", name: "Perfect score", desc: "Get 5 out of 5 on any quiz", color: "#C8372F", shape: "star" },
-    { id: "ai-literate", name: "AI-literate", desc: "Complete all three modules", color: "#1A2747", shape: "star" },
+    { id: "first-step", name: "First step", desc: "Finish any lesson", shape: "circle", color: BLUE, art: `<path d="M8 40V28h11V18h11V8h10v32z"/>` },
+    { id: "model-trainer", name: "Model trainer", desc: "Train the tiny language model", shape: "hex", color: BLUE, art: bars([5, 6, 38, 8], [5, 20, 26, 8], [5, 34, 14, 8]) },
+    { id: "pattern-spotter", name: "Pattern spotter", desc: "Complete How AI works", shape: "shield", color: GREEN, art: bars([5, 5, 11, 11], [32, 5, 11, 11], [18.5, 18.5, 11, 11], [5, 32, 11, 11], [32, 32, 11, 11]) },
+    { id: "prompt-engineer", name: "Prompt engineer", desc: "Build a prompt with all five parts", shape: "hex", color: BLUE, art: `<path d="M4 6h40v28H24L13 44V34H4z"/>` },
+    { id: "tool-smith", name: "Tool smith", desc: "Complete Using AI tools well", shape: "shield", color: GREEN, art: `<path d="M4 15h12V7h16v8h12v11H4zM20 11v4h8v-4zM4 30h40v11H4z" fill-rule="evenodd"/>` },
+    { id: "judgment-call", name: "Judgment call", desc: "Decide all six scenarios", shape: "hex", color: BLUE, art: `<path d="M22 4h4v6h15l6 17a8.5 8.5 0 0 1-17 0l5-13h-9v24h9v5H13v-5h9V14h-9l5 13a8.5 8.5 0 0 1-17 0L7 10h15z"/>` },
+    { id: "ethics-guardian", name: "Ethics guardian", desc: "Complete Using AI responsibly", shape: "shield", color: GREEN, art: `<circle cx="24" cy="13" r="9"/><path d="M6 43c0-11 8-17 18-17s18 6 18 17z"/>` },
+    { id: "perfect-score", name: "Perfect score", desc: "Get 5 out of 5 on any quiz", shape: "star", color: RED, art: `<path d="m24 3 6.4 13.7 15 1.9-11 10.3 2.8 14.9L24 36.5 10.8 43.8l2.8-14.9-11-10.3 15-1.9z"/>` },
+    { id: "ai-literate", name: "AI-literate", desc: "Complete all three modules", shape: "star", color: INK, art: `<path d="M4 25l7-7 9 9L38 8l7 7-25 26z"/>` },
   ];
 
-  function blank() {
-    return { lessons: {}, activities: {}, quizzes: {}, badges: {}, log: [] };
-  }
+  /* ---------- Saving ---------- */
+
+  const blank = () => ({ lessons: {}, activities: {}, quizzes: {}, badges: {}, log: [] });
+
+  // Some browsers block storage. The dashboard says so when that happens.
+  const canSave = (() => {
+    try {
+      localStorage.setItem(`${KEY}.test`, "1");
+      localStorage.removeItem(`${KEY}.test`);
+      return true;
+    } catch { return false; }
+  })();
 
   function load() {
+    const fresh = blank();
     try {
-      const raw = localStorage.getItem(KEY);
-      if (!raw) return blank();
-      return Object.assign(blank(), JSON.parse(raw));
-    } catch (e) {
-      return blank(); // storage blocked or corrupted: start fresh, never crash the page
-    }
+      const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+      for (const part in fresh) if (saved[part] && typeof saved[part] === "object") fresh[part] = saved[part];
+    } catch { /* blocked or damaged storage: start fresh and keep the page working */ }
+    return fresh;
   }
 
   let state = load();
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: progress lasts for this visit only */ }
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* canSave already told the visitor */ }
   }
 
-  function totalXP(s = state) {
-    let xp = 0;
-    xp += Object.keys(s.lessons).length * XP.lesson;
-    xp += Object.keys(s.activities).length * XP.activity;
-    for (const id in s.quizzes) xp += s.quizzes[id] * XP.perCorrect;
-    return xp;
+  /* ---------- Reading progress ---------- */
+
+  function totalXP() {
+    const correct = Object.values(state.quizzes).reduce((sum, n) => sum + n, 0);
+    return Object.keys(state.lessons).length * XP.lesson
+      + Object.keys(state.activities).length * XP.activity
+      + correct * XP.perCorrect;
   }
 
-  function maxXP() {
-    let xp = 0;
-    MODULES.forEach(m => { xp += m.lessons.length * XP.lesson + XP.activity + 5 * XP.perCorrect; });
-    return xp;
-  }
+  const maxXP = () => LEVELS.length * XP_PER_LEVEL;
 
   function levelInfo(xp = totalXP()) {
-    const idx = Math.min(Math.floor(xp / XP_PER_LEVEL), LEVELS.length - 1);
-    const into = idx === LEVELS.length - 1 ? XP_PER_LEVEL : xp % XP_PER_LEVEL;
-    return { level: idx + 1, title: LEVELS[idx], into, needed: XP_PER_LEVEL, isMax: idx === LEVELS.length - 1 };
+    const i = Math.min(Math.floor(xp / XP_PER_LEVEL), LEVELS.length - 1);
+    return { level: i + 1, title: LEVELS[i], next: LEVELS[i + 1], into: xp - i * XP_PER_LEVEL, needed: XP_PER_LEVEL };
   }
 
-  function moduleStatus(m) {
-    const lessonsDone = m.lessons.filter(l => state.lessons[l.id]).length;
-    const quizScore = state.quizzes[m.quiz];
-    const quizPassed = quizScore !== undefined && quizScore >= PASS_SCORE;
-    const activityDone = !!state.activities[m.activity.id];
-    // Steps: each lesson, the activity, and passing the quiz
-    const steps = m.lessons.length + 2;
-    const doneSteps = lessonsDone + (activityDone ? 1 : 0) + (quizPassed ? 1 : 0);
-    return {
-      lessonsDone, lessonsTotal: m.lessons.length, quizScore, quizPassed, activityDone,
-      pct: Math.round((doneSteps / steps) * 100),
-      complete: lessonsDone === m.lessons.length && quizPassed,
-    };
+  // fill is how much of the step's bar to color in, from 0 to 1
+  function stepStatus({ type, id }) {
+    if (type === "quiz") {
+      const score = state.quizzes[id];
+      if (score === undefined) return { done: false, fill: 0, note: `${QUESTIONS * XP.perCorrect} XP` };
+      return { done: score >= PASS_SCORE, fill: score / QUESTIONS, note: `${score} of ${QUESTIONS}` };
+    }
+    const done = Boolean((type === "lesson" ? state.lessons : state.activities)[id]);
+    return { done, fill: done ? 1 : 0, note: done ? "Done" : `${XP[type]} XP` };
   }
+
+  const nextStep = () => STEPS.find(s => !stepStatus(s).done);
+  // How much of a module is finished, from 0 to 1
+  function moduleProgress(id) {
+    const steps = STEPS.filter(s => s.moduleId === id);
+    return steps.filter(s => stepStatus(s).done).length / steps.length;
+  }
+  const moduleDone = id => moduleProgress(id) === 1;
 
   function earnedBadgeIds() {
-    const st = id => moduleStatus(MODULES.find(m => m.id === id));
     const has = {
       "first-step": Object.keys(state.lessons).length > 0,
-      "model-trainer": !!state.activities["act-bigram"],
-      "prompt-engineer": !!state.activities["act-prompt"],
-      "judgment-call": !!state.activities["act-scenarios"],
-      "pattern-spotter": st("fundamentals").complete,
-      "tool-smith": st("tools").complete,
-      "ethics-guardian": st("ethics").complete,
-      "perfect-score": Object.values(state.quizzes).some(v => v === 5),
-      "ai-literate": MODULES.every(m => moduleStatus(m).complete),
+      "model-trainer": state.activities["act-bigram"],
+      "prompt-engineer": state.activities["act-prompt"],
+      "judgment-call": state.activities["act-scenarios"],
+      "pattern-spotter": moduleDone("fundamentals"),
+      "tool-smith": moduleDone("tools"),
+      "ethics-guardian": moduleDone("ethics"),
+      "perfect-score": Object.values(state.quizzes).includes(QUESTIONS),
+      "ai-literate": !nextStep(),
     };
-    return BADGES.filter(b => has[b.id]).map(b => b.id);
+    return BADGES.map(b => b.id).filter(id => has[id]);
   }
 
-  // After any change: award new badges, detect level-ups, toast, re-render header.
-  function commit(label, gained) {
-    const beforeLevel = levelInfo(totalXP(state._prev || state)).level;
-    delete state._prev;
-    if (gained > 0) state.log.unshift({ t: Date.now(), label, xp: gained });
-    state.log = state.log.slice(0, 30);
+  /* ---------- Changing progress ---------- */
 
-    const newBadges = earnedBadgeIds().filter(id => !state.badges[id]);
-    newBadges.forEach(id => { state.badges[id] = Date.now(); });
+  // Every gain goes through here: apply it, award badges, save, then repaint the page
+  function gain(label, apply) {
+    const before = totalXP();
+    apply();
+    const earned = totalXP() - before;
+    if (earned > 0) {
+      state.log = [{ t: Date.now(), label, xp: earned }, ...state.log].slice(0, 30);
+      toast(`+${earned} XP`, label);
+    }
+    for (const id of earnedBadgeIds().filter(id => !state.badges[id])) {
+      state.badges[id] = Date.now();
+      toast("New badge", BADGES.find(b => b.id === id).name);
+    }
+    const now = levelInfo();
+    if (now.level > levelInfo(before).level) toast(`Level ${now.level}`, now.title);
     save();
-
-    if (gained > 0) toast(`+${gained} XP`, label);
-    newBadges.forEach(id => {
-      const b = BADGES.find(x => x.id === id);
-      toast("Badge", `${b.name} unlocked`);
-    });
-    const after = levelInfo();
-    if (after.level > beforeLevel) toast(`Level ${after.level}`, `You're now ${after.title}`);
-
-    renderHeader();
-    document.dispatchEvent(new CustomEvent("sl:update"));
+    repaint();
   }
-
-  function snapshot() { state._prev = JSON.parse(JSON.stringify(state)); }
 
   function completeLesson(id, title) {
-    if (state.lessons[id]) return false;
-    snapshot();
-    state.lessons[id] = Date.now();
-    commit(`Finished "${title}"`, XP.lesson);
-    return true;
+    if (!state.lessons[id]) gain(title, () => { state.lessons[id] = Date.now(); });
   }
 
-  function completeActivity(id, title) {
-    if (state.activities[id]) return false;
-    snapshot();
-    state.activities[id] = Date.now();
-    commit(`Activity: ${title}`, XP.activity);
-    return true;
+  function completeActivity(id) {
+    if (!state.activities[id]) gain(STEPS.find(s => s.id === id).title, () => { state.activities[id] = Date.now(); });
   }
 
-  // Quizzes keep the best score; only improvement earns XP.
+  // The best score counts, so a retake earns XP only for the improvement
   function recordQuiz(id, score, title) {
-    const prev = state.quizzes[id] || 0;
-    if (score <= prev && state.quizzes[id] !== undefined) { commit("", 0); return 0; }
-    snapshot();
-    state.quizzes[id] = score;
-    const gained = (score - prev) * XP.perCorrect;
-    commit(`Quiz: ${title} (${score}/5)`, gained);
-    return gained;
+    if (score <= state.quizzes[id]) return;
+    gain(`${title} quiz, ${score} of ${QUESTIONS}`, () => { state.quizzes[id] = score; });
   }
 
   function reset() {
     state = blank();
     save();
-    renderHeader();
+    repaint();
+  }
+
+  /* ---------- Painting ---------- */
+
+  function repaint() {
+    const lv = levelInfo();
+    const chip = document.querySelector(".xp-chip");
+    chip.querySelector(".lvl").textContent = lv.level;
+    chip.querySelector(".xp-num").textContent = `${totalXP()} XP`;
+    chip.querySelector(".bar > span").style.setProperty("--fill", lv.into / lv.needed);
+    chip.setAttribute("aria-label", `Level ${lv.level}, ${totalXP()} XP. Open your dashboard.`);
+
+    // Links to a step get a tick and a note, wherever they are
+    document.querySelectorAll("[data-step]").forEach(link => {
+      const { done, note } = stepStatus(STEPS.find(s => s.id === link.dataset.step));
+      link.classList.toggle("done", done);
+      link.querySelector(".row-note").textContent = note;
+    });
+
+    document.querySelectorAll("[data-module]").forEach(el => {
+      const part = moduleProgress(el.dataset.module);
+      el.querySelector(".bar > span").style.setProperty("--fill", part);
+      el.querySelector(".pct").textContent = part === 1 ? "Complete" : part ? `${Math.round(part * 100)}% done` : "Not started";
+    });
+
+    document.querySelectorAll(".levels").forEach(paintLevels);
+
     document.dispatchEvent(new CustomEvent("sl:update"));
   }
 
-  /* ---------- UI helpers ---------- */
+  // The five levels as a line, with the ones you have reached filled in
+  function paintLevels(list) {
+    const { level } = levelInfo();
+    list.replaceChildren(...LEVELS.map((title, i) => {
+      const li = document.createElement("li");
+      li.classList.toggle("reached", i < level);
+      if (i + 1 === level) li.setAttribute("aria-current", "step");
+      li.innerHTML = `<span class="dot">${i + 1}</span><strong>${title}</strong><span class="small">${i * XP_PER_LEVEL} XP</span>`;
+      return li;
+    }));
+  }
+
+  // Where messages appear. It is on the page from the start, because screen readers
+  // often skip the first message in an area they haven't seen before.
+  const messages = document.createElement("div");
+  messages.className = "toasts";
+  messages.setAttribute("role", "status");
+  messages.setAttribute("aria-atomic", "false"); // read out each new message on its own
+
   function toast(big, small) {
-    let stack = document.querySelector(".toast-stack");
-    if (!stack) {
-      stack = document.createElement("div");
-      stack.className = "toast-stack";
-      stack.setAttribute("role", "status");
-      stack.setAttribute("aria-live", "polite");
-      document.body.appendChild(stack);
-    }
-    const el = document.createElement("div");
+    const el = document.createElement("p");
     el.className = "toast";
-    el.innerHTML = `<span class="plus"></span><span></span>`;
-    el.children[0].textContent = big;
-    el.children[1].textContent = small;
-    stack.appendChild(el);
-    while (stack.children.length > 3) stack.firstElementChild.remove(); // keep the corner calm
-    setTimeout(() => el.remove(), 3800);
+    const strong = document.createElement("strong");
+    strong.textContent = big;
+    el.append(strong, " ", small);
+    messages.append(el);
+    while (messages.children.length > 3) messages.firstElementChild.remove();
+    setTimeout(() => el.remove(), 4000);
   }
 
-  function renderHeader() {
-    const chip = document.querySelector(".xp-chip");
-    if (!chip) return;
-    const xp = totalXP();
-    const lv = levelInfo(xp);
-    chip.querySelector(".lvl").textContent = lv.level;
-    chip.querySelector(".xp-num").textContent = `${xp} XP`;
-    chip.querySelector(".mini-bar span").style.width = `${(lv.into / lv.needed) * 100}%`;
-    chip.setAttribute("aria-label", `Level ${lv.level}, ${lv.title}, ${xp} XP. Open your progress dashboard.`);
+  // Asks before something is wiped. The answer is true only if the visitor chooses `yes`.
+  // The question is part of the page because browsers block their own pop-ups when a site
+  // is shown inside another page, and then the button would seem to do nothing.
+  function ask({ question, detail, yes, no }) {
+    const box = document.createElement("dialog");
+    box.setAttribute("role", "alertdialog");
+    box.setAttribute("aria-labelledby", "ask-title");
+    box.setAttribute("aria-describedby", "ask-detail");
+    box.innerHTML = `
+      <h2 id="ask-title">${question}</h2>
+      <p id="ask-detail">${detail}</p>
+      <div class="actions">
+        <button class="btn" type="button" value="yes">${yes}</button>
+        <button class="btn secondary" type="button" value="no" autofocus>${no}</button>
+      </div>`;
+    box.addEventListener("click", e => { if (e.target.value) box.close(e.target.value); });
+    document.body.append(box);
+    box.showModal();
+    return new Promise(answer => box.addEventListener("close", () => { // also when Esc closes it
+      box.remove();
+      answer(box.returnValue === "yes");
+    }));
   }
 
-  function badgeSVG(b, size = 58) {
-    const c = b.color;
-    const shapes = {
-      circle: `<circle cx="32" cy="32" r="26" fill="${c}"/>`,
-      hex: `<polygon points="32,5 56,18.5 56,45.5 32,59 8,45.5 8,18.5" fill="${c}"/>`,
-      shield: `<path d="M32 4 L56 12 V30 C56 46 45 55 32 60 C19 55 8 46 8 30 V12 Z" fill="${c}"/>`,
-      star: `<polygon points="32,4 39.5,23 60,24 44,37 49.5,57 32,46 14.5,57 20,37 4,24 24.5,23" fill="${c}"/>`,
-    };
-    return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">
-      ${shapes[b.shape]}
-      <circle cx="32" cy="32" r="11" fill="#F5E04F" stroke="#1A2747" stroke-width="2.5"/>
-      <path d="M27 32.5 l3.5 3.5 l7 -8" fill="none" stroke="#1A2747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>`;
-  }
+  // Writing the same words again would make a screen reader repeat them
+  const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
 
-  function initNav() {
+  const badgeSVG = b => `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <g fill="${b.color}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">${SHAPES[b.shape]}</g>
+    <g fill="#F5E04F" transform="translate(19.5 19) scale(.52)">${b.art}</g></svg>`;
+
+  // Another tab changed the progress, or the Back button restored an old copy of the page
+  const sync = () => { state = load(); repaint(); };
+  addEventListener("storage", e => { if (e.key === KEY || e.key === null) sync(); });
+  addEventListener("pageshow", e => { if (e.persisted) sync(); });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.append(messages);
     const btn = document.querySelector(".menu-btn");
     const links = document.querySelector(".nav-links");
-    if (btn && links) {
-      btn.addEventListener("click", () => {
-        const open = links.classList.toggle("open");
-        btn.setAttribute("aria-expanded", open);
-      });
-    }
-    const yr = document.querySelector("[data-year]");
-    if (yr) yr.textContent = new Date().getFullYear();
-    renderHeader();
-  }
-
-  document.addEventListener("DOMContentLoaded", initNav);
+    const setMenu = open => {
+      links.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open);
+    };
+    btn.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !links.classList.contains("open")) return;
+      setMenu(false);
+      btn.focus();
+    });
+    document.querySelector("[data-year]").textContent = new Date().getFullYear();
+    repaint();
+  });
 
   return {
-    MODULES, BADGES, XP, PASS_SCORE,
+    MODULES, STEPS, BADGES, XP, QUESTIONS, PASS_SCORE, canSave,
     get state() { return state; },
-    totalXP, maxXP, levelInfo, moduleStatus, earnedBadgeIds,
-    completeLesson, completeActivity, recordQuiz, reset, toast, badgeSVG,
+    totalXP, maxXP, levelInfo, stepStatus, nextStep, moduleProgress,
+    completeLesson, completeActivity, recordQuiz, reset, toast, ask, write, badgeSVG,
   };
 })();

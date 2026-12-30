@@ -3,122 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synapse Lab · Learn how AI works and how to use it well</title>
-<meta name="description" content="Synapse Lab is a free, interactive AI learning portal for high school students. Learn how AI works, how to use AI tools well, and how to use them ethically, and earn XP and badges as you go.">
+<title>Synapse Lab: learn how AI works and how to use it well</title>
+<meta name="description" content="Synapse Lab is a free, interactive AI learning portal for high school students. Learn how AI works, how to use AI tools well and how to use them responsibly, and earn XP and badges as you go.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 L16 16 L25 9 M16 16 L16 25" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9 16 16 25 9M16 16v9" stroke="#1A2747" stroke-width="2.5" fill="none"/><circle cx="7" cy="9" r="4" fill="#2A4BD7"/><circle cx="25" cy="9" r="4" fill="#2A4BD7"/><circle cx="16" cy="25" r="4" fill="#2A4BD7"/><circle cx="16" cy="16" r="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/></svg>Synapse Lab</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html" aria-current="page">Home</a></li>
       <li><a href="fundamentals.html">How AI works</a></li>
       <li><a href="tools.html">AI tools</a></li>
       <li><a href="ethics.html">Responsible AI</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="references.html">Sources</a></li>
+      <li><a href="references.html">References</a></li>
     </ul>
-    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="xp-num">0 XP</span><span class="mini-bar"><span></span></span></a>
+    <a class="xp-chip" href="dashboard.html"><span class="lvl">1</span><span class="bar"><span></span></span><span class="xp-num">0 XP</span></a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Every chatbot answer is a string of guesses.</h1>
-        <p class="lede">Synapse Lab shows you how those guesses are made, how to get better ones, and when not to trust them. Three short modules, hands-on activities, and XP for every step.</p>
-        <div class="hero-actions">
-          <a class="btn" href="fundamentals.html" id="start-btn">Start module 1</a>
-          <a class="btn secondary" href="dashboard.html">View my progress</a>
-        </div>
-      </div>
-      <div class="predictor" id="predictor" aria-label="Demonstration: an AI choosing the next word">
-        <p class="sentence" aria-live="polite"></p>
-        <ul class="prob-list"></ul>
-        <div class="foot">
-          <p>Illustrative probabilities. In module 1 you train a real, tiny model.</p>
-          <button class="link-btn" type="button" id="hero-toggle" aria-pressed="false">Pause</button>
-        </div>
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <div>
+      <h1 id="hero-h">Every chatbot answer is a string of guesses.</h1>
+      <p class="lede">Synapse Lab is a free AI learning portal for grades 9 to 12. See how those guesses are made, how to get better ones, and when not to trust them.</p>
+      <div class="actions">
+        <a class="btn" href="fundamentals.html" data-continue>Start module 1</a>
+        <a class="btn secondary" href="dashboard.html" id="dashboard-link">View my progress</a>
       </div>
     </div>
+
+    <!-- A real next-word model. js/home.js trains it on the lesson pages when this page opens. -->
+    <div class="panel raised demo" id="demo" role="group" aria-labelledby="demo-h">
+      <h2 id="demo-h">Try it: choose the next word</h2>
+      <p class="sentence" aria-live="polite" aria-atomic="true">AI is a set of tools that <span class="tail">find <span class="blank"></span></span></p>
+      <div class="demo-guesses needs-js">
+        <p class="small" id="demo-context">After “find”, the model expects</p>
+        <ol class="guesses is-loading" aria-labelledby="demo-context">
+          <li><button class="row" type="button" disabled><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></button></li>
+          <li><button class="row" type="button" disabled><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></button></li>
+          <li><button class="row" type="button" disabled><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></button></li>
+          <li><button class="row" type="button" disabled><span class="row-name"></span><span class="row-note"></span><span class="bar"><span></span></span></button></li>
+        </ol>
+        <p class="small demo-rest" id="demo-rest"></p>
+        <div class="actions">
+          <button class="btn secondary" type="button" id="demo-pick" disabled>Let the model choose</button>
+          <button class="btn-link" type="button" id="demo-reset" disabled>Start over</button>
+        </div>
+      </div>
+      <div class="small demo-note">
+        <p class="needs-js">Heavier words were more likely. <span id="demo-source">This model is reading the lessons in modules 1 and 2, here in your browser. It looks back only one word, so its sentences drift.</span></p>
+        <noscript><p>This demo needs JavaScript. The lessons work without it.</p></noscript>
+        <button class="btn-link" type="button" id="demo-retry" hidden>Load the lessons again</button>
+      </div>
+    </div>
+    <!-- Used only if the lesson pages can't be loaded -->
+    <script type="text/plain" id="demo-sample">AI is a set of tools that find patterns in data. AI can make mistakes. A chatbot predicts the next word. A chatbot can make mistakes. The model learns from data. The model predicts the next word. The next word is a guess. A guess can be wrong. Find the source before you share the answer. People can find the mistakes.</script>
   </section>
 
-  <section class="section" aria-labelledby="path-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="path-h">Your learning path</h2>
-        <p>Work through the modules in order, or jump to the one you need. Each has three lessons, one activity and a five-question quiz.</p>
-      </div>
+  <section class="wrap section" aria-labelledby="path-h">
+    <div class="section-head">
+      <h2 id="path-h">Three modules, one path</h2>
+      <p>Learn the fundamentals, practice with the tools, then decide what fair use looks like. Each module has three short lessons, a hands-on activity and a five-question quiz.</p>
+    </div>
       <ol class="path">
-        <li>
-          <a href="fundamentals.html" data-path="fundamentals">
-            <span class="step-no">1</span>
-            <h3>How AI works</h3>
-            <p>What AI is, how machines learn from data, and how chatbots predict words. Train your own tiny language model.</p>
-            <span class="meta"><span class="pct">Not started</span><span>About 20 min</span></span>
-            <span class="progress-line" aria-hidden="true"><span></span></span>
-          </a>
-        </li>
-        <li>
-          <a href="tools.html" data-path="tools">
-            <span class="step-no">2</span>
-            <h3>Using AI tools well</h3>
-            <p>Choose the right tool, write prompts that get useful answers, and study with AI without letting it think for you.</p>
-            <span class="meta"><span class="pct">Not started</span><span>About 20 min</span></span>
-            <span class="progress-line" aria-hidden="true"><span></span></span>
-          </a>
-        </li>
-        <li>
-          <a href="ethics.html" data-path="ethics">
-            <span class="step-no">3</span>
-            <h3>Using AI responsibly</h3>
-            <p>Stay honest in schoolwork, spot bias, and protect your privacy. Decide six real-world scenarios.</p>
-            <span class="meta"><span class="pct">Not started</span><span>About 20 min</span></span>
-            <span class="progress-line" aria-hidden="true"><span></span></span>
-          </a>
-        </li>
+        <li><a href="fundamentals.html" data-module="fundamentals">
+          <svg viewBox="0 0 320 180" aria-hidden="true"><path fill="none" stroke="#9AA6C2" stroke-width="1.5" d="M84 40 160 30M84 40 160 66M84 40 160 114M84 40 160 150M84 90 160 30M84 90 160 66M84 90 160 114M84 90 160 150M84 140 160 30M84 140 160 66M84 140 160 114M84 140 160 150M160 30 238 40M160 30 238 90M160 30 238 140M160 66 238 40M160 66 238 90M160 66 238 140M160 114 238 40M160 114 238 90M160 114 238 140M160 150 238 40M160 150 238 90M160 150 238 140"/><path fill="none" stroke="#2A4BD7" stroke-width="3" d="M84 90 160 66 238 40"/><rect x="2" y="24" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="46" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">A</text><rect x="2" y="74" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="96" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">model</text><rect x="2" y="124" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="146" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">predicts</text><circle cx="160" cy="30" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="66" r="13" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="114" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="150" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><rect x="238" y="24" width="80" height="32" rx="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="46" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">words</text><rect x="238" y="74" width="80" height="32" rx="5" fill="#FBF2A6" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="96" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">text</text><rect x="238" y="124" width="80" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="146" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">art</text></svg>
+          <h3><span class="step-no">1</span><span class="name">How AI works</span></h3>
+          <p>What AI is, how machines learn from data, and how chatbots predict words. Train your own tiny language model.</p>
+          <span class="meta"><span class="pct">Not started</span><span>125 XP</span></span>
+          <span class="bar"><span></span></span>
+        </a></li>
+        <li><a href="tools.html" data-module="tools">
+          <svg viewBox="0 0 320 180" aria-hidden="true"><rect x="2" y="8" width="176" height="164" rx="8" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><rect x="16" y="24" width="58" height="18" rx="4" fill="#D5DFFF" stroke="#1A2747" stroke-width="1.5"/><path d="M84 33h64" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="52" width="44" height="18" rx="4" fill="#CFEEDB" stroke="#1A2747" stroke-width="1.5"/><path d="M70 61h82" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="80" width="66" height="18" rx="4" fill="#FBEE8A" stroke="#1A2747" stroke-width="1.5"/><path d="M92 89h58" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="108" width="50" height="18" rx="4" fill="#FFD9CC" stroke="#1A2747" stroke-width="1.5"/><path d="M76 117h72" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><rect x="16" y="136" width="60" height="18" rx="4" fill="#DDE2EC" stroke="#1A2747" stroke-width="1.5"/><path d="M86 145h46" stroke="#6B779A" stroke-width="4" stroke-linecap="round"/><path d="M190 90h20m-8-8 8 8-8 8" fill="none" stroke="#1A2747" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M230 42h80a8 8 0 0 1 8 8v66a8 8 0 0 1-8 8h-50l-20 20v-20h-10a8 8 0 0 1-8-8V50a8 8 0 0 1 8-8z" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><path d="m236 64 5 5 9-10M236 84l5 5 9-10M236 104l5 5 9-10" fill="none" stroke="#F5E04F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 65h42M260 85h34M260 105h38" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>
+          <h3><span class="step-no">2</span><span class="name">Using AI tools well</span></h3>
+          <p>Match the tool to the job, write prompts that get useful answers, and study with AI while you do the thinking.</p>
+          <span class="meta"><span class="pct">Not started</span><span>125 XP</span></span>
+          <span class="bar"><span></span></span>
+        </a></li>
+        <li><a href="ethics.html" data-module="ethics">
+          <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M160 26v132M116 162h88" stroke="#1A2747" stroke-width="7" stroke-linecap="round"/><path d="M58 42h204" stroke="#1A2747" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="42" r="11" fill="#F5E04F" stroke="#1A2747" stroke-width="2.5"/><path d="M58 42 20 118M58 42l38 76M262 42l-38 76M262 42l38 76" stroke="#1A2747" stroke-width="2"/><rect x="38" y="80" width="40" height="38" rx="6" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><text x="58" y="106" text-anchor="middle" font-size="19" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#FFFFFF">AI</text><circle cx="262" cy="82" r="11" fill="#CFEEDB" stroke="#1A2747" stroke-width="2"/><path d="M240 118c0-14 8-22 22-22s22 8 22 22z" fill="#1F7448" stroke="#1A2747" stroke-width="2"/><path d="M14 118h88c-4 20-20 28-44 28s-40-8-44-28zM218 118h88c-4 20-20 28-44 28s-40-8-44-28z" fill="#FFFFFF" stroke="#1A2747" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <h3><span class="step-no">3</span><span class="name">Using AI responsibly</span></h3>
+          <p>Stay honest in schoolwork, spot bias and protect your privacy. Make the call on six real-life scenarios.</p>
+          <span class="meta"><span class="pct">Not started</span><span>125 XP</span></span>
+          <span class="bar"><span></span></span>
+        </a></li>
       </ol>
-    </div>
   </section>
 
-  <section class="section" aria-labelledby="how-h" style="padding-top:0.5rem">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="how-h">How progress works</h2>
+  <section class="wrap section" aria-labelledby="rewards-h">
+    <div class="section-head">
+      <h2 id="rewards-h">Earn XP as you learn</h2>
+      <p>Lessons earn 20 XP, activities 15, and each correct quiz answer 10. Finish all 15 steps to print a certificate. Your progress is saved in this browser, so there is no account to make.</p>
+    </div>
+    <div class="panel rewards needs-js">
+      <div>
+        <h3>Five levels</h3>
+        <ol class="levels"><li class="reached" aria-current="step"><span class="dot">1</span><strong>Curious</strong><span class="small">0 XP</span></li><li><span class="dot">2</span><strong>Explorer</strong><span class="small">75 XP</span></li><li><span class="dot">3</span><strong>Builder</strong><span class="small">150 XP</span></li><li><span class="dot">4</span><strong>Practitioner</strong><span class="small">225 XP</span></li><li><span class="dot">5</span><strong>AI-literate</strong><span class="small">300 XP</span></li></ol>
       </div>
-      <div class="how">
-        <div>
-          <h3><svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="12" width="30" height="12" rx="6" fill="#FFFFFF" stroke="#1A2747" stroke-width="2.5"/><rect x="3" y="12" width="19" height="12" rx="6" fill="#F5E04F" stroke="#1A2747" stroke-width="2.5"/></svg>Earn XP</h3>
-          <p>20 XP per lesson, 15 per activity and 10 per correct quiz answer. Every 100 XP takes you up a level, from Curious to AI-literate.</p>
-        </div>
-        <div>
-          <h3><svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 L31 8 V18 C31 27 25 31 18 34 C11 31 5 27 5 18 V8 Z" fill="#23804F" stroke="#1A2747" stroke-width="2"/><path d="M12 18 l4 4 l8 -9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlock badges</h3>
-          <p>Nine badges for finishing modules, completing activities and getting a perfect quiz score. Pass a quiz with 4 of 5 to complete its module.</p>
-        </div>
-        <div>
-          <h3><svg class="ico" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#D9E3F0" stroke-width="5"/><path d="M18 4 A14 14 0 0 1 31 22" fill="none" stroke="#2A4BD7" stroke-width="5" stroke-linecap="round"/></svg>Track it privately</h3>
-          <p>Your progress is saved only in this browser. There's no account to make and nothing about you is collected.</p>
-        </div>
+      <div>
+        <h3>Nine badges</h3>
+        <ul class="badge-strip" id="badge-strip"></ul>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0.5rem">
-    <div class="wrap">
-      <div class="callout">
-        <div>
-          <h2 id="cta-h">Pick up where you left off</h2>
-          <p id="cta-p">You haven't started yet. Module 1 takes about 20 minutes.</p>
+  <section class="wrap section" aria-labelledby="call-h">
+    <div class="call" id="sample-scenario" data-scenario="3">
+      <div>
+        <h2 id="call-h">Would you do this?</h2>
+        <p class="call-text" id="call-text">You use an AI image generator to make a poster image for a class project and don’t mention it.</p>
+        <div class="choices needs-js" role="group" aria-labelledby="call-text">
+          <button class="choice" type="button" data-choice="ok" aria-pressed="false">Fine to do</button>
+          <button class="choice" type="button" data-choice="ask" aria-pressed="false">Check the rules first</button>
+          <button class="choice" type="button" data-choice="no" aria-pressed="false">Crosses the line</button>
         </div>
-        <a class="btn" href="fundamentals.html" id="cta-btn">Start module 1</a>
+      </div>
+      <div class="reply">
+        <p class="feedback needs-js" aria-live="polite">Choose an answer to see ours and the reason behind it. Module 3 has five more like this one.</p>
+        <a class="btn-link" href="ethics.html#scenarios">Decide all six scenarios</a>
       </div>
     </div>
   </section>
@@ -126,44 +138,19 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p>Synapse Lab, an AI learning portal for grades 9–12. Built for the TSA Webmaster event, <span data-year></span>.</p>
+    <p>Synapse Lab is an AI learning portal for grades 9 to 12, built for the TSA Webmaster event, <span data-year>2026</span>.</p>
     <ul>
-      <li><a href="dashboard.html">My progress</a></li>
-      <li><a href="references.html">Sources and credits</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="references.html">References</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Service</a></li>
     </ul>
   </div>
 </footer>
 
-<script src="js/progress.js?v=6"></script>
-<script src="js/hero.js?v=6"></script>
-<script>
-/* Show each module's progress on the learning path, and point the call to action at the next unfinished step */
-document.addEventListener("DOMContentLoaded", () => {
-  function paint() {
-    let next = null;
-    SL.MODULES.forEach(m => {
-      const st = SL.moduleStatus(m);
-      const card = document.querySelector(`[data-path="${m.id}"]`);
-      card.querySelector(".progress-line span").style.width = st.pct + "%";
-      card.querySelector(".pct").textContent = st.complete ? "Complete" : st.pct === 0 ? "Not started" : `${st.pct}% done`;
-      if (!next && !st.complete) next = m;
-    });
-    const xp = SL.totalXP();
-    const h = document.getElementById("cta-h"), p = document.getElementById("cta-p"), b = document.getElementById("cta-btn");
-    if (!next) {
-      h.textContent = "You've finished every module";
-      p.textContent = `${xp} XP earned. See your badges on the dashboard.`;
-      b.textContent = "Open dashboard"; b.href = "dashboard.html";
-    } else if (xp > 0) {
-      p.textContent = `${xp} XP so far. Next up: ${next.title}.`;
-      b.textContent = `Continue ${next.title}`; b.href = next.href;
-      const s = document.getElementById("start-btn");
-      s.textContent = "Continue learning"; s.href = next.href;
-    }
-  }
-  paint();
-  document.addEventListener("sl:update", paint);
-});
-</script>
+<script src="js/progress.js?v=9"></script>
+<script src="js/model.js?v=9"></script>
+<script src="js/scenarios.js?v=9"></script>
+<script src="js/home.js?v=9"></script>
 </body>
 </html>
