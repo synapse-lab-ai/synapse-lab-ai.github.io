@@ -49,7 +49,7 @@ const Scenarios = (() => {
         ? "Good call."
         : `Our answer is “${CHOICES[item.answer]}.”`;
       feedback.replaceChildren(verdict, " ", item.why);
-      onAnswer();
+      onAnswer(same);
     }));
   }
 

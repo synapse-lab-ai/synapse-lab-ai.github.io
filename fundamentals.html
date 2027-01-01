@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -39,6 +39,7 @@
       <h1>How AI works</h1>
       <p class="lede">What people mean by AI, how a computer learns from examples, and why a chatbot writes by guessing the next word.</p>
       <div class="module-stats" data-module="fundamentals"><span class="bar"><span></span></span><span class="pct">Not started</span></div>
+      <p class="small word-hint">Tap a <span class="word-sample">dotted word</span> to see what it means.</p>
       <noscript><p class="small">Activities, quizzes and progress need JavaScript.</p></noscript>
     </div>
     <svg class="illo" viewBox="0 0 320 180" aria-hidden="true"><path fill="none" stroke="#9AA6C2" stroke-width="1.5" d="M84 40 160 30M84 40 160 66M84 40 160 114M84 40 160 150M84 90 160 30M84 90 160 66M84 90 160 114M84 90 160 150M84 140 160 30M84 140 160 66M84 140 160 114M84 140 160 150M160 30 238 40M160 30 238 90M160 30 238 140M160 66 238 40M160 66 238 90M160 66 238 140M160 114 238 40M160 114 238 90M160 114 238 140M160 150 238 40M160 150 238 90M160 150 238 140"/><path fill="none" stroke="#2A4BD7" stroke-width="3" d="M84 90 160 66 238 40"/><rect x="2" y="24" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="46" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">A</text><rect x="2" y="74" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="96" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">model</text><rect x="2" y="124" width="82" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="43.0" y="146" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">predicts</text><circle cx="160" cy="30" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="66" r="13" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="114" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><circle cx="160" cy="150" r="13" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><rect x="238" y="24" width="80" height="32" rx="5" fill="#F5E04F" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="46" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">words</text><rect x="238" y="74" width="80" height="32" rx="5" fill="#FBF2A6" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="96" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">text</text><rect x="238" y="124" width="80" height="32" rx="5" fill="#FFFFFF" stroke="#1A2747" stroke-width="2"/><text x="278.0" y="146" text-anchor="middle" font-size="17" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747">art</text></svg>
@@ -74,9 +75,9 @@
           <div class="nest">
             <p><strong>Machine learning</strong> AI that learns patterns from examples, called data.</p>
             <div class="nest">
-              <p><strong>Deep learning</strong> Machine learning that uses neural networks with many layers.</p>
+              <p><strong>Deep learning</strong> Machine learning that uses <a class="word" href="glossary.html#w-neural-network" data-word="Neural network" data-meaning="Simple units arranged in layers, loosely inspired by the brain. Each unit passes numbers on to the next layer.">neural networks</a> with many layers.</p>
               <div class="nest">
-                <p><strong>Generative AI</strong> Deep learning models that create new text, images, audio or code. Chatbots belong here.</p>
+                <p><strong>Generative AI</strong> Deep learning <a class="word" href="glossary.html#w-model" data-word="Model" data-meaning="What training produces: a set of numbers that turns an input into a prediction.">models</a> that create new text, images, audio or code. Chatbots belong here.</p>
               </div>
             </div>
           </div>
@@ -87,8 +88,8 @@
       <h3>Three facts about chatbots</h3>
       <ul class="across">
         <li><strong>They sound human.</strong> A chatbot can write “I’m happy to help” without feeling happy. It knows about you only what you type and what the app has stored.</li>
-        <li><strong>They can be out of date.</strong> Unless it is connected to the web, a chatbot answers from patterns it learned during training.</li>
-        <li><strong>People shaped them.</strong> Everything a chatbot does comes from math applied to data that people collected, chose and labeled.</li>
+        <li><strong>They can be out of date.</strong> Unless it is connected to the web, a chatbot answers from patterns it learned during <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">training</a>.</li>
+        <li><strong>People shaped them.</strong> Everything a chatbot does comes from math applied to data that people collected, chose and <a class="word" href="glossary.html#w-label" data-word="Label" data-meaning="The right answer attached to a training example, such as “spam” or “not spam.”">labeled</a>.</li>
       </ul>
 
       <p class="key"><strong>Key idea</strong> AI is a set of tools that find patterns in data. Knowing that helps you judge when to trust it and when to check it.</p>
@@ -121,14 +122,14 @@
       <h2 id="f2-h">How machines learn</h2>
 
       <p>Imagine writing rules to decide whether an email is spam. You could block every email with the word “free,” but real emails use that word too. You would need thousands of rules and still miss tricks.</p>
-      <p><strong>Machine learning</strong> starts from the other end. You show the computer thousands of emails already labeled “spam” or “not spam,” and it finds the patterns.</p>
+      <p><strong>Machine learning</strong> starts from the other end. You show the computer thousands of emails already <a class="word" href="glossary.html#w-label" data-word="Label" data-meaning="The right answer attached to a training example, such as “spam” or “not spam.”">labeled</a> “spam” or “not spam,” and it finds the patterns.</p>
 
       <h3>The four steps</h3>
       <ol class="across">
         <li><strong>Collect data.</strong> Gather examples of the thing you want to predict, such as labeled emails.</li>
         <li><strong>Train a model.</strong> The computer adjusts its internal numbers, sometimes billions of them, until its guesses on the examples are mostly right.</li>
         <li><strong>Test it.</strong> Try it on examples it has never seen, to find out whether it learned the pattern or memorized the examples.<sup class="cite"><a href="references.html#r3" aria-label="Source 3">3</a></sup></li>
-        <li><strong>Use it.</strong> The trained model makes predictions on new data. This is called <strong>inference</strong>.</li>
+        <li><strong>Use it.</strong> The trained <a class="word" href="glossary.html#w-model" data-word="Model" data-meaning="What training produces: a set of numbers that turns an input into a prediction.">model</a> makes predictions on new data. This is called <strong>inference</strong>.</li>
       </ol>
 
       <h3>Three ways to learn</h3>
@@ -142,7 +143,7 @@
         <div class="bad">
           <svg viewBox="0 0 204 116" aria-hidden="true"><path d="M8 8v104h192" fill="none" stroke="#6B779A" stroke-width="2"/><path d="M12 108C18 104 20 99 24 96 34 88 38 62 48 70 60 80 62 96 74 82 86 66 88 40 100 52 112 64 114 78 126 62 138 44 140 18 152 30 162 40 168 56 178 40 184 30 188 22 194 12" fill="none" stroke="#B92F27" stroke-width="3"/><circle cx="24" cy="96" r="5" fill="#1A2747"/><circle cx="48" cy="70" r="5" fill="#1A2747"/><circle cx="74" cy="82" r="5" fill="#1A2747"/><circle cx="100" cy="52" r="5" fill="#1A2747"/><circle cx="126" cy="62" r="5" fill="#1A2747"/><circle cx="152" cy="30" r="5" fill="#1A2747"/><circle cx="178" cy="40" r="5" fill="#1A2747"/></svg>
           <h4>Overfitting</h4>
-          <p>The model memorizes its training examples, quirks included, and fails on anything new. A student who memorizes last year’s test answers has the same problem.</p>
+          <p>The model memorizes its <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">training</a> examples, quirks included, and fails on anything new. A student who memorizes last year’s test answers has the same problem.</p>
         </div>
         <div class="good">
           <svg viewBox="0 0 204 116" aria-hidden="true"><path d="M8 8v104h192" fill="none" stroke="#6B779A" stroke-width="2"/><path d="M12 98C70 78 130 56 194 26" fill="none" stroke="#1F7448" stroke-width="3"/><circle cx="24" cy="96" r="5" fill="#1A2747"/><circle cx="48" cy="70" r="5" fill="#1A2747"/><circle cx="74" cy="82" r="5" fill="#1A2747"/><circle cx="100" cy="52" r="5" fill="#1A2747"/><circle cx="126" cy="62" r="5" fill="#1A2747"/><circle cx="152" cy="30" r="5" fill="#1A2747"/><circle cx="178" cy="40" r="5" fill="#1A2747"/></svg>
@@ -180,7 +181,7 @@
       <div class="prose">
       <h2 id="f3-h">Neural networks and chatbots</h2>
 
-      <p>A <strong>neural network</strong> is loosely inspired by the brain. It is made of simple units arranged in layers. Each unit takes numbers in, multiplies each one by a <strong>weight</strong>, adds them up and passes the result on. Training nudges all those weights, over and over, until the network’s output gets close to the right answer.<sup class="cite"><a href="references.html#r6" aria-label="Source 6">6</a></sup></p>
+      <p>A <strong>neural network</strong> is loosely inspired by the brain. It is made of simple units arranged in layers. Each unit takes numbers in, multiplies each one by a <strong>weight</strong>, adds them up and passes the result on. <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">Training</a> nudges all those weights, over and over, until the network’s output gets close to the right answer.<sup class="cite"><a href="references.html#r6" aria-label="Source 6">6</a></sup></p>
 
       <figure class="network">
         <svg viewBox="54 24 422 182" role="img" aria-labelledby="nn-t">
@@ -195,14 +196,14 @@
           <g fill="#F5E04F" stroke="#1A2747" stroke-width="2"><circle cx="460" cy="85" r="13"/><circle cx="460" cy="145" r="13"/></g>
         </svg>
         <div class="layers" aria-hidden="true"><span>Input</span><span>Hidden layers</span><span>Output</span></div>
-        <figcaption>Every line is a weight. Large models have billions of them.</figcaption>
+        <figcaption>Every line is a <a class="word" href="glossary.html#w-weight" data-word="Weight" data-meaning="A number inside a neural network that sets how much one unit affects the next. Training changes the weights.">weight</a>. Large models have billions of them.</figcaption>
       </figure>
 
       <div class="beside">
         <div>
       <h3>How a chatbot writes</h3>
-      <p>Chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong>, which are whole words or parts of words. It trains on a huge amount of text to do one job: given the tokens so far, predict which token is likely to come next. It repeats that guess one token at a time until the answer is complete. Companies then train the model further with feedback from people, so that it follows instructions.</p>
-      <p>Most modern LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017.<sup class="cite"><a href="references.html#r5" aria-label="Source 5">5</a></sup> Its key trick, <strong>attention</strong>, lets the model weigh which earlier words matter most for the next guess. In “The robot dropped the glass because it was slippery,” attention helps link “it” to “glass.”</p>
+      <p>Chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong>, which are whole words or parts of words. It trains on a huge amount of text to do one job: given the tokens so far, predict which token is likely to come next. It repeats that guess one <a class="word" href="glossary.html#w-token" data-word="Token" data-meaning="A small piece of text, either a whole word or part of one. LLMs read and write in tokens.">token</a> at a time until the answer is complete. Companies then train the model further with feedback from people, so that it follows instructions.</p>
+      <p>Most modern LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017.<sup class="cite"><a href="references.html#r5" aria-label="Source 5">5</a></sup> Its key trick, <strong>attention</strong>, lets the model weigh which earlier words matter most for the next guess. In “The robot dropped the glass because it was slippery,” <a class="word" href="glossary.html#w-attention" data-word="Attention" data-meaning="The part of a transformer that weighs which earlier words matter most for the next guess.">attention</a> helps link “it” to “glass.”</p>
         </div>
         <svg viewBox="0 0 300 164" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><text x="150" y="30" text-anchor="middle" font-size="27" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">unhappiness</text><path d="M150 46v22m-7-7 7 7 7-7"/><rect x="22" y="84" width="62" height="44" rx="6" fill="#DDE5FF"/><text x="53" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">un</text><rect x="96" y="84" width="98" height="44" rx="6" fill="#FBF2A6"/><text x="145" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">happi</text><rect x="206" y="84" width="72" height="44" rx="6" fill="#CFEEDB"/><text x="242" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">ness</text><text x="150" y="156" text-anchor="middle" font-size="15" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#4A5675" stroke="none">one way to split a word</text></g></svg>
       </div>
@@ -218,7 +219,7 @@
 
       <div class="activity" id="bigram">
         <div class="activity-head"><h3>Activity: train a tiny language model</h3><span class="xp-tag">+15 XP</span></div>
-        <p>This model counts which word follows which in the text you give it. A real LLM is far bigger and looks back at much more than one word. Both do the same job: predict the next word from patterns in training text.</p>
+        <p>This model counts which word follows which in the text you give it. A real <a class="word" href="glossary.html#w-large-language-model" data-word="Large language model (LLM)" data-meaning="A model trained on a huge amount of text to predict the next token. Chatbots run on LLMs.">LLM</a> is far bigger and looks back at much more than one word. Both do the same job: predict the next word from patterns in training text.</p>
         <div class="activity-grid">
           <div>
             <div>
@@ -371,9 +372,9 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=15"></script>
-<script src="js/model.js?v=15"></script>
-<script src="js/module.js?v=15"></script>
-<script src="js/activities.js?v=15"></script>
+<script src="js/progress.js?v=16"></script>
+<script src="js/model.js?v=16"></script>
+<script src="js/module.js?v=16"></script>
+<script src="js/activities.js?v=16"></script>
 </body>
 </html>

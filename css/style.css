@@ -497,7 +497,27 @@ textarea { min-height: 4.4rem; max-height: 24rem; field-sizing: content; resize:
 .prompt-out.is-empty { color: #C9D3EA; }
 .prompt-out mark { color: var(--ink); }
 
-.scenarios { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+/* A word with a meaning to look up, and the small card that shows it */
+.word, .word-sample { color: inherit; text-decoration: underline dotted 2px var(--blue); text-underline-offset: 0.22em; }
+.word { cursor: pointer; }
+.word:hover, .word[aria-expanded="true"] { background: var(--blue-2); }
+.word-card {
+  position: fixed; inset: auto; width: max-content; max-width: min(22rem, calc(100vw - 2rem)); margin: 0; padding: 0.9rem 1rem 0.3rem;
+  border: 2px solid var(--ink); border-radius: var(--r-sm); background: var(--white); color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); font-family: var(--f-body); font-size: 1rem; font-weight: 400; font-style: normal; line-height: 1.45; letter-spacing: normal; text-align: left; white-space: normal;
+}
+.word-card > span { display: block; }
+.word-card strong { display: block; font-family: var(--f-display); font-size: 1.1rem; }
+.word-card a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-small); }
+
+.scenarios { display: grid; grid-template-columns: minmax(0, 1fr); }
+.activity .scenario-top { display: flex; align-items: center; gap: 1rem; margin-block: 0.9rem 0.75rem; }
+.activity .scenario-top .count { flex: none; margin: 0; }
+.scenario-top .bar { flex: 1; max-width: 14rem; }
+.scenario-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.9rem; }
+.activity .scenario-result { margin-top: 0.9rem; font-weight: 700; }
+.scenario-result:empty { display: none; }
+.scenarios [tabindex="-1"]:focus-visible { outline: none; }  /* takes focus so the next scenario is read out */
 .scenarios > li { padding: 1rem min(1.1rem, 4.5vw); border: 2px solid var(--ink); border-radius: var(--r-sm); background: var(--white); }
 .scenarios .choices { margin-top: 0.8rem; }
 .scenarios .feedback { margin-top: 0.8rem; }
@@ -506,6 +526,24 @@ textarea { min-height: 4.4rem; max-height: 24rem; field-sizing: content; resize:
 .verdict.same { color: var(--green); }
 .call .verdict, .call .verdict.same { color: var(--hl); }
 .activity .count { margin-block: 0.75rem; font-weight: 700; }
+
+/* The digit reader: two groups, one model, and every answer it gives */
+.swap { margin-top: 1.1rem; }
+.swap input { display: block; width: 100%; max-width: 30rem; height: 2.75rem; margin: 0.4rem 0; accent-color: var(--blue); cursor: pointer; }
+/* Side by side even on a phone, so both scores are in view while the slider moves */
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
+.groups > div { container-type: inline-size; padding: 0.9rem clamp(0.6rem, 2.5vw, 1rem) 1rem; border: 2px solid var(--ink); border-radius: var(--r-sm); background: var(--white); }
+.groups .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.groups .score { font-size: var(--t-small); font-weight: 700; font-variant-numeric: tabular-nums; }
+.groups .bar { display: block; margin-top: 0.4rem; }
+.digits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.8rem; }
+@container (max-width: 9rem) { .digits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.digit { display: grid; justify-items: center; padding: 0.3rem 0.1rem 0.15rem; border: 2px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-small); font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.digit svg { width: 100%; max-width: 2.4rem; height: auto; }
+.digit path { fill: none; stroke: var(--blue-dark); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.digit.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+.activity #reader-message { margin-top: 1rem; padding: 0.7rem 0.9rem; border-left: 5px solid var(--red); background: var(--white); font-weight: 600; }
+.activity #reader-message.fixed { border-left-color: var(--green); }
 
 /* ---------- Quiz ---------- */
 
@@ -679,7 +717,14 @@ dialog .actions { margin-top: 1.25rem; }
   .gates { grid-template-columns: repeat(3, minmax(0, 1fr)) 11rem; gap: 2.75rem; }
   .gates li + li::before { top: 1rem; right: 100%; bottom: auto; left: auto; width: 2.75rem; height: auto; padding: 0; border: 0; border-bottom: 3px solid var(--green); text-align: center; }
   .gates .go { align-self: start; }
-  .scenarios, .quiz fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quiz fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #digit-reader { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; align-items: start; }
+  #digit-reader > :is(h3, .groups) { grid-column: 1 / -1; }
+  .swap { margin-top: 0.6rem; }
+  /* The scenario on the left, our answer on the right */
+  .scenarios > li:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 0 2rem; min-height: 11.5rem; }
+  .scenarios > li > .feedback { grid-area: 1 / 2 / span 2; margin: 0; padding-left: 2rem; border-left: 2px dashed var(--line-strong); }
+  .scenarios .feedback:empty::before { content: "Our answer appears here once you decide."; color: var(--ink-soft); }
   .quiz fieldset { display: grid; column-gap: 1rem; }
   .quiz fieldset > :is(legend, .explain) { grid-column: 1 / -1; }
   .letters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
@@ -788,6 +833,8 @@ html:not(.js) :is(.needs-js, .activity, .check, .complete-btn, .quiz) { display:
   body { background: none; }
   .site-header, .lesson-nav, .toasts, .next-module { display: none; }
   .sheets > .sheet[hidden] { display: grid !important; }  /* a printed module has every lesson */
+  .scenarios > li[hidden] { display: block !important; }
+  .scenario-nav, .word-card { display: none !important; }
   .printing-certificate body > *:not(.certificate) { display: none; }
   .printing-certificate .certificate {
     display: grid; justify-items: center; align-content: center; gap: 0.9rem; min-height: 92vh; padding: 3rem;

@@ -1,10 +1,71 @@
-/* The three module pages share this: the question that finishes each lesson, reading times and the quiz. */
+/* The three module pages share this: one lesson at a time, the question that finishes each lesson,
+   reading times, word meanings and the quiz. */
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-lesson]").forEach(initLesson);
   initQuiz(document.querySelector("form.quiz"), window.QUIZ);
   oneStepAtATime(document.querySelector(".lesson-nav"));
+  initWords([...document.querySelectorAll("a.word")]);
 });
+
+// Dotted words open a small card with their meaning. The links lead to the glossary,
+// so they still work without JavaScript or in an older browser.
+function initWords(words) {
+  const card = document.createElement("span");
+  if (!card.showPopover) return;
+  card.className = "word-card";
+  card.popover = "auto"; // Escape or a click anywhere else closes it
+  const meaning = document.createElement("span"), more = document.createElement("a");
+  meaning.setAttribute("role", "status");
+  more.textContent = "See it in the glossary";
+  card.append(meaning, more);
+  let current = null;
+
+  const place = () => {
+    const word = current.getClientRects()[0], box = card.getBoundingClientRect(), gap = 8;
+    const below = word.bottom + gap + box.height < innerHeight;
+    card.style.left = `${Math.max(gap * 2, Math.min(word.left, document.documentElement.clientWidth - box.width - gap * 2))}px`;
+    card.style.top = `${below ? word.bottom + gap : Math.max(gap, word.top - gap - box.height)}px`;
+  };
+
+  const open = word => {
+    current = word;
+    word.after(card); // right after the word, so Tab goes into it
+    const name = document.createElement("strong");
+    name.textContent = word.dataset.word;
+    more.href = word.href;
+    card.showPopover();
+    meaning.replaceChildren(name, ` ${word.dataset.meaning}`);
+    place();
+  };
+
+  const isOpen = () => card.matches(":popover-open");
+  card.addEventListener("beforetoggle", e => {
+    if (e.newState === "closed" && card.contains(document.activeElement)) current.focus();
+  });
+  card.addEventListener("toggle", () => words.forEach(w => w.setAttribute("aria-expanded", w === current && isOpen())));
+  const shut = () => { if (isOpen()) card.hidePopover(); };
+  addEventListener("scroll", () => { if (isOpen()) place(); }, { passive: true });
+  addEventListener("resize", shut);
+  addEventListener("hashchange", shut);
+
+  words.forEach(word => {
+    word.setAttribute("role", "button");
+    word.setAttribute("aria-expanded", "false");
+    // The browser closes the card before the click arrives, so remember that this word had it open
+    let pressedAgain = false;
+    word.addEventListener("pointerdown", () => { pressedAgain = current === word && isOpen(); });
+    word.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // opens the glossary in a new tab
+      e.preventDefault();
+      const close = pressedAgain || (current === word && isOpen());
+      pressedAgain = false;
+      shut();
+      if (!close) open(word);
+    });
+    word.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); word.click(); } });
+  });
+}
 
 // Show one lesson at a time. The address decides which: tools.html#t2 opens lesson 2,
 // so links, bookmarks and the Back button all work. Without JavaScript every lesson shows.

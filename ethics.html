@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -39,6 +39,7 @@
       <h1>Using AI responsibly</h1>
       <p class="lede">How to stay honest in your schoolwork, why AI can treat people unfairly, and how to protect your privacy and stop mistakes from spreading.</p>
       <div class="module-stats" data-module="ethics"><span class="bar"><span></span></span><span class="pct">Not started</span></div>
+      <p class="small word-hint">Tap a <span class="word-sample">dotted word</span> to see what it means.</p>
       <noscript><p class="small">Activities, quizzes and progress need JavaScript.</p></noscript>
     </div>
     <svg class="illo" viewBox="0 0 320 180" aria-hidden="true"><path d="M160 26v132M116 162h88" stroke="#1A2747" stroke-width="7" stroke-linecap="round"/><path d="M58 42h204" stroke="#1A2747" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="42" r="11" fill="#F5E04F" stroke="#1A2747" stroke-width="2.5"/><path d="M58 42 20 118M58 42l38 76M262 42l-38 76M262 42l38 76" stroke="#1A2747" stroke-width="2"/><rect x="38" y="80" width="40" height="38" rx="6" fill="#2A4BD7" stroke="#1A2747" stroke-width="2"/><text x="58" y="106" text-anchor="middle" font-size="19" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#FFFFFF">AI</text><circle cx="262" cy="82" r="11" fill="#CFEEDB" stroke="#1A2747" stroke-width="2"/><path d="M240 118c0-14 8-22 22-22s22 8 22 22z" fill="#1F7448" stroke="#1A2747" stroke-width="2"/><path d="M14 118h88c-4 20-20 28-44 28s-40-8-44-28zM218 118h88c-4 20-20 28-44 28s-40-8-44-28z" fill="#FFFFFF" stroke="#1A2747" stroke-width="2.5" stroke-linejoin="round"/></svg>
@@ -121,8 +122,13 @@
       <div class="activity" id="scenarios">
         <div class="activity-head"><h3>Activity: make the call</h3><span class="xp-tag">+15 XP</span></div>
         <p>Decide each scenario to see our answer and the reason. Schools set different rules, so yours come first.</p>
-        <p class="small count" aria-live="polite">0 of 6 decided</p>
+        <div class="scenario-top"><p class="small count">Scenario 1 of 6</p><span class="bar" aria-hidden="true"><span></span></span></div>
         <ol class="scenarios"></ol>
+        <div class="scenario-nav">
+          <button class="btn scenario-next" type="button" hidden>Next scenario</button>
+          <button class="btn-link scenario-back" type="button" hidden>Previous scenario</button>
+        </div>
+        <p class="scenario-result" role="status"></p>
       </div>
 
       <p class="key"><strong>Key idea</strong> Know the rule for each assignment, do the learning yourself, and say how you used AI.</p>
@@ -170,10 +176,26 @@
         <figcaption>The highest error rate for each group among the three systems in the <em>Gender Shades</em> study. Both bars start at zero and use the same scale.</figcaption>
       </figure>
 
+      <div class="activity" id="digit-reader">
+        <h3>Try it: train an unfair AI, then fix it</h3>
+        <p>Imagine a homework app that reads handwritten answers. Group A writes plain digits. Group B adds a long stroke to the 1 and usually puts a bar through the 7. The AI learns from 20 examples, then reads 20 digits it has never seen.</p>
+        <div class="swap">
+          <label for="from-b">Examples from Group B</label>
+          <input type="range" id="from-b" min="0" max="10" step="1" value="0">
+          <p class="small">The AI learned from <span id="learned">20 digits from Group A and 0 from Group B</span>.</p>
+        </div>
+        <div class="groups">
+          <div data-group="a"><div class="head"><h4>Group A</h4><span class="score"></span></div><span class="bar" aria-hidden="true"><span></span></span><div class="digits" aria-hidden="true"></div></div>
+          <div data-group="b"><div class="head"><h4>Group B</h4><span class="score"></span></div><span class="bar" aria-hidden="true"><span></span></span><div class="digits" aria-hidden="true"></div></div>
+        </div>
+        <p id="reader-message" role="status"></p>
+        <p class="small">The number under each digit is the AI’s answer. We made up the handwriting, but the AI really learns: it finds the most similar example it has seen and copies that answer.</p>
+      </div>
+
       <h3>Where bias comes from</h3>
       <dl class="terms">
         <div><dt>The data</dt><dd>Some groups are missing or underrepresented.</dd></div>
-        <div><dt>The labels</dt><dd>The people who label the examples bring their own assumptions.</dd></div>
+        <div><dt>The labels</dt><dd>The people who <a class="word" href="glossary.html#w-label" data-word="Label" data-meaning="The right answer attached to a training example, such as “spam” or “not spam.”">label</a> the examples bring their own assumptions.</dd></div>
         <div><dt>The goal</dt><dd>Copying what happened before copies past unfairness too.</dd></div>
         <div><dt>The use</dt><dd>A tool built for one setting is used on people it was never tested on.<sup class="cite"><a href="references.html#r18" aria-label="Source 18">18</a></sup></dd></div>
       </dl>
@@ -216,7 +238,7 @@
       <h2 id="e3-h">Privacy, accuracy and impact</h2>
 
       <h3>Protect your information</h3>
-      <p>What you type into an AI tool usually goes to the company that runs it. Depending on the tool and its settings, your chats may be stored, reviewed by people or used to train future models. Read the privacy settings, and never paste in:</p>
+      <p>What you type into an AI tool usually goes to the company that runs it. Depending on the tool and its settings, your chats may be stored, reviewed by people or used to <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">train</a> future models. Read the privacy settings, and never paste in:</p>
       <ul>
         <li>Passwords, your home address, phone number or student ID number</li>
         <li>Medical, financial or family information</li>
@@ -237,7 +259,7 @@
       <div class="beside">
         <div>
       <h3>Check before you share</h3>
-      <p>In 2023 a federal judge in New York fined two lawyers and their firm $5,000 in the case <em>Mata v. Avianca</em>. They had filed a legal brief citing court cases that ChatGPT had made up.<sup class="cite"><a href="references.html#r15" aria-label="Source 15">15</a></sup> If hallucinations can catch professionals, they can catch students too. Verify before you share or submit.</p>
+      <p>In 2023 a federal judge in New York fined two lawyers and their firm $5,000 in the case <em>Mata v. Avianca</em>. They had filed a legal brief citing court cases that ChatGPT had made up.<sup class="cite"><a href="references.html#r15" aria-label="Source 15">15</a></sup> If <a class="word" href="glossary.html#w-hallucination" data-word="Hallucination" data-meaning="A confident, fluent answer from an AI that is false.">hallucinations</a> can catch professionals, they can catch students too. Verify before you share or submit.</p>
         </div>
         <svg viewBox="0 0 300 176" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="8" width="146" height="160" rx="6" fill="#FFFFFF"/><path stroke="#1A2747" stroke-width="4" d="M58 30h80"/><path stroke="#9AA6C2" stroke-width="4" d="M84 60h78"/><path stroke="#9AA6C2" stroke-width="4" d="M84 88h66"/><path stroke="#9AA6C2" stroke-width="4" d="M84 116h82"/><path stroke="#9AA6C2" stroke-width="4" d="M84 144h60"/><path stroke="#1F7448" stroke-width="3.5" d="m60 60 5 5 9-11"/><path stroke="#1F7448" stroke-width="3.5" d="m60 88 5 5 9-11"/><path stroke="#B92F27" stroke-width="3.5" d="m61 111 11 11m0-11-11 11"/><path stroke="#1F7448" stroke-width="3.5" d="m60 144 5 5 9-11"/><g transform="rotate(38 236 74)"><rect x="212" y="40" width="48" height="30" rx="4" fill="#B9C7FA"/><path stroke-width="3" d="M207 36v38M265 36v38"/><rect x="231" y="70" width="10" height="62" rx="4" fill="#F5E04F"/></g><rect x="206" y="146" width="80" height="16" rx="4" fill="#DDE2EC"/></g></svg>
       </div>
@@ -254,7 +276,7 @@
       <div class="beside">
         <div>
       <h3>The bigger picture</h3>
-      <p>AI runs in data centers, which used about 1.5% of the world’s electricity in 2024. The International Energy Agency expects their use to roughly double by 2030, with AI as the main driver.<sup class="cite"><a href="references.html#r17" aria-label="Source 17">17</a></sup> Many data centers also use water for cooling. AI is changing which jobs exist and what skills they need, too. Ask who benefits and who pays the cost.</p>
+      <p>AI runs in <a class="word" href="glossary.html#w-data-center" data-word="Data center" data-meaning="A building full of computers. AI runs in data centers, which use electricity and often water for cooling.">data centers</a>, which used about 1.5% of the world’s electricity in 2024. The International Energy Agency expects their use to roughly double by 2030, with AI as the main driver.<sup class="cite"><a href="references.html#r17" aria-label="Source 17">17</a></sup> Many data centers also use water for cooling. AI is changing which jobs exist and what skills they need, too. Ask who benefits and who pays the cost.</p>
         </div>
         <svg viewBox="0 0 300 170" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="14" width="58" height="124" rx="5" fill="#FFFFFF"/><rect x="78" y="24" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="87" cy="33" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M97 33h16"/><rect x="78" y="52" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="87" cy="61" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M97 61h16"/><rect x="78" y="80" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="87" cy="89" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M97 89h16"/><rect x="78" y="108" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="87" cy="117" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M97 117h16"/><rect x="136" y="14" width="58" height="124" rx="5" fill="#FFFFFF"/><rect x="144" y="24" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="153" cy="33" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M163 33h16"/><rect x="144" y="52" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="153" cy="61" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M163 61h16"/><rect x="144" y="80" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="153" cy="89" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M163 89h16"/><rect x="144" y="108" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="153" cy="117" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M163 117h16"/><rect x="202" y="14" width="58" height="124" rx="5" fill="#FFFFFF"/><rect x="210" y="24" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="219" cy="33" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M229 33h16"/><rect x="210" y="52" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="219" cy="61" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M229 61h16"/><rect x="210" y="80" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="219" cy="89" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M229 89h16"/><rect x="210" y="108" width="42" height="18" rx="3" fill="#DDE5FF"/><circle cx="219" cy="117" r="2" fill="#1F7448" stroke="#1F7448"/><path stroke-width="2" d="M229 117h16"/><path stroke-width="5" d="M54 140h222"/><path fill="#F5E04F" d="M34 20 12 60h16l-6 32 26-42H32z"/><path fill="#B9C7FA" d="M30 104c10 14 16 22 16 31a16 16 0 0 1-32 0c0-9 6-17 16-31z"/></g></svg>
       </div>
@@ -389,9 +411,10 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=15"></script>
-<script src="js/scenarios.js?v=15"></script>
-<script src="js/module.js?v=15"></script>
-<script src="js/activities.js?v=15"></script>
+<script src="js/progress.js?v=16"></script>
+<script src="js/scenarios.js?v=16"></script>
+<script src="js/digits.js?v=16"></script>
+<script src="js/module.js?v=16"></script>
+<script src="js/activities.js?v=16"></script>
 </body>
 </html>

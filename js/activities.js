@@ -1,10 +1,11 @@
-/* The three module activities, plus the AI use note in Module 3. Each one runs only if its container is on the page. */
+/* The three module activities, plus the AI use note and the digit reader in Module 3. Each one runs only if its container is on the page. */
 
 document.addEventListener("DOMContentLoaded", () => {
   initTinyModel(document.getElementById("bigram"));
   initPromptBuilder(document.getElementById("prompt-builder"));
   initScenarios(document.getElementById("scenarios"));
   initUseNote(document.getElementById("use-note"));
+  initDigitReader(document.getElementById("digit-reader"));
 });
 
 /* Copy an element's text. If the browser says no, select it so the visitor can copy it. */
@@ -160,15 +161,83 @@ function initPromptBuilder(root) {
 
 function initScenarios(root) {
   if (!root) return;
-  const count = root.querySelector(".count");
-  const decided = new Set();
+  const list = root.querySelector(".scenarios"), count = root.querySelector(".count"), bar = root.querySelector(".bar > span"),
+        back = root.querySelector(".scenario-back"), next = root.querySelector(".scenario-next"), result = root.querySelector(".scenario-result");
   const total = Scenarios.ITEMS.length;
+  const first = new Map(); // item -> did the visitor's first choice match ours?
+  let at = 0;
 
-  Scenarios.ITEMS.forEach(item => Scenarios.build(root.querySelector(".scenarios"), item, () => {
-    decided.add(item);
-    count.textContent = `${decided.size} of ${total} decided`;
-    if (decided.size === total) SL.completeActivity("act-scenarios");
+  Scenarios.ITEMS.forEach(item => Scenarios.build(list, item, same => {
+    if (!first.has(item)) first.set(item, same);
+    paint();
+    if (first.size === total) SL.completeActivity("act-scenarios");
   }));
+  const cards = [...list.children];
+
+  // One card at a time. Next appears once you have decided, so nobody skips past the reason.
+  function paint() {
+    const done = first.size === total;
+    cards.forEach((card, i) => { card.hidden = i !== at; });
+    SL.write(count, `Scenario ${at + 1} of ${total}`);
+    bar.style.setProperty("--fill", first.size / total);
+    back.hidden = at === 0;
+    next.hidden = at === total - 1 || !first.has(Scenarios.ITEMS[at]);
+    const agreed = [...first.values()].filter(Boolean).length;
+    SL.write(result, done ? `All six decided. Your first choice matched ours on ${agreed} of ${total}. Where we differ, your school’s rules decide.` : "");
+  }
+
+  // Move the keyboard to the new scenario, so it is read out and Tab goes to its choices
+  function turn(step) {
+    at += step;
+    paint();
+    const text = cards[at].querySelector("p");
+    text.tabIndex = -1;
+    text.focus({ preventScroll: true });
+    if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: "instant" });
+  }
+  back.addEventListener("click", () => turn(-1));
+  next.addEventListener("click", () => turn(1));
+  paint();
+}
+
+/* ---------- Module 3: train an unfair digit reader, then fix it ---------- */
+
+function initDigitReader(root) {
+  if (!root) return;
+  const slider = root.querySelector("#from-b"), learned = root.querySelector("#learned"), message = root.querySelector("#reader-message");
+  const panels = Object.fromEntries(["a", "b"].map(g => [g, root.querySelector(`[data-group="${g}"]`)]));
+
+  function paint() {
+    const fromB = Number(slider.value);
+    const examples = DigitReader.train(fromB);
+    const score = {};
+    for (const [group, panel] of Object.entries(panels)) {
+      const results = DigitReader.test(examples, group);
+      score[group] = results.filter(r => r.right).length;
+      panel.querySelector(".score").textContent = `${score[group]} of ${results.length} right`;
+      panel.querySelector(".bar > span").style.setProperty("--fill", score[group] / results.length);
+      panel.querySelector(".digits").innerHTML = results
+        .map(r => `<span class="digit${r.right ? "" : " wrong"}">${DigitReader.draw(r.digit)}<span>${r.right ? "" : "✗ "}${r.said}</span></span>`).join("");
+    }
+    const all = score.a + score.b;
+    learned.textContent = `${DigitReader.SIZE - fromB} digits from Group A and ${fromB} from Group B`;
+    slider.setAttribute("aria-valuetext", learned.textContent);
+
+    const numbers = `Group A gets ${score.a} of 10 and Group B gets ${score.b} of 10.`;
+    const fair = score.a === score.b;
+    const story = fair
+      ? "Now it works equally well for both. You changed only the examples. The code stayed the same."
+      : fromB === 0
+        ? `It never saw a 1 with a long stroke, so it calls some of them 7s. The overall score is ${all} of 20, or ${all * 5}%, which hides who gets the mistakes.`
+        : "Better, but every mistake still lands on Group B. Keep going.";
+    SL.write(message, `${numbers} ${story}`);
+    message.classList.toggle("fixed", fair);
+  }
+
+  slider.max = DigitReader.MOST_B;
+  slider.value = 0; // some browsers remember the last position
+  slider.addEventListener("input", paint);
+  paint();
 }
 
 /* ---------- Module 3: a note that says how you used AI ---------- */
