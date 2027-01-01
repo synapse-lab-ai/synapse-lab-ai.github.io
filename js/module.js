@@ -58,7 +58,7 @@ function oneStepAtATime(nav) {
 
   const first = wanted();
   first ? go(first) : show(sheets[0]);
-  document.querySelector(".steps").classList.add("ready");
+  document.querySelector(".one-lesson").classList.add("ready");
 }
 
 function initLesson(section) {

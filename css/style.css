@@ -325,9 +325,9 @@ noscript { display: block; }
 
 /* Modules show one lesson at a time. Until the script is ready, the address alone picks it, so nothing flashes. */
 .questions:empty { min-height: 100vh; }  /* holds the space until the script adds the questions */
-.js .steps:not(.ready) > :is(.sheet ~ .sheet, .next-module) { display: none; }
-.js .steps:not(.ready):has(:target) > .sheet { display: none; }
-.js .steps:not(.ready):has(:target) > .sheet:is(:target, :has(:target)) { display: grid; }
+.js .one-lesson:not(.ready) > :is(.sheet ~ .sheet, .next-module) { display: none; }
+.js .one-lesson:not(.ready):has(:target) > .sheet { display: none; }
+.js .one-lesson:not(.ready):has(:target) > .sheet:is(:target, :has(:target)) { display: grid; }
 .sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--white); }
 .margin { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.8rem 1.25rem; border-bottom: 2px solid #DE8F89; color: var(--ink-soft); font-size: var(--t-small); line-height: 1.35; }
 .lesson-no { color: var(--ink); font-family: var(--f-display); font-size: 2rem; font-weight: 800; line-height: 1; }
