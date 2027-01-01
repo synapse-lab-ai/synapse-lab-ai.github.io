@@ -1,4 +1,4 @@
-/* The three module pages share this: finishing lessons, reading times and the quiz. */
+/* The three module pages share this: the question that finishes each lesson, reading times and the quiz. */
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-lesson]").forEach(initLesson);
@@ -26,24 +26,50 @@ function initLesson(section) {
   const btn = section.querySelector(".complete-btn");
   const status = section.querySelector(".status");
   const stamp = section.querySelector(".stamp");
+  const check = section.querySelector(".check");
+  const choices = [...check.querySelectorAll("input")];
+  const right = Number(check.dataset.answer);
 
-  // Reading time at 200 words a minute, without the activity and the buttons
+  // Reading time at 200 words a minute, without the activity, the question and the buttons
   const words = [...section.querySelectorAll("p, li, dt, dd, th, td, h3, h4")]
-    .filter(el => !el.closest(".activity, .finish"))
+    .filter(el => !el.closest(".activity, .check, .finish"))
     .reduce((sum, el) => sum + el.textContent.trim().split(/\s+/).length, 0);
   const minutes = Math.ceil(words / 200);
   section.querySelector("[data-minutes]").textContent = `About ${minutes} minute${minutes === 1 ? "" : "s"}`;
 
   // aria-disabled keeps the keyboard focus on the button after it is pressed
-  btn.addEventListener("click", () => SL.completeLesson(id, title));
+  btn.addEventListener("click", () => {
+    if (SL.state.lessons[id]) return;
+    const picked = choices.findIndex(input => input.checked);
+    if (picked === right) return SL.completeLesson(id, title);
+    status.classList.add("wrong");
+    SL.write(status, picked === -1 ? "Choose an answer first." : `Not quite. ${check.dataset.hint}`);
+  });
+
+  // A new choice clears the last message, so the same message is read out again next time
+  const clear = () => { status.classList.remove("wrong"); SL.write(status, ""); };
+  check.addEventListener("change", clear);
 
   const paint = () => {
     const done = Boolean(SL.state.lessons[id]);
     btn.setAttribute("aria-disabled", done);
     btn.classList.toggle("is-done", done);
     stamp.hidden = !done;
-    btn.textContent = done ? "Lesson complete" : `Mark lesson complete, +${SL.XP.lesson} XP`;
-    SL.write(status, !done ? "" : SL.canSave ? "Saved in this browser." : "Your browser blocks storage, so this won’t be saved.");
+    btn.textContent = done ? "Lesson complete" : `Check my answer, +${SL.XP.lesson} XP`;
+
+    // A finished lesson shows the right answer. The choices lock, and open again if progress is cleared.
+    if (check.classList.contains("graded") !== done) {
+      check.classList.toggle("graded", done);
+      choices.forEach((input, i) => {
+        const label = input.closest(".opt");
+        input.checked = done && i === right;
+        input.disabled = done;
+        label.classList.toggle("correct", done && i === right);
+        label.querySelector(".tag").textContent = done && i === right ? "Correct" : "";
+      });
+      clear();
+    }
+    if (done) SL.write(status, SL.canSave ? "Saved in this browser." : "Your browser blocks storage, so this won’t be saved.");
   };
   paint();
   document.addEventListener("sl:update", paint);

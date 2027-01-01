@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -93,8 +93,16 @@
 
       <p class="key"><strong>Key idea</strong> AI is a set of tools that find patterns in data. Knowing that helps you judge when to trust it and when to check it.</p>
 
+      <fieldset class="check" data-answer="0" data-hint="Look at the boxes inside boxes again.">
+        <legend>Quick question: How do AI and machine learning fit together?</legend>
+        <label class="opt"><input type="radio" name="check-f1" value="0"><span>Machine learning is one part of AI.</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-f1" value="1"><span>AI is one part of machine learning.</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-f1" value="2"><span>They are two names for the same thing.</span><span class="tag"></span></label>
+        <p class="explain">AI is the whole field. Machine learning is the part that learns from examples.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#f2">Next: How machines learn</a>
         <span class="small status" role="status"></span>
       </div>
@@ -145,8 +153,16 @@
 
       <p class="key"><strong>Key idea</strong> A model is only as good as its data. If the examples are incomplete or unfair, the model will be too.</p>
 
+      <fieldset class="check" data-answer="1" data-hint="Read step 3, “Test it,” again.">
+        <legend>Quick question: Why do you test a model on examples it has never seen?</legend>
+        <label class="opt"><input type="radio" name="check-f2" value="0"><span>To make training faster</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-f2" value="1"><span>To find out whether it learned the pattern or memorized the examples</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-f2" value="2"><span>To give it more labels</span><span class="tag"></span></label>
+        <p class="explain">A model that only memorized its examples fails on new ones, and the test shows it.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#f3">Next: Neural networks and chatbots</a>
         <span class="small status" role="status"></span>
       </div>
@@ -237,8 +253,16 @@
 
       <p class="key"><strong>Key idea</strong> A chatbot predicts likely words. It looks facts up only when the app connects it to a search tool, so treat its answers as a draft to check.</p>
 
+      <fieldset class="check" data-answer="0" data-hint="Read “How a chatbot writes” again.">
+        <legend>Quick question: What is a token?</legend>
+        <label class="opt"><input type="radio" name="check-f3" value="0"><span>A whole word or part of a word</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-f3" value="1"><span>A password for a chatbot</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-f3" value="2"><span>A fact the model looked up</span><span class="tag"></span></label>
+        <p class="explain">LLMs break text into tokens and predict them one at a time.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#quiz">Next: Quiz</a>
         <span class="small status" role="status"></span>
       </div>
@@ -341,9 +365,9 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=10"></script>
-<script src="js/model.js?v=10"></script>
-<script src="js/module.js?v=10"></script>
-<script src="js/activities.js?v=10"></script>
+<script src="js/progress.js?v=11"></script>
+<script src="js/model.js?v=11"></script>
+<script src="js/module.js?v=11"></script>
+<script src="js/activities.js?v=11"></script>
 </body>
 </html>

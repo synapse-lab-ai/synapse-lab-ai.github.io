@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -89,8 +89,16 @@
 
       <p class="key"><strong>Key idea</strong> Match the tool to the job. Use AI search when you need current facts with sources, and a chat assistant when you need an explanation or feedback.</p>
 
+      <fieldset class="check" data-answer="2" data-hint="Read the red box again.">
+        <legend>Quick question: What should you check before you sign up for an AI tool?</legend>
+        <label class="opt"><input type="radio" name="check-t1" value="0"><span>How many people use it</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-t1" value="1"><span>Whether your friends like it</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-t1" value="2"><span>Its minimum age and your school’s rules</span><span class="tag"></span></label>
+        <p class="explain">Many AI services have a minimum age, and your school may keep a list of approved tools.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#t2">Next: Writing prompts that work</a>
         <span class="small status" role="status"></span>
       </div>
@@ -162,8 +170,16 @@
 
       <p class="key"><strong>Key idea</strong> The more you say about who you are and what you need, the more useful the answer.</p>
 
+      <fieldset class="check" data-answer="1" data-hint="Look at the five parts of a prompt again.">
+        <legend>Quick question: Which of these is a constraint?</legend>
+        <label class="opt"><input type="radio" name="check-t2" value="0"><span>“Act as a biology tutor.”</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-t2" value="1"><span>“Don’t give the final answer.”</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-t2" value="2"><span>“I’m in 11th grade.”</span><span class="tag"></span></label>
+        <p class="explain">A constraint is a rule or a limit. The other two are a role and context.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#t3">Next: Studying with AI</a>
         <span class="small status" role="status"></span>
       </div>
@@ -207,8 +223,16 @@
 
       <p class="key"><strong>Key idea</strong> Let AI ask you questions and check your work. Do the thinking and the writing yourself.</p>
 
+      <fieldset class="check" data-answer="2" data-hint="Look at the five study techniques again.">
+        <legend>Quick question: Which request gets you feedback and leaves the writing to you?</legend>
+        <label class="opt"><input type="radio" name="check-t3" value="0"><span>“Rewrite my essay so it sounds smarter.”</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-t3" value="1"><span>“Write my next paragraph.”</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-t3" value="2"><span>“Point out my weakest paragraph and say why.”</span><span class="tag"></span></label>
+        <p class="explain">You learn what to fix, and the words stay yours.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#quiz">Next: Quiz</a>
         <span class="small status" role="status"></span>
       </div>
@@ -306,8 +330,8 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=10"></script>
-<script src="js/module.js?v=10"></script>
-<script src="js/activities.js?v=10"></script>
+<script src="js/progress.js?v=11"></script>
+<script src="js/module.js?v=11"></script>
+<script src="js/activities.js?v=11"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -116,8 +116,16 @@
 
       <p class="key"><strong>Key idea</strong> Know the rule for each assignment, do the learning yourself, and say how you used AI.</p>
 
+      <fieldset class="check" data-answer="1" data-hint="Read “Say how you used it” again.">
+        <legend>Quick question: Your teacher allows AI for brainstorming, and you used it. What should you do when you hand in your work?</legend>
+        <label class="opt"><input type="radio" name="check-e1" value="0"><span>Nothing, because it was allowed</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-e1" value="1"><span>Add a short note saying how you used it</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-e1" value="2"><span>Run your essay through an AI detector</span><span class="tag"></span></label>
+        <p class="explain">A short note is usually enough, and it keeps you honest with your teacher.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#e2">Next: Bias and fairness</a>
         <span class="small status" role="status"></span>
       </div>
@@ -164,8 +172,16 @@
 
       <p class="key"><strong>Key idea</strong> Math can carry bias. An AI system reflects its data and the choices of the people who built it.</p>
 
+      <fieldset class="check" data-answer="0" data-hint="Read the hiring case again.">
+        <legend>Quick question: Why did Amazon’s experimental tool mark down the word “women’s”?</legend>
+        <label class="opt"><input type="radio" name="check-e2" value="0"><span>It had learned from past résumés, most of them from men.</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-e2" value="1"><span>Someone wrote a rule against the word.</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-e2" value="2"><span>It couldn’t read résumés.</span><span class="tag"></span></label>
+        <p class="explain">The tool copied the pattern in its data. Nobody had to write an unfair rule.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#e3">Next: Privacy, accuracy and impact</a>
         <span class="small status" role="status"></span>
       </div>
@@ -225,8 +241,16 @@
 
       <p class="key"><strong>Key idea</strong> Responsible AI use means protecting people, including yourself, and standing behind whatever you publish or hand in.</p>
 
+      <fieldset class="check" data-answer="2" data-hint="Read “Protect your information” again.">
+        <legend>Quick question: Where does the text you type into an AI tool usually go?</legend>
+        <label class="opt"><input type="radio" name="check-e3" value="0"><span>It stays on your device</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-e3" value="1"><span>It is deleted when you close the tab</span><span class="tag"></span></label>
+        <label class="opt"><input type="radio" name="check-e3" value="2"><span>To the company that runs the tool</span><span class="tag"></span></label>
+        <p class="explain">Your chats may also be stored, reviewed by people or used for training, so keep private details out.</p>
+      </fieldset>
+
       <div class="finish">
-        <button class="btn complete-btn" type="button">Mark lesson complete, +20 XP</button>
+        <button class="btn complete-btn" type="button">Check my answer, +20 XP</button>
         <a class="btn-link" href="#quiz">Next: Quiz</a>
         <span class="small status" role="status"></span>
       </div>
@@ -334,9 +358,9 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=10"></script>
-<script src="js/scenarios.js?v=10"></script>
-<script src="js/module.js?v=10"></script>
-<script src="js/activities.js?v=10"></script>
+<script src="js/progress.js?v=11"></script>
+<script src="js/scenarios.js?v=11"></script>
+<script src="js/module.js?v=11"></script>
+<script src="js/activities.js?v=11"></script>
 </body>
 </html>
