@@ -54,7 +54,7 @@ function initDemo(root) {
       const page = new DOMParser().parseFromString(await res.text(), "text/html");
       return [...page.querySelectorAll("[data-lesson] :is(h2, h3, h4, p, li, dt, dd, th, td)")]
         .filter(el => !el.closest(".activity, .check, .finish, figure"))
-        .map(el => { el.querySelectorAll(".cite").forEach(mark => mark.remove()); return el.textContent.trim(); })
+        .map(el => { el.querySelectorAll(".cite, svg").forEach(mark => mark.remove()); return el.textContent.trim(); })
         .map(text => (/[.!?]["”)]?$/.test(text) ? text : `${text}.`));
     }));
     return pages.flat().join(" ");

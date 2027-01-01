@@ -93,6 +93,7 @@ a { color: var(--blue); text-decoration-thickness: 0.08em; text-underline-offset
 a:hover { color: var(--blue-dark); text-decoration-thickness: 0.14em; }
 
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+.sheet [tabindex="-1"]:focus-visible { outline: none; }  /* headings take focus when a lesson opens */
 ::selection { background: var(--hl); color: var(--ink); }
 
 [hidden] { display: none !important; }
@@ -321,6 +322,12 @@ noscript { display: block; }
 /* ---------- Notebook pages ---------- */
 
 .sheets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-top: 1.75rem; }
+
+/* Modules show one lesson at a time. Until the script is ready, the address alone picks it, so nothing flashes. */
+.questions:empty { min-height: 100vh; }  /* holds the space until the script adds the questions */
+.js .steps:not(.ready) > :is(.sheet ~ .sheet, .next-module) { display: none; }
+.js .steps:not(.ready):has(:target) > .sheet { display: none; }
+.js .steps:not(.ready):has(:target) > .sheet:is(:target, :has(:target)) { display: grid; }
 .sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--white); }
 .margin { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; padding: 0.8rem 1.25rem; border-bottom: 2px solid #DE8F89; color: var(--ink-soft); font-size: var(--t-small); line-height: 1.35; }
 .lesson-no { color: var(--ink); font-family: var(--f-display); font-size: 2rem; font-weight: 800; line-height: 1; }
@@ -329,9 +336,10 @@ noscript { display: block; }
 
 .prose { min-width: 0; padding: 1.25rem; font-size: 1.125rem; }
 .prose > * { max-width: var(--measure); }
-.prose > :is(figure, .table-fit, .compare, .activity, .terms, .gates, .across, .letters, .how, form, .doc-grid, .check, .finish, .finder, .glossary) { max-width: none; }
+.prose > :is(figure, .table-fit, .compare, .activity, .terms, .gates, .across, .letters, .how, form, .doc-grid, .check, .finish, .finder, .glossary, .beside, .ways) { max-width: none; }
 .prose > * + * { margin-top: 1rem; }
 .prose > h3 { margin-top: 2rem; }
+.prose > .beside { margin-top: 2rem; }
 .prose > h3 + * { margin-top: 0.6rem; }
 .prose > :is(figure, .table-fit, .compare, .note, .activity, .key, blockquote) { margin-top: 1.5rem; }
 .prose :is(ul, ol):not([class]) { padding-left: 1.35em; }
@@ -342,6 +350,17 @@ noscript { display: block; }
 
 .terms > div { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-block: 0.7rem; border-top: 1px solid var(--line); }
 .terms > div:first-child { border-top: 0; }
+/* A drawing next to the words it explains */
+.beside { display: grid; gap: 1rem 2rem; align-items: center; }
+.beside > div { min-width: 0; max-width: var(--measure); }
+.beside > div > * + * { margin-top: 1rem; }
+.beside > div > h3 + * { margin-top: 0.6rem; }
+.beside > svg { width: 100%; max-width: 16rem; height: auto; margin-inline: auto; }
+
+.ways { display: grid; gap: 1.5rem 2rem; }
+.ways dt { font-weight: 700; }
+.ways svg { display: block; width: 100%; max-width: 12.5rem; height: auto; margin-bottom: 0.6rem; }
+
 .terms dt { flex: 1 1 11rem; font-weight: 700; }
 .terms dd { flex: 100 1 18rem; min-width: 0; max-width: 38rem; }
 
@@ -638,6 +657,8 @@ dialog .actions { margin-top: 1.25rem; }
   .plain .prose { padding: 1.6rem 2rem 1.9rem; }
   .page-head.has-illo { grid-template-columns: minmax(0, 1fr) 19rem; }
   .page-head .illo { display: block; width: 100%; height: auto; }
+  .beside { grid-template-columns: minmax(0, 1fr) 14rem; }
+  .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .path li + li { border-top: 0; border-left: 2px solid var(--ink); }
   .glossary, .finder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -651,7 +672,9 @@ dialog .actions { margin-top: 1.25rem; }
   /* The key idea moves up beside the start of the lesson, like a note stuck in the margin */
   [data-lesson] > .prose { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); column-gap: 2rem; align-content: start; }
   [data-lesson] > .prose > * { grid-column: 1; }
-  [data-lesson] > .prose > :is(figure, .table-fit, .compare, .activity, .terms, .gates, .across, .letters, .check, .finish) { grid-column: 1 / -1; }
+  [data-lesson] > .prose > :is(figure, .table-fit, .compare, .activity, .terms, .gates, .across, .letters, .check, .finish, .beside, .ways) { grid-column: 1 / -1; }
+  .beside { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); }
+  .beside > svg { max-width: 17.5rem; }
   [data-lesson] > .prose > .key { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin: 0.4rem 0 0; }
   .gates { grid-template-columns: repeat(3, minmax(0, 1fr)) 11rem; gap: 2.75rem; }
   .gates li + li::before { top: 1rem; right: 100%; bottom: auto; left: auto; width: 2.75rem; height: auto; padding: 0; border: 0; border-bottom: 3px solid var(--green); text-align: center; }
@@ -764,6 +787,7 @@ html:not(.js) :is(.needs-js, .activity, .check, .complete-btn, .quiz) { display:
 @media print {
   body { background: none; }
   .site-header, .lesson-nav, .toasts, .next-module { display: none; }
+  .sheets > .sheet[hidden] { display: grid !important; }  /* a printed module has every lesson */
   .printing-certificate body > *:not(.certificate) { display: none; }
   .printing-certificate .certificate {
     display: grid; justify-items: center; align-content: center; gap: 0.9rem; min-height: 92vh; padding: 3rem;

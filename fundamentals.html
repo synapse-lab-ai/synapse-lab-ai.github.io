@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <li><a href="#quiz" data-step="q-fundamentals"><span class="tick" aria-hidden="true"></span><span>Quiz</span><span class="row-note sr-only"></span></a></li>
   </ol></div>
 </nav>
-  <div class="wrap sheets">
+  <div class="wrap sheets steps">
 
     <!-- Lesson 1 -->
     <section class="sheet" id="f1" data-lesson="f1" aria-labelledby="f1-h">
@@ -132,10 +132,10 @@
       </ol>
 
       <h3>Three ways to learn</h3>
-      <dl class="terms">
-        <div><dt>Supervised learning</dt><dd>Learns from labeled examples. Spam filters and photo tagging work this way.</dd></div>
-        <div><dt>Unsupervised learning</dt><dd>Finds groups in unlabeled data, such as shoppers with similar habits.</dd></div>
-        <div><dt>Reinforcement learning</dt><dd>Learns by trial and error with rewards, like a game-playing AI that scores points.</dd></div>
+      <dl class="ways">
+        <div><dt><svg viewBox="0 0 200 112" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="78" height="52" rx="6" fill="#FFFFFF"/><path d="m15 18 36 27 36-27"/><rect x="11" y="78" width="80" height="25" rx="5" fill="#FCEEED" stroke="#B92F27" stroke-width="2"/><text x="51" y="96" text-anchor="middle" font-size="15" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#B92F27" stroke="none">spam</text><rect x="110" y="14" width="78" height="52" rx="6" fill="#FFFFFF"/><path d="m113 18 36 27 36-27"/><rect x="109" y="78" width="80" height="25" rx="5" fill="#E4F4EA" stroke="#1F7448" stroke-width="2"/><text x="149" y="96" text-anchor="middle" font-size="15" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1F7448" stroke="none">not spam</text></g></svg>Supervised learning</dt><dd>Learns from labeled examples. Spam filters and photo tagging work this way.</dd></div>
+        <div><dt><svg viewBox="0 0 200 112" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="44" cy="40" rx="36" ry="30" stroke="#2A4BD7" stroke-dasharray="6 6"/><ellipse cx="148" cy="32" rx="42" ry="26" stroke="#2A4BD7" stroke-dasharray="6 6"/><ellipse cx="106" cy="84" rx="44" ry="24" stroke="#2A4BD7" stroke-dasharray="6 6"/><circle cx="30" cy="32" r="6" fill="#B9C7FA"/><circle cx="50" cy="24" r="6" fill="#B9C7FA"/><circle cx="58" cy="46" r="6" fill="#B9C7FA"/><circle cx="36" cy="54" r="6" fill="#B9C7FA"/><circle cx="126" cy="34" r="6" fill="#B9C7FA"/><circle cx="146" cy="22" r="6" fill="#B9C7FA"/><circle cx="168" cy="32" r="6" fill="#B9C7FA"/><circle cx="150" cy="44" r="6" fill="#B9C7FA"/><circle cx="84" cy="84" r="6" fill="#B9C7FA"/><circle cx="104" cy="74" r="6" fill="#B9C7FA"/><circle cx="126" cy="84" r="6" fill="#B9C7FA"/><circle cx="104" cy="96" r="6" fill="#B9C7FA"/></g></svg>Unsupervised learning</dt><dd>Finds groups in unlabeled data, such as shoppers with similar habits.</dd></div>
+        <div><dt><svg viewBox="0 0 200 112" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="180" height="96" rx="6" fill="#FFFFFF"/><path stroke="#CBD6E6" stroke-width="2" d="M55 9v94M100 9v94M145 9v94M11 56h178"/><path stroke="#2A4BD7" stroke-width="3" stroke-dasharray="2 8" d="M44 80h34V33h45v47h20"/><circle cx="32" cy="80" r="11" fill="#2A4BD7"/><rect x="148" y="67" width="38" height="26" rx="5" fill="#F5E04F"/><text x="167" y="86" text-anchor="middle" font-size="16" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">+10</text><path stroke="#B92F27" stroke-width="3.5" d="m162 27 11 11m0-11-11 11"/></g></svg>Reinforcement learning</dt><dd>Learns by trial and error with rewards, like a game-playing AI that scores points.</dd></div>
       </dl>
 
       <div class="compare">
@@ -198,9 +198,15 @@
         <figcaption>Every line is a weight. Large models have billions of them.</figcaption>
       </figure>
 
+      <div class="beside">
+        <div>
       <h3>How a chatbot writes</h3>
       <p>Chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong>, which are whole words or parts of words. It trains on a huge amount of text to do one job: given the tokens so far, predict which token is likely to come next. It repeats that guess one token at a time until the answer is complete. Companies then train the model further with feedback from people, so that it follows instructions.</p>
       <p>Most modern LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017.<sup class="cite"><a href="references.html#r5" aria-label="Source 5">5</a></sup> Its key trick, <strong>attention</strong>, lets the model weigh which earlier words matter most for the next guess. In “The robot dropped the glass because it was slippery,” attention helps link “it” to “glass.”</p>
+        </div>
+        <svg viewBox="0 0 300 164" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><text x="150" y="30" text-anchor="middle" font-size="27" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">unhappiness</text><path d="M150 46v22m-7-7 7 7 7-7"/><rect x="22" y="84" width="62" height="44" rx="6" fill="#DDE5FF"/><text x="53" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">un</text><rect x="96" y="84" width="98" height="44" rx="6" fill="#FBF2A6"/><text x="145" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">happi</text><rect x="206" y="84" width="72" height="44" rx="6" fill="#CFEEDB"/><text x="242" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">ness</text><text x="150" y="156" text-anchor="middle" font-size="15" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#4A5675" stroke="none">one way to split a word</text></g></svg>
+      </div>
+
       <figure>
         <p class="attend"><span>The</span> <span class="some">robot</span> <span>dropped</span> <span>the</span> <span class="most">glass</span> <span>because</span> <span class="from">it</span> <span>was</span> <span class="some">slippery.</span></p>
         <figcaption>To work out what “it” means, the model leans on the darker words. We chose the shades by hand to show the idea.</figcaption>
@@ -365,9 +371,9 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=11"></script>
-<script src="js/model.js?v=11"></script>
-<script src="js/module.js?v=11"></script>
-<script src="js/activities.js?v=11"></script>
+<script src="js/progress.js?v=14"></script>
+<script src="js/model.js?v=14"></script>
+<script src="js/module.js?v=14"></script>
+<script src="js/activities.js?v=14"></script>
 </body>
 </html>

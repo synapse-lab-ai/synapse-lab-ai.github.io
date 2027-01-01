@@ -3,21 +3,62 @@
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-lesson]").forEach(initLesson);
   initQuiz(document.querySelector("form.quiz"), window.QUIZ);
-  followReading(document.querySelector(".lesson-nav"));
+  oneStepAtATime(document.querySelector(".lesson-nav"));
 });
 
-// Darken the pill of the part you are reading
-function followReading(nav) {
+// Show one lesson at a time. The address decides which: tools.html#t2 opens lesson 2,
+// so links, bookmarks and the Back button all work. Without JavaScript every lesson shows.
+function oneStepAtATime(nav) {
+  const sheets = [...document.querySelectorAll(".sheets > .sheet")];
+  const modules = document.querySelector(".next-module");
   const links = [...nav.querySelectorAll("a")];
   const parts = links.map(a => document.querySelector(a.hash));
+  let open = null;
+
+  // Darken the pill of the part you are reading
   const mark = () => {
     const line = innerHeight * 0.4;
     let now = -1;
-    parts.forEach((part, i) => { if (part.getBoundingClientRect().top <= line) now = i; });
+    parts.forEach((part, i) => {
+      if (!open.contains(part)) return;
+      if (now === -1 || part.getBoundingClientRect().top <= line) now = i;
+    });
     links.forEach((a, i) => { i === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
   };
+
+  const show = sheet => {
+    open = sheet;
+    sheets.forEach(s => { s.hidden = s !== sheet; });
+    modules.hidden = sheet !== sheets.at(-1);
+    mark();
+  };
+
+  // Bring the chosen part into view and move the keyboard there, so Tab carries on from it
+  const go = target => {
+    const sheet = target.closest(".sheet");
+    show(sheet);
+    const pinned = getComputedStyle(nav).position === "sticky";
+    (target === sheet && !pinned ? nav : target).scrollIntoView({ behavior: "instant" });
+    const heading = target.querySelector("h2, h3");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  };
+
+  const wanted = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    return el && el.closest(".sheet") ? el : null;
+  };
+
+  addEventListener("hashchange", () => {
+    const target = wanted();
+    if (target) go(target);
+    else if (!location.hash) show(sheets[0]);
+  });
   addEventListener("scroll", mark, { passive: true });
-  mark();
+
+  const first = wanted();
+  first ? go(first) : show(sheets[0]);
+  document.querySelector(".steps").classList.add("ready");
 }
 
 function initLesson(section) {
