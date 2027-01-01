@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -89,7 +89,7 @@
       <ul class="across">
         <li><strong>They sound human.</strong> A chatbot can write “I’m happy to help” without feeling happy. It knows about you only what you type and what the app has stored.</li>
         <li><strong>They can be out of date.</strong> Unless it is connected to the web, a chatbot answers from patterns it learned during <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">training</a>.</li>
-        <li><strong>People shaped them.</strong> Everything a chatbot does comes from math applied to data that people collected, chose and <a class="word" href="glossary.html#w-label" data-word="Label" data-meaning="The right answer attached to a training example, such as “spam” or “not spam.”">labeled</a>.</li>
+        <li><strong>People shaped them.</strong> A chatbot learns from text that people wrote and companies chose. People also rate its answers to shape how it replies.</li>
       </ul>
 
       <p class="key"><strong>Key idea</strong> AI is a set of tools that find patterns in data. Knowing that helps you judge when to trust it and when to check it.</p>
@@ -181,7 +181,7 @@
       <div class="prose">
       <h2 id="f3-h">Neural networks and chatbots</h2>
 
-      <p>A <strong>neural network</strong> is loosely inspired by the brain. It is made of simple units arranged in layers. Each unit takes numbers in, multiplies each one by a <strong>weight</strong>, adds them up and passes the result on. <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">Training</a> nudges all those weights, over and over, until the network’s output gets close to the right answer.<sup class="cite"><a href="references.html#r6" aria-label="Source 6">6</a></sup></p>
+      <p>A <strong>neural network</strong> is loosely inspired by the brain. It is made of simple units arranged in layers. Each unit takes numbers in, multiplies each one by a <strong>weight</strong>, adds them up, adjusts the total with a simple rule called an <strong>activation function</strong>, and passes the result on. <a class="word" href="glossary.html#w-training" data-word="Training" data-meaning="Adjusting a model’s numbers until its guesses on the examples are mostly right.">Training</a> nudges all those weights, over and over, until the network’s output gets close to the right answer.<sup class="cite"><a href="references.html#r6" aria-label="Source 6">6</a></sup></p>
 
       <figure class="network">
         <svg viewBox="54 24 422 182" role="img" aria-labelledby="nn-t">
@@ -202,7 +202,7 @@
       <div class="beside">
         <div>
       <h3>How a chatbot writes</h3>
-      <p>Chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong>, which are whole words or parts of words. It trains on a huge amount of text to do one job: given the tokens so far, predict which token is likely to come next. It repeats that guess one <a class="word" href="glossary.html#w-token" data-word="Token" data-meaning="A small piece of text, either a whole word or part of one. LLMs read and write in tokens.">token</a> at a time until the answer is complete. Companies then train the model further with feedback from people, so that it follows instructions.</p>
+      <p>Most modern chatbots run on <strong>large language models</strong> (LLMs). An LLM breaks text into small pieces called <strong>tokens</strong>, which are whole words or parts of words. It trains on a huge amount of text to do one job: given the tokens so far, predict which token is likely to come next. It repeats that guess one <a class="word" href="glossary.html#w-token" data-word="Token" data-meaning="A small piece of text, either a whole word or part of one. LLMs read and write in tokens.">token</a> at a time until the answer is complete. Companies then train the model further with feedback from people, so that it follows instructions.</p>
       <p>Most modern LLMs use a design called the <strong>transformer</strong>, introduced by Google researchers in 2017.<sup class="cite"><a href="references.html#r5" aria-label="Source 5">5</a></sup> Its key trick, <strong>attention</strong>, lets the model weigh which earlier words matter most for the next guess. In “The robot dropped the glass because it was slippery,” <a class="word" href="glossary.html#w-attention" data-word="Attention" data-meaning="The part of a transformer that weighs which earlier words matter most for the next guess.">attention</a> helps link “it” to “glass.”</p>
         </div>
         <svg viewBox="0 0 300 164" aria-hidden="true"><g fill="none" stroke="#1A2747" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><text x="150" y="30" text-anchor="middle" font-size="27" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">unhappiness</text><path d="M150 46v22m-7-7 7 7 7-7"/><rect x="22" y="84" width="62" height="44" rx="6" fill="#DDE5FF"/><text x="53" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">un</text><rect x="96" y="84" width="98" height="44" rx="6" fill="#FBF2A6"/><text x="145" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">happi</text><rect x="206" y="84" width="72" height="44" rx="6" fill="#CFEEDB"/><text x="242" y="114" text-anchor="middle" font-size="23" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#1A2747" stroke="none">ness</text><text x="150" y="156" text-anchor="middle" font-size="15" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="700" fill="#4A5675" stroke="none">one way to split a word</text></g></svg>
@@ -372,9 +372,9 @@ window.QUIZ = [
   }
 ];
 </script>
-<script src="js/progress.js?v=16"></script>
-<script src="js/model.js?v=16"></script>
-<script src="js/module.js?v=16"></script>
-<script src="js/activities.js?v=16"></script>
+<script src="js/progress.js?v=17"></script>
+<script src="js/model.js?v=17"></script>
+<script src="js/module.js?v=17"></script>
+<script src="js/activities.js?v=17"></script>
 </body>
 </html>

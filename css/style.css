@@ -543,6 +543,8 @@ textarea { min-height: 4.4rem; max-height: 24rem; field-sizing: content; resize:
 .digit path { fill: none; stroke: var(--blue-dark); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .digit.wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
 .activity #reader-message { margin-top: 1rem; padding: 0.7rem 0.9rem; border-left: 5px solid var(--red); background: var(--white); font-weight: 600; }
+.activity .in-real-life { margin-top: 1rem; }
+#digit-reader > div > p { max-width: 32rem; }
 .activity #reader-message.fixed { border-left-color: var(--green); }
 
 /* ---------- Quiz ---------- */
