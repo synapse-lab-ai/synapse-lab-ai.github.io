@@ -285,6 +285,18 @@ noscript { display: block; }
 .badge-strip li { display: grid; justify-items: center; align-content: start; gap: 0.35rem; font-size: var(--t-small); font-weight: 600; line-height: 1.25; text-align: center; }
 .badge-strip svg { width: 3.4rem; height: 3.4rem; }
 
+/* Before and after: two bars on one scale, so the gap between them is the point */
+.growth { display: grid; gap: 1.5rem 2.5rem; align-items: center; }
+.growth dl { display: grid; gap: 1.25rem; }
+.growth dt { font-weight: 700; }
+.growth dd { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; align-items: center; gap: 1rem; margin: 0; }
+.growth dd .bar { height: 22px; }
+.growth strong { font-family: var(--f-display); font-size: 2.4rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.growth dd strong { text-align: right; }
+.growth .gain { padding-top: 1.25rem; border-top: 2px dashed var(--line); font-weight: 700; }
+.growth .gain strong { color: var(--blue); font-size: 3.2rem; }
+.growth-note { margin-top: 0.75rem; }
+
 .call { display: grid; gap: 1.25rem 2.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-md); background: var(--ink); color: var(--white); }
 .call p { max-width: var(--measure); }
 .call-text { margin-block: 0.75rem 1.25rem; font-size: var(--t-md); line-height: 1.45; }
@@ -687,6 +699,8 @@ dialog .actions { margin-top: 1.25rem; }
 }
 
 @media (min-width: 48rem) {
+  .growth { grid-template-columns: minmax(0, 1fr) auto; }
+  .growth .gain { padding: 0.75rem 1rem 0.75rem 2.5rem; border-top: 0; border-left: 2px dashed var(--line); }
   ul.across { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheet { grid-template-columns: var(--margin-col) minmax(0, 1fr); }
   .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--margin-col); width: 2px; background: #DE8F89; }
